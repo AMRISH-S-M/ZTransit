@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 
 
@@ -9,9 +9,14 @@ class CityNetwork(BaseModel):
     city: Optional[str] = None
     has_realtime: bool = False
     realtime_network_id: Optional[str] = None
+    state_color: str = "#2563eb"
+    is_cached: bool = False
 
 
 class RouteSummary(BaseModel):
+    feed_id: str = "mtc"
+    state: Optional[str] = None
+    network_name: Optional[str] = None
     route_id: str
     route_short_name: str
     route_long_name: str
@@ -20,6 +25,9 @@ class RouteSummary(BaseModel):
 
 
 class StopSummary(BaseModel):
+    feed_id: str = "mtc"
+    state: Optional[str] = None
+    network_name: Optional[str] = None
     stop_id: str
     stop_code: Optional[str] = None
     stop_name: str
@@ -38,15 +46,26 @@ class OrderedStop(BaseModel):
     departure_time: Optional[str] = None
 
 
+class RouteScheduleSummary(BaseModel):
+    trips_per_day: int = 0
+    operating_days: List[str] = Field(default_factory=list)
+    first_departure: Optional[str] = None
+    last_departure: Optional[str] = None
+    departures: List[str] = Field(default_factory=list)
+
+
 class RouteDetail(BaseModel):
+    feed_id: str = "mtc"
     route: RouteSummary
     trip_id: Optional[str] = None
     trip_headsign: Optional[str] = None
     stops: List[OrderedStop] = Field(default_factory=list)
     shape: List[List[float]] = Field(default_factory=list, description="List of [lon, lat] pairs")
+    schedule: Optional[RouteScheduleSummary] = None
 
 
 class DepartureItem(BaseModel):
+    feed_id: str = "mtc"
     trip_id: str
     route_id: str
     route_short_name: str
@@ -56,6 +75,9 @@ class DepartureItem(BaseModel):
 
 
 class JourneyLeg(BaseModel):
+    feed_id: str = "mtc"
+    network_name: Optional[str] = None
+    state: Optional[str] = None
     route_id: str
     route_short_name: str
     route_long_name: str
@@ -70,12 +92,17 @@ class JourneyLeg(BaseModel):
 
 
 class JourneyOption(BaseModel):
-    type: str = Field(description="'direct' or 'transfer'")
+    type: str = Field(description="'direct', 'transfer', or 'interstate'")
     total_stops: int
+    summary: Optional[str] = None
     legs: List[JourneyLeg]
 
 
 class LiveVehicle(BaseModel):
+    feed_id: str
+    state: str
+    state_color: str
+    network_name: str
     vehicle_id: str
     route_id: Optional[str] = None
     trip_id: Optional[str] = None
@@ -88,6 +115,17 @@ class LiveVehicle(BaseModel):
     status: str = "LIVE_VERIFIED"
 
 
+class StateLiveCount(BaseModel):
+    state: str
+    feed_id: str
+    network_name: str
+    color: str
+    verified_count: int
+    total_received: int
+    rejected_stale: int
+    feed_ok: bool
+
+
 class LiveVehiclesResponse(BaseModel):
     network: str
     feed_status: str = Field(description="'LIVE_VERIFIED', 'FEED_UNAVAILABLE', or 'STATIC_DATA_ONLY'")
@@ -96,6 +134,7 @@ class LiveVehiclesResponse(BaseModel):
     verified_count: int = 0
     rejected_stale: int = 0
     rejected_invalid: int = 0
+    state_breakdown: List[StateLiveCount] = Field(default_factory=list)
     vehicles: List[LiveVehicle] = Field(default_factory=list)
 
 
@@ -107,3 +146,13 @@ class NetworkStatus(BaseModel):
     vehicles_reported: int = 0
     newest_fix_age_s: Optional[int] = None
     static_feed_version: Optional[str] = None
+
+
+class GeocodeSuggestion(BaseModel):
+    display_name: str
+    short_name: str
+    state: Optional[str] = None
+    district: Optional[str] = None
+    lat: float
+    lon: float
+    nearest_stop: Optional[StopSummary] = None

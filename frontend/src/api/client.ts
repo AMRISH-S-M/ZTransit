@@ -1,15 +1,29 @@
-const API_BASE = "http://localhost:8000/api/v1";
+const API_BASE = "http://localhost:8001/api/v1";
 
-export interface CityNetwork {
+export interface IndiaFeed {
   feed_id: string;
-  network_name: string;
-  state?: string;
-  city?: string;
+  name: string;
+  state: string;
+  city: string;
   has_realtime: boolean;
-  realtime_network_id?: string;
+  state_color: string;
+  is_cached: boolean;
+  routes_count: number;
+  stops_count: number;
+}
+
+export interface IndiaFeedsResponse {
+  count: number;
+  states: string[];
+  state_colors: Record<string, string>;
+  state_centers: Record<string, [number, number, number]>;
+  feeds: IndiaFeed[];
 }
 
 export interface RouteSummary {
+  feed_id: string;
+  state?: string;
+  network_name?: string;
   route_id: string;
   route_short_name: string;
   route_long_name: string;
@@ -27,15 +41,28 @@ export interface OrderedStop {
   departure_time?: string;
 }
 
+export interface RouteScheduleSummary {
+  trips_per_day: number;
+  operating_days: string[];
+  first_departure?: string;
+  last_departure?: string;
+  departures: string[];
+}
+
 export interface RouteDetail {
+  feed_id: string;
   route: RouteSummary;
   trip_id?: string;
   trip_headsign?: string;
   stops: OrderedStop[];
   shape: [number, number][];
+  schedule?: RouteScheduleSummary;
 }
 
 export interface StopSummary {
+  feed_id: string;
+  state?: string;
+  network_name?: string;
   stop_id: string;
   stop_code?: string;
   stop_name: string;
@@ -44,7 +71,18 @@ export interface StopSummary {
   distance_km?: number;
 }
 
+export interface GeocodeSuggestion {
+  display_name: string;
+  short_name: string;
+  state?: string;
+  district?: string;
+  lat: number;
+  lon: number;
+  nearest_stop?: StopSummary;
+}
+
 export interface DepartureItem {
+  feed_id: string;
   trip_id: string;
   route_id: string;
   route_short_name: string;
@@ -54,6 +92,9 @@ export interface DepartureItem {
 }
 
 export interface JourneyLeg {
+  feed_id: string;
+  network_name?: string;
+  state?: string;
   route_id: string;
   route_short_name: string;
   route_long_name: string;
@@ -70,10 +111,15 @@ export interface JourneyLeg {
 export interface JourneyOption {
   type: string;
   total_stops: number;
+  summary?: string;
   legs: JourneyLeg[];
 }
 
 export interface LiveVehicle {
+  feed_id: string;
+  state: string;
+  state_color: string;
+  network_name: string;
   vehicle_id: string;
   route_id?: string;
   trip_id?: string;
@@ -86,6 +132,17 @@ export interface LiveVehicle {
   status: string;
 }
 
+export interface StateLiveCount {
+  state: string;
+  feed_id: string;
+  network_name: string;
+  color: string;
+  verified_count: number;
+  total_received: number;
+  rejected_stale: number;
+  feed_ok: boolean;
+}
+
 export interface LiveVehiclesResponse {
   network: string;
   feed_status: "LIVE_VERIFIED" | "FEED_UNAVAILABLE" | "STATIC_DATA_ONLY";
@@ -94,21 +151,12 @@ export interface LiveVehiclesResponse {
   verified_count: number;
   rejected_stale: number;
   rejected_invalid: number;
+  state_breakdown: StateLiveCount[];
   vehicles: LiveVehicle[];
 }
 
-export interface NetworkStatus {
-  network: string;
-  static_available: boolean;
-  realtime_available: boolean;
-  feed_ok: boolean;
-  vehicles_reported: number;
-  newest_fix_age_s?: number;
-  static_feed_version?: string;
-}
-
-async function fetchJson<T>(path: string): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`);
+async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, init);
   if (!res.ok) {
     throw new Error(`API error ${res.status}: ${await res.text()}`);
   }
@@ -116,29 +164,44 @@ async function fetchJson<T>(path: string): Promise<T> {
 }
 
 export const api = {
-  getCities: () => fetchJson<CityNetwork[]>("/cities"),
-  getNetworkStatus: (network = "mtc") => fetchJson<NetworkStatus>(`/networks/${network}/status`),
-  searchRoutes: (q: string, network = "mtc") =>
-    fetchJson<RouteSummary[]>(`/routes?network=${network}&q=${encodeURIComponent(q)}&limit=40`),
-  getRouteDetail: (routeId: string, direction = 0, network = "mtc") =>
-    fetchJson<RouteDetail>(`/routes/${encodeURIComponent(routeId)}?network=${network}&direction=${direction}`),
-  searchStops: (q: string, network = "mtc", lat?: number, lon?: number) => {
-    const params = new URLSearchParams({ network, q, limit: "30" });
+  getIndiaFeeds: () => fetchJson<IndiaFeedsResponse>("/india/feeds"),
+  ingestFeed: (feedId: string) =>
+    fetchJson<{ ok: boolean; feed_id: string; size_mb: number }>(`/india/ingest/${encodeURIComponent(feedId)}`, {
+      method: "POST",
+    }),
+  geocodePlace: (q: string, state?: string) => {
+    const params = new URLSearchParams({ q });
+    if (state && state !== "All India") params.set("state", state);
+    return fetchJson<GeocodeSuggestion[]>(`/geocode?${params.toString()}`);
+  },
+  searchRoutes: (q: string, state?: string, network = "all") => {
+    const params = new URLSearchParams({ network, q, limit: "50" });
+    if (state && state !== "All India") params.set("state", state);
+    return fetchJson<RouteSummary[]>(`/routes?${params.toString()}`);
+  },
+  getRouteDetail: (routeId: string, network = "mtc", direction = 0) =>
+    fetchJson<RouteDetail>(`/routes/${encodeURIComponent(routeId)}?network=${encodeURIComponent(network)}&direction=${direction}`),
+  searchStops: (q: string, state?: string, network = "all", lat?: number, lon?: number) => {
+    const params = new URLSearchParams({ network, q, limit: "35" });
+    if (state && state !== "All India") params.set("state", state);
     if (lat !== undefined && lon !== undefined) {
       params.set("lat", String(lat));
       params.set("lon", String(lon));
     }
     return fetchJson<StopSummary[]>(`/stops?${params.toString()}`);
   },
-  getStopDepartures: (stopId: string, afterTime?: string, network = "mtc") => {
+  getStopDepartures: (stopId: string, network = "mtc", afterTime?: string) => {
     const params = new URLSearchParams({ network, limit: "40" });
     if (afterTime) params.set("after_time", afterTime);
     return fetchJson<DepartureItem[]>(`/stops/${encodeURIComponent(stopId)}/departures?${params.toString()}`);
   },
-  planJourney: (fromStopId: string, toStopId: string, network = "mtc") =>
+  planJourney: (fromStopId: string, toStopId: string, fromFeed = "mtc", toFeed = "mtc") =>
     fetchJson<JourneyOption[]>(
-      `/journeys?network=${network}&from_stop_id=${encodeURIComponent(fromStopId)}&to_stop_id=${encodeURIComponent(toStopId)}`
+      `/journeys?from_stop_id=${encodeURIComponent(fromStopId)}&to_stop_id=${encodeURIComponent(toStopId)}&from_feed=${encodeURIComponent(fromFeed)}&to_feed=${encodeURIComponent(toFeed)}`
     ),
-  getLiveVehicles: (network = "mtc") =>
-    fetchJson<LiveVehiclesResponse>(`/vehicles/live?network=${network}`),
+  getLiveVehicles: (state?: string, network = "all") => {
+    const params = new URLSearchParams({ network });
+    if (state && state !== "All India") params.set("state", state);
+    return fetchJson<LiveVehiclesResponse>(`/vehicles/live?${params.toString()}`);
+  },
 };

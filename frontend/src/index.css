@@ -20,27 +20,27 @@
   font-family: "Space Grotesk", "Inter", sans-serif;
 }
 
-/* ZTransit 3D falling entrance animation */
-@keyframes fallAndLand3D {
+/* ZTransit 3D falling entrance from top of screen straight to center */
+@keyframes fallFromTop3D {
   0% {
     opacity: 0;
-    transform: translateY(-75vh) perspective(900px) rotateX(48deg) scale(0.8);
+    transform: translateY(-78vh) perspective(900px) rotateX(45deg) scale(0.85);
   }
-  65% {
+  68% {
     opacity: 1;
-    transform: translateY(16px) perspective(900px) rotateX(-8deg) scale(1.04);
+    transform: translateY(10px) perspective(900px) rotateX(-6deg) scale(1.03);
   }
-  82% {
-    transform: translateY(-6px) perspective(900px) rotateX(4deg) scale(0.99);
+  85% {
+    transform: translateY(-4px) perspective(900px) rotateX(4deg) scale(0.99);
   }
   100% {
     opacity: 1;
-    transform: translateY(0px) perspective(900px) rotateX(10deg) scale(1);
+    transform: translateY(0px) perspective(900px) rotateX(8deg) scale(1);
   }
 }
 
-.ztransit-3d-fall {
-  animation: fallAndLand3D 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.ztransit-fall-3d {
+  animation: fallFromTop3D 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   text-shadow:
     0 1px 0 #cbd5e1,
     0 2px 0 #94a3b8,
@@ -48,23 +48,11 @@
     0 4px 0 #475569,
     0 5px 0 #334155,
     0 6px 0 #1e293b,
-    0 14px 28px rgba(37, 99, 235, 0.28);
+    0 16px 32px rgba(37, 99, 235, 0.25);
 }
 
-@keyframes busFloat3D {
-  0%, 100% {
-    transform: translateY(0px) rotateZ(-0.5deg);
-  }
-  50% {
-    transform: translateY(-4px) rotateZ(0.6deg);
-  }
-}
-
-.bus-float-3d {
-  animation: busFloat3D 0.42s ease-in-out infinite;
-}
-
-@keyframes wheelSpin {
+/* Wheels spin cleanly forward */
+@keyframes wheelSpinForward {
   from {
     transform: rotate(0deg);
   }
@@ -76,10 +64,11 @@
 .wheel-spin {
   transform-box: fill-box;
   transform-origin: center;
-  animation: wheelSpin 0.35s linear infinite;
+  animation: wheelSpinForward 0.32s linear infinite;
 }
 
-@keyframes laneScroll {
+/* Road dashes scroll BACKWARDS (right-to-left) so bus drives strictly straight ahead */
+@keyframes roadScrollBackwards {
   0% {
     background-position: 0 0;
   }
@@ -88,20 +77,28 @@
   }
 }
 
-.highway-dashes {
+.highway-scroll-back {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.9) 0px,
-    rgba(255, 255, 255, 0.9) 22px,
-    transparent 22px,
+    rgba(255, 255, 255, 0.92) 0px,
+    rgba(255, 255, 255, 0.92) 24px,
+    transparent 24px,
     transparent 44px
   );
-  background-size: 64px 3px;
-  animation: laneScroll 0.35s linear infinite;
+  background-size: 68px 3px;
+  animation: roadScrollBackwards 0.28s linear infinite;
 }
 
-/* Ensure MapLibre canvas always receives mouse/wheel events cleanly */
 .maplibregl-map {
   width: 100%;
   height: 100%;
+}
+
+/* Hide scrollbars cleanly where horizontal chips overflow */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
