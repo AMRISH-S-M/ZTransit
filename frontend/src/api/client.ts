@@ -97,6 +97,16 @@ export interface LiveVehiclesResponse {
   vehicles: LiveVehicle[];
 }
 
+export interface NetworkStatus {
+  network: string;
+  static_available: boolean;
+  realtime_available: boolean;
+  feed_ok: boolean;
+  vehicles_reported: number;
+  newest_fix_age_s?: number;
+  static_feed_version?: string;
+}
+
 async function fetchJson<T>(path: string): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`);
   if (!res.ok) {
@@ -107,10 +117,11 @@ async function fetchJson<T>(path: string): Promise<T> {
 
 export const api = {
   getCities: () => fetchJson<CityNetwork[]>("/cities"),
+  getNetworkStatus: (network = "mtc") => fetchJson<NetworkStatus>(`/networks/${network}/status`),
   searchRoutes: (q: string, network = "mtc") =>
-    fetchJson<RouteSummary[]>(`/routes?network=${network}&q=${encodeURIComponent(q)}&limit=30`),
-  getRouteDetail: (routeId: string, network = "mtc") =>
-    fetchJson<RouteDetail>(`/routes/${encodeURIComponent(routeId)}?network=${network}`),
+    fetchJson<RouteSummary[]>(`/routes?network=${network}&q=${encodeURIComponent(q)}&limit=40`),
+  getRouteDetail: (routeId: string, direction = 0, network = "mtc") =>
+    fetchJson<RouteDetail>(`/routes/${encodeURIComponent(routeId)}?network=${network}&direction=${direction}`),
   searchStops: (q: string, network = "mtc", lat?: number, lon?: number) => {
     const params = new URLSearchParams({ network, q, limit: "30" });
     if (lat !== undefined && lon !== undefined) {
@@ -119,8 +130,11 @@ export const api = {
     }
     return fetchJson<StopSummary[]>(`/stops?${params.toString()}`);
   },
-  getStopDepartures: (stopId: string, network = "mtc") =>
-    fetchJson<DepartureItem[]>(`/stops/${encodeURIComponent(stopId)}/departures?network=${network}`),
+  getStopDepartures: (stopId: string, afterTime?: string, network = "mtc") => {
+    const params = new URLSearchParams({ network, limit: "40" });
+    if (afterTime) params.set("after_time", afterTime);
+    return fetchJson<DepartureItem[]>(`/stops/${encodeURIComponent(stopId)}/departures?${params.toString()}`);
+  },
   planJourney: (fromStopId: string, toStopId: string, network = "mtc") =>
     fetchJson<JourneyOption[]>(
       `/journeys?network=${network}&from_stop_id=${encodeURIComponent(fromStopId)}&to_stop_id=${encodeURIComponent(toStopId)}`

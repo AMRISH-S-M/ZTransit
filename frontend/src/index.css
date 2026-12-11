@@ -1,53 +1,107 @@
+@import "tailwindcss";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
-:root {
-  --bg-app: #f4f7fb;
-  --bg-card: rgba(255, 255, 255, 0.92);
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --accent: #2563eb;
-  --accent-dark: #1d4ed8;
-  --emerald: #10b981;
-  --amber: #f59e0b;
-  --rose: #ef4444;
-  --border: #e2e8f0;
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow: hidden;
+  }
 }
 
-* {
-  box-sizing: border-box;
+.font-display {
+  font-family: "Space Grotesk", "Inter", sans-serif;
 }
 
-body {
-  margin: 0;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg-app);
-  color: var(--text-main);
-  -webkit-font-smoothing: antialiased;
+/* ZTransit 3D falling entrance animation */
+@keyframes fallAndLand3D {
+  0% {
+    opacity: 0;
+    transform: translateY(-75vh) perspective(900px) rotateX(48deg) scale(0.8);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(16px) perspective(900px) rotateX(-8deg) scale(1.04);
+  }
+  82% {
+    transform: translateY(-6px) perspective(900px) rotateX(4deg) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) perspective(900px) rotateX(10deg) scale(1);
+  }
 }
 
-@keyframes busBounce {
-  0%, 100% { transform: translateY(0px) rotateX(8deg); }
-  50% { transform: translateY(-3px) rotateX(12deg); }
+.ztransit-3d-fall {
+  animation: fallAndLand3D 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  text-shadow:
+    0 1px 0 #cbd5e1,
+    0 2px 0 #94a3b8,
+    0 3px 0 #64748b,
+    0 4px 0 #475569,
+    0 5px 0 #334155,
+    0 6px 0 #1e293b,
+    0 14px 28px rgba(37, 99, 235, 0.28);
 }
 
-@keyframes roadDash {
-  0% { background-position: 0 0; }
-  100% { background-position: -48px 0; }
+@keyframes busFloat3D {
+  0%, 100% {
+    transform: translateY(0px) rotateZ(-0.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotateZ(0.6deg);
+  }
 }
 
-.bus-3d-bounce {
-  animation: busBounce 0.45s ease-in-out infinite;
-  transform-style: preserve-3d;
+.bus-float-3d {
+  animation: busFloat3D 0.42s ease-in-out infinite;
 }
 
-.road-stripes {
+@keyframes wheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheelSpin 0.35s linear infinite;
+}
+
+@keyframes laneScroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -64px 0;
+  }
+}
+
+.highway-dashes {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.85) 0px,
-    rgba(255, 255, 255, 0.85) 16px,
-    transparent 16px,
-    transparent 32px
+    rgba(255, 255, 255, 0.9) 0px,
+    rgba(255, 255, 255, 0.9) 22px,
+    transparent 22px,
+    transparent 44px
   );
-  background-size: 48px 3px;
-  animation: roadDash 0.4s linear infinite;
+  background-size: 64px 3px;
+  animation: laneScroll 0.35s linear infinite;
+}
+
+/* Ensure MapLibre canvas always receives mouse/wheel events cleanly */
+.maplibregl-map {
+  width: 100%;
+  height: 100%;
 }
