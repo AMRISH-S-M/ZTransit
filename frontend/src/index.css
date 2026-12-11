@@ -1,0 +1,53 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  --bg-app: #f4f7fb;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --rose: #ef4444;
+  --border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes busBounce {
+  0%, 100% { transform: translateY(0px) rotateX(8deg); }
+  50% { transform: translateY(-3px) rotateX(12deg); }
+}
+
+@keyframes roadDash {
+  0% { background-position: 0 0; }
+  100% { background-position: -48px 0; }
+}
+
+.bus-3d-bounce {
+  animation: busBounce 0.45s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.road-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.85) 0px,
+    rgba(255, 255, 255, 0.85) 16px,
+    transparent 16px,
+    transparent 32px
+  );
+  background-size: 48px 3px;
+  animation: roadDash 0.4s linear infinite;
+}
