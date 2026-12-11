@@ -1,4 +1,10 @@
-const API_BASE = (import.meta.env.VITE_API_BASE || "http://localhost:8001/api/v1").replace(/\/+$/, "");
+const rawApiBase = (import.meta.env.VITE_API_BASE || "http://localhost:8001/api/v1").trim().replace(/\/+$/, "");
+const withScheme = /^https?:\/\//i.test(rawApiBase)
+  ? rawApiBase
+  : rawApiBase.startsWith("localhost") || rawApiBase.startsWith("127.")
+    ? `http://${rawApiBase}`
+    : `https://${rawApiBase}`;
+const API_BASE = withScheme.endsWith("/api/v1") ? withScheme : `${withScheme}/api/v1`;
 
 export interface IndiaFeed {
   feed_id: string;
@@ -198,11 +204,37 @@ export interface LiveVehicleParams {
 }
 
 async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, init);
-  if (!res.ok) {
-    throw new Error(`API error ${res.status}: ${await res.text()}`);
+  const isGet = !init?.method || init.method.toUpperCase() === "GET";
+  const maxAttempts = isGet ? 3 : 1;
+  let lastErr: unknown;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetch(`${API_BASE}${path}`, init);
+      if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, attempt * 2500));
+        continue;
+      }
+      if (!res.ok) {
+        throw new Error(`API error ${res.status}: ${await res.text()}`);
+      }
+      return res.json();
+    } catch (err) {
+      lastErr = err;
+      const isNetworkErr = err instanceof TypeError;
+      if (isNetworkErr && attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, attempt * 2500));
+        continue;
+      }
+      if (isNetworkErr) {
+        throw new Error(
+          `Unable to reach ZTransit backend (${API_BASE}). If hosted on Render Free tier, the backend may still be waking up (~30-45s) or indexing a heavy GTFS archive—please wait a moment and retry.`
+        );
+      }
+      throw err;
+    }
   }
-  return res.json();
+  throw lastErr instanceof Error ? lastErr : new Error("Failed to reach ZTransit API");
 }
 
 export const api = {

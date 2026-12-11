@@ -1,9 +1,12 @@
 import csv
+import gc
 import io
 import json
+import operator
 import re
 import shutil
 import sqlite3
+import threading
 import time
 import zipfile
 from pathlib import Path
@@ -103,6 +106,15 @@ STATEWIDE_FEEDS: Dict[str, str] = {
 
 _catalogue_cache: dict = {"ts": 0.0, "feeds": []}
 _districts_cache: dict = {"ts": 0.0, "data": {}}
+_locks_guard = threading.Lock()
+_feed_locks: Dict[str, threading.Lock] = {}
+
+
+def _get_feed_lock(feed_id: str) -> threading.Lock:
+    with _locks_guard:
+        if feed_id not in _feed_locks:
+            _feed_locks[feed_id] = threading.Lock()
+        return _feed_locks[feed_id]
 
 
 def get_india_bus_feeds(force: bool = False) -> List[dict]:
@@ -196,15 +208,29 @@ def list_cached_feed_ids() -> List[str]:
     )
 
 
-def _iter_csv_batches(zf: zipfile.ZipFile, filename: str, batch_size: int = 25000):
+def _iter_csv_batches(zf: zipfile.ZipFile, filename: str, columns: List[str], batch_size: int = 25000):
     if filename not in zf.namelist():
         return
     with zf.open(filename) as f:
         text = io.TextIOWrapper(f, encoding="utf-8-sig", newline="")
-        reader = csv.DictReader(text)
+        reader = csv.reader(text)
+        header = next(reader, None)
+        if not header:
+            return
+        col_map = {h.strip(): idx for idx, h in enumerate(header)}
+        idxs = [col_map.get(col) for col in columns]
+        all_present = all(i is not None for i in idxs)
+        req_len = (max(i for i in idxs if i is not None) + 1) if any(i is not None for i in idxs) else 0
+        getter = operator.itemgetter(*idxs) if (all_present and len(idxs) > 1) else None
+        n_cols = len(idxs)
         batch = []
         for row in reader:
-            batch.append(row)
+            if getter is not None and len(row) >= req_len:
+                vals = getter(row)
+            else:
+                rlen = len(row)
+                vals = tuple(row[idxs[k]] if (idxs[k] is not None and idxs[k] < rlen) else "" for k in range(n_cols))
+            batch.append(vals)
             if len(batch) >= batch_size:
                 yield batch
                 batch = []
@@ -212,196 +238,225 @@ def _iter_csv_batches(zf: zipfile.ZipFile, filename: str, batch_size: int = 2500
             yield batch
 
 
-def _read_csv_rows(zf: zipfile.ZipFile, filename: str) -> List[dict]:
-    if filename not in zf.namelist():
-        return []
-    with zf.open(filename) as f:
-        text = io.TextIOWrapper(f, encoding="utf-8-sig", newline="")
-        return list(csv.DictReader(text))
-
-
 def ensure_feed_cached(feed_id: str) -> Path:
     db_path = get_db_path(feed_id)
     if is_feed_cached(feed_id):
         return db_path
 
-    meta = get_feed_meta(feed_id)
-    if not meta:
-        raise ValueError(f"Unknown feed_id: {feed_id}")
+    lock = _get_feed_lock(feed_id)
+    with lock:
+        if is_feed_cached(feed_id):
+            return db_path
 
-    urls = [u for u in (meta.get("download"), meta.get("mirror")) if u]
-    content = None
-    last_err = None
-    with httpx.Client(timeout=120.0, follow_redirects=True) as client:
-        for url in urls:
-            try:
-                resp = client.get(url)
-                resp.raise_for_status()
-                content = resp.content
-                break
-            except Exception as exc:
-                last_err = exc
-    if content is None:
-        raise RuntimeError(f"Failed downloading {feed_id}: {last_err}")
+        meta = get_feed_meta(feed_id)
+        if not meta:
+            raise ValueError(f"Unknown feed_id: {feed_id}")
 
-    zf = zipfile.ZipFile(io.BytesIO(content))
-    tmp_path = CACHE_DIR / f"{feed_id}.tmp.db"
-    if tmp_path.exists():
-        tmp_path.unlink()
+        urls = [u for u in (meta.get("download"), meta.get("mirror")) if u]
+        zip_tmp_path = CACHE_DIR / f"{feed_id}.zip.tmp"
+        if zip_tmp_path.exists():
+            zip_tmp_path.unlink()
 
-    conn = sqlite3.connect(str(tmp_path))
-    cur = conn.cursor()
-    cur.executescript(
-        """
-        PRAGMA journal_mode = OFF;
-        PRAGMA synchronous = OFF;
-        CREATE TABLE agencies (agency_id TEXT, agency_name TEXT);
-        CREATE TABLE routes (route_id TEXT PRIMARY KEY, agency_id TEXT, route_short_name TEXT, route_long_name TEXT, route_type INTEGER);
-        CREATE TABLE stops (stop_id TEXT PRIMARY KEY, stop_code TEXT, stop_name TEXT, stop_lat REAL, stop_lon REAL);
-        CREATE TABLE calendar (service_id TEXT PRIMARY KEY, monday INTEGER, tuesday INTEGER, wednesday INTEGER, thursday INTEGER, friday INTEGER, saturday INTEGER, sunday INTEGER, start_date TEXT, end_date TEXT);
-        CREATE TABLE trips (trip_id TEXT PRIMARY KEY, route_id TEXT, service_id TEXT, trip_headsign TEXT, direction_id INTEGER, shape_id TEXT);
-        CREATE TABLE stop_times (trip_id TEXT, arrival_time TEXT, departure_time TEXT, stop_id TEXT, stop_sequence INTEGER);
-        CREATE TABLE shapes (shape_id TEXT, shape_pt_lat REAL, shape_pt_lon REAL, shape_pt_sequence INTEGER);
-        """
-    )
+        downloaded = False
+        last_err = None
+        with httpx.Client(timeout=120.0, follow_redirects=True) as client:
+            for url in urls:
+                try:
+                    with client.stream("GET", url) as resp:
+                        resp.raise_for_status()
+                        with open(zip_tmp_path, "wb") as fh:
+                            for chunk in resp.iter_bytes(chunk_size=65536):
+                                if chunk:
+                                    fh.write(chunk)
+                    downloaded = True
+                    break
+                except Exception as exc:
+                    last_err = exc
+                    if zip_tmp_path.exists():
+                        try:
+                            zip_tmp_path.unlink()
+                        except Exception:
+                            pass
+        if not downloaded:
+            raise RuntimeError(f"Failed downloading {feed_id}: {last_err}")
 
-    agencies = _read_csv_rows(zf, "agency.txt")
-    cur.executemany(
-        "INSERT INTO agencies VALUES (?, ?)",
-        [(r.get("agency_id") or feed_id.upper(), r.get("agency_name") or meta["name"]) for r in agencies],
-    )
-
-    routes = _read_csv_rows(zf, "routes.txt")
-    cur.executemany(
-        "INSERT OR IGNORE INTO routes VALUES (?, ?, ?, ?, ?)",
-        [
-            (
-                r["route_id"],
-                r.get("agency_id") or feed_id.upper(),
-                r.get("route_short_name") or r["route_id"],
-                r.get("route_long_name") or "",
-                int(r["route_type"]) if r.get("route_type") else 3,
-            )
-            for r in routes
-        ],
-    )
-
-    stops = _read_csv_rows(zf, "stops.txt")
-    cur.executemany(
-        "INSERT OR IGNORE INTO stops VALUES (?, ?, ?, ?, ?)",
-        [
-            (
-                r["stop_id"],
-                r.get("stop_code") or "",
-                r.get("stop_name") or r["stop_id"],
-                float(r["stop_lat"]),
-                float(r["stop_lon"]),
-            )
-            for r in stops
-            if r.get("stop_lat") and r.get("stop_lon")
-        ],
-    )
-
-    cals = _read_csv_rows(zf, "calendar.txt")
-    cur.executemany(
-        "INSERT OR IGNORE INTO calendar VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        [
-            (
-                r["service_id"],
-                int(r.get("monday") or 0),
-                int(r.get("tuesday") or 0),
-                int(r.get("wednesday") or 0),
-                int(r.get("thursday") or 0),
-                int(r.get("friday") or 0),
-                int(r.get("saturday") or 0),
-                int(r.get("sunday") or 0),
-                r.get("start_date") or "",
-                r.get("end_date") or "",
-            )
-            for r in cals
-        ],
-    )
-
-    trips = _read_csv_rows(zf, "trips.txt")
-    cur.executemany(
-        "INSERT OR IGNORE INTO trips VALUES (?, ?, ?, ?, ?, ?)",
-        [
-            (
-                r["trip_id"],
-                r["route_id"],
-                r.get("service_id") or "",
-                r.get("trip_headsign") or "",
-                int(r["direction_id"]) if r.get("direction_id") not in (None, "") else 0,
-                r.get("shape_id") or "",
-            )
-            for r in trips
-        ],
-    )
-
-    for batch in _iter_csv_batches(zf, "stop_times.txt"):
-        cur.executemany(
-            "INSERT INTO stop_times VALUES (?, ?, ?, ?, ?)",
-            [
-                (
-                    r["trip_id"],
-                    r.get("arrival_time") or "",
-                    r.get("departure_time") or "",
-                    r["stop_id"],
-                    int(r["stop_sequence"]),
-                )
-                for r in batch
-            ],
-        )
-
-    for batch in _iter_csv_batches(zf, "shapes.txt"):
-        cur.executemany(
-            "INSERT INTO shapes VALUES (?, ?, ?, ?)",
-            [
-                (
-                    r["shape_id"],
-                    float(r["shape_pt_lat"]),
-                    float(r["shape_pt_lon"]),
-                    int(r["shape_pt_sequence"]),
-                )
-                for r in batch
-                if r.get("shape_pt_lat") and r.get("shape_pt_lon")
-            ],
-        )
-
-    cur.executescript(
-        """
-        CREATE INDEX idx_routes_short ON routes (route_short_name);
-        CREATE INDEX idx_stops_name ON stops (stop_name);
-        CREATE INDEX idx_trips_route ON trips (route_id);
-        CREATE INDEX idx_st_trip ON stop_times (trip_id, stop_sequence);
-        CREATE INDEX idx_st_stop ON stop_times (stop_id);
-        CREATE INDEX idx_shapes_id ON shapes (shape_id, shape_pt_sequence);
-        """
-    )
-    conn.commit()
-    conn.close()
-    del conn
-
-    for _ in range(5):
-        try:
-            if db_path.exists():
-                db_path.unlink()
-            tmp_path.replace(db_path)
-            break
-        except PermissionError:
-            time.sleep(0.35)
-    else:
-        shutil.copyfile(tmp_path, db_path)
-        try:
+        tmp_path = CACHE_DIR / f"{feed_id}.tmp.db"
+        if tmp_path.exists():
             tmp_path.unlink()
-        except Exception:
-            pass
 
-    for f in _catalogue_cache.get("feeds", []):
-        if f["feed_id"] == feed_id:
-            f["is_cached"] = True
-    _districts_cache["ts"] = 0.0
-    return db_path
+        conn = None
+        try:
+            with zipfile.ZipFile(zip_tmp_path, "r") as zf:
+                conn = sqlite3.connect(str(tmp_path))
+                cur = conn.cursor()
+                cur.executescript(
+                    """
+                    PRAGMA journal_mode = OFF;
+                    PRAGMA synchronous = OFF;
+                    PRAGMA temp_store = MEMORY;
+                    PRAGMA cache_size = -32000;
+                    CREATE TABLE agencies (agency_id TEXT, agency_name TEXT);
+                    CREATE TABLE routes (route_id TEXT PRIMARY KEY, agency_id TEXT, route_short_name TEXT, route_long_name TEXT, route_type INTEGER);
+                    CREATE TABLE stops (stop_id TEXT PRIMARY KEY, stop_code TEXT, stop_name TEXT, stop_lat REAL, stop_lon REAL);
+                    CREATE TABLE calendar (service_id TEXT PRIMARY KEY, monday INTEGER, tuesday INTEGER, wednesday INTEGER, thursday INTEGER, friday INTEGER, saturday INTEGER, sunday INTEGER, start_date TEXT, end_date TEXT);
+                    CREATE TABLE trips (trip_id TEXT PRIMARY KEY, route_id TEXT, service_id TEXT, trip_headsign TEXT, direction_id INTEGER, shape_id TEXT);
+                    CREATE TABLE stop_times (trip_id TEXT, arrival_time TEXT, departure_time TEXT, stop_id TEXT, stop_sequence INTEGER);
+                    CREATE TABLE shapes (shape_id TEXT, shape_pt_lat REAL, shape_pt_lon REAL, shape_pt_sequence INTEGER);
+                    """
+                )
+
+                fid_upper = feed_id.upper()
+                fallback_name = meta["name"]
+                for batch in _iter_csv_batches(zf, "agency.txt", ["agency_id", "agency_name"]):
+                    cur.executemany(
+                        "INSERT INTO agencies VALUES (?, ?)",
+                        [(aid or fid_upper, aname or fallback_name) for aid, aname in batch],
+                    )
+
+                for batch in _iter_csv_batches(
+                    zf, "routes.txt", ["route_id", "agency_id", "route_short_name", "route_long_name", "route_type"]
+                ):
+                    cur.executemany(
+                        "INSERT OR IGNORE INTO routes VALUES (?, ?, ?, ?, ?)",
+                        [
+                            (rid, aid or fid_upper, rshort or rid, rlong or "", int(rtype) if rtype else 3)
+                            for rid, aid, rshort, rlong, rtype in batch
+                            if rid
+                        ],
+                    )
+
+                for batch in _iter_csv_batches(
+                    zf, "stops.txt", ["stop_id", "stop_code", "stop_name", "stop_lat", "stop_lon"]
+                ):
+                    cur.executemany(
+                        "INSERT OR IGNORE INTO stops VALUES (?, ?, ?, ?, ?)",
+                        [
+                            (sid, scode or "", sname or sid, float(slat), float(slon))
+                            for sid, scode, sname, slat, slon in batch
+                            if sid and slat and slon
+                        ],
+                    )
+
+                for batch in _iter_csv_batches(
+                    zf,
+                    "calendar.txt",
+                    [
+                        "service_id",
+                        "monday",
+                        "tuesday",
+                        "wednesday",
+                        "thursday",
+                        "friday",
+                        "saturday",
+                        "sunday",
+                        "start_date",
+                        "end_date",
+                    ],
+                ):
+                    cur.executemany(
+                        "INSERT OR IGNORE INTO calendar VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        [
+                            (
+                                cid,
+                                int(mo or 0),
+                                int(tu or 0),
+                                int(we or 0),
+                                int(th or 0),
+                                int(fr or 0),
+                                int(sa or 0),
+                                int(su or 0),
+                                sd or "",
+                                ed or "",
+                            )
+                            for cid, mo, tu, we, th, fr, sa, su, sd, ed in batch
+                            if cid
+                        ],
+                    )
+
+                for batch in _iter_csv_batches(
+                    zf, "trips.txt", ["trip_id", "route_id", "service_id", "trip_headsign", "direction_id", "shape_id"]
+                ):
+                    cur.executemany(
+                        "INSERT OR IGNORE INTO trips VALUES (?, ?, ?, ?, ?, ?)",
+                        [
+                            (tid, rid, sid or "", hs or "", int(did) if did != "" else 0, shid or "")
+                            for tid, rid, sid, hs, did, shid in batch
+                            if tid and rid
+                        ],
+                    )
+                conn.commit()
+
+                for batch in _iter_csv_batches(
+                    zf, "stop_times.txt", ["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence"]
+                ):
+                    cur.executemany(
+                        "INSERT INTO stop_times VALUES (?, ?, ?, ?, ?)",
+                        [
+                            (tid, arr or "", dep or "", sid, int(seq))
+                            for tid, arr, dep, sid, seq in batch
+                            if tid and sid and seq != ""
+                        ],
+                    )
+                conn.commit()
+
+                for batch in _iter_csv_batches(
+                    zf, "shapes.txt", ["shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence"]
+                ):
+                    cur.executemany(
+                        "INSERT INTO shapes VALUES (?, ?, ?, ?)",
+                        [
+                            (shid, float(slat), float(slon), int(seq))
+                            for shid, slat, slon, seq in batch
+                            if shid and slat and slon and seq != ""
+                        ],
+                    )
+                conn.commit()
+
+                cur.executescript(
+                    """
+                    CREATE INDEX idx_routes_short ON routes (route_short_name);
+                    CREATE INDEX idx_stops_name ON stops (stop_name);
+                    CREATE INDEX idx_trips_route ON trips (route_id);
+                    CREATE INDEX idx_st_trip ON stop_times (trip_id, stop_sequence);
+                    CREATE INDEX idx_st_stop ON stop_times (stop_id);
+                    CREATE INDEX idx_shapes_id ON shapes (shape_id, shape_pt_sequence);
+                    """
+                )
+                conn.commit()
+        finally:
+            if conn is not None:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
+                conn = None
+            if zip_tmp_path.exists():
+                try:
+                    zip_tmp_path.unlink()
+                except Exception:
+                    pass
+            gc.collect()
+
+        for _ in range(5):
+            try:
+                if db_path.exists():
+                    db_path.unlink()
+                tmp_path.replace(db_path)
+                break
+            except PermissionError:
+                time.sleep(0.35)
+        else:
+            shutil.copyfile(tmp_path, db_path)
+            try:
+                tmp_path.unlink()
+            except Exception:
+                pass
+
+        for f in _catalogue_cache.get("feeds", []):
+            if f["feed_id"] == feed_id:
+                f["is_cached"] = True
+        _districts_cache["ts"] = 0.0
+        return db_path
 
 
 def get_sqlite_conn(feed_id: str) -> sqlite3.Connection:

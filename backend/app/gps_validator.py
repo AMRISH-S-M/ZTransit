@@ -73,11 +73,19 @@ async def _fetch_feed_vehicles(client: httpx.AsyncClient, feed: dict, server_now
     color = STATE_COLORS.get(state, "#2563eb")
     url = feed["vehicle_positions_url"]
 
-    try:
-        resp = await client.get(url)
-        resp.raise_for_status()
-        payload = resp.json()
-    except Exception:
+    payload = None
+    for attempt in range(2):
+        try:
+            resp = await client.get(url)
+            resp.raise_for_status()
+            payload = resp.json()
+            break
+        except Exception:
+            if attempt == 0:
+                await asyncio.sleep(0.4)
+            continue
+
+    if payload is None:
         return (
             StateLiveCount(
                 state=state,
@@ -220,7 +228,8 @@ async def fetch_all_india_live_vehicles(
             selected_feeds = rt_feeds
 
         server_now = int(time.time())
-        async with httpx.AsyncClient(timeout=12.0) as client:
+        limits = httpx.Limits(max_connections=16, max_keepalive_connections=10)
+        async with httpx.AsyncClient(timeout=22.0, follow_redirects=True, limits=limits) as client:
             results = await asyncio.gather(*[_fetch_feed_vehicles(client, f, server_now) for f in selected_feeds])
 
         breakdown: List[StateLiveCount] = []

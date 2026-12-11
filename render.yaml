@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: ztransit-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    branch: master
+    buildCommand: pip install -r requirements.txt && python prewarm.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+  - type: web
+    name: ztransit-web
+    runtime: static
+    rootDir: frontend
+    branch: master
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE
+        fromService:
+          type: web
+          name: ztransit-api
+          envVarKey: RENDER_EXTERNAL_URL
+          # Note: if configuring manually in Render UI, set VITE_API_BASE = https://<backend-domain>.onrender.com/api/v1

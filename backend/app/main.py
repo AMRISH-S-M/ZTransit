@@ -107,7 +107,88 @@ def _calc_duration_min(dep: Optional[str], arr: Optional[str], dist_km: float) -
     return max(5, int(round((dist_km / avg_kmh) * 60))) if dist_km > 0 else 15
 
 
-def _resolve_target_feeds(state: Optional[str], network: Optional[str]) -> List[str]:
+KNOWN_CITY_FEEDS: Dict[str, List[str]] = {
+    "chennai": ["tnstc", "mtc"],
+    "salem": ["tnstc"],
+    "madurai": ["tnstc"],
+    "coimbatore": ["tnstc"],
+    "trichy": ["tnstc"],
+    "tirunelveli": ["tnstc"],
+    "broadway": ["mtc"],
+    "guindy": ["mtc"],
+    "tambaram": ["mtc"],
+    "adyar": ["mtc"],
+    "koyambedu": ["tnstc", "mtc"],
+    "bengaluru": ["ksrtc", "bengaluru"],
+    "bangalore": ["ksrtc", "bengaluru"],
+    "mysuru": ["ksrtc"],
+    "mysore": ["ksrtc"],
+    "tirupati": ["apsrtc"],
+    "vijayawada": ["vijayawada", "apsrtc"],
+    "hyderabad": ["tgsrtc", "hyderabad"],
+    "pune": ["pune", "msrtc"],
+    "mumbai": ["msrtc", "mumbai"],
+    "delhi": ["delhi"],
+    "ahmedabad": ["gsrtc", "ahmedabad"],
+    "jaipur": ["jaipur", "rjrtc"],
+    "kochi": ["kochi", "kerala-ksrtc"],
+}
+
+
+def _guess_state_from_coords(lat: float, lon: float) -> str:
+    best_state = "Tamil Nadu"
+    best_d = float("inf")
+    for st, center in STATE_CENTERS.items():
+        if st == "All India" or len(center) < 2:
+            continue
+        d = _haversine_km(lat, lon, center[1], center[0])
+        if d < best_d:
+            best_d = d
+            best_state = st
+    return best_state
+
+
+def _pick_lightest_feed(candidates: List[dict]) -> Optional[str]:
+    if not candidates:
+        return None
+    ordered = sorted(
+        candidates,
+        key=lambda f: (
+            0 if f["feed_id"] in STATEWIDE_FEEDS else 1,
+            f.get("trips_count") or 999999,
+            f["feed_id"],
+        ),
+    )
+    return ordered[0]["feed_id"]
+
+
+def _infer_feeds_for_query(q_text: Optional[str], state: Optional[str] = None) -> List[str]:
+    raw = (q_text or "").strip().lower()
+    if not raw:
+        return []
+    feeds = get_india_bus_feeds()
+    scoped = [f for f in feeds if not state or state == "All India" or f["state"].lower() == state.lower()]
+    tokens = [t.strip() for t in raw.replace(",", " ").split() if len(t.strip()) >= 3]
+    inferred: List[str] = []
+    for tok in tokens:
+        if tok in KNOWN_CITY_FEEDS:
+            for fid in KNOWN_CITY_FEEDS[tok]:
+                if any(f["feed_id"] == fid for f in scoped) and fid not in inferred:
+                    inferred.append(fid)
+    for f in scoped:
+        hay = f"{f['feed_id']} {f.get('city','')} {f.get('name','')} {f['state']}".lower()
+        if any(tok in hay for tok in tokens) and f["feed_id"] not in inferred:
+            inferred.append(f["feed_id"])
+    return inferred[:2]
+
+
+def _resolve_target_feeds(
+    state: Optional[str],
+    network: Optional[str],
+    q_hint: Optional[str] = None,
+    lat: Optional[float] = None,
+    lon: Optional[float] = None,
+) -> List[str]:
     cached = set(list_cached_feed_ids())
     if network and network not in ("all", ""):
         if network not in cached:
@@ -116,21 +197,58 @@ def _resolve_target_feeds(state: Optional[str], network: Optional[str]) -> List[
 
     feeds = get_india_bus_feeds()
     if state and state not in ("All India", ""):
-        matched = [f["feed_id"] for f in feeds if f["state"].lower() == state.lower()]
-        cached_in_state = [fid for fid in matched if fid in cached]
+        matched = [f for f in feeds if f["state"].lower() == state.lower()]
+        cached_in_state = [f["feed_id"] for f in matched if f["feed_id"] in cached]
         if cached_in_state:
             return cached_in_state
-        if matched:
-            ensure_feed_cached(matched[0])
-            return [matched[0]]
+        best = _pick_lightest_feed(matched)
+        if best:
+            ensure_feed_cached(best)
+            return [best]
         return []
+
+    if lat is not None and lon is not None and not (q_hint or "").strip():
+        state_guess = _guess_state_from_coords(lat, lon)
+        state_feeds = [f for f in feeds if f["state"].lower() == state_guess.lower()]
+        if not any(f["feed_id"] in cached for f in state_feeds):
+            best = _pick_lightest_feed(state_feeds)
+            if best:
+                ensure_feed_cached(best)
+                cached.add(best)
+
+    inferred = _infer_feeds_for_query(q_hint, state)
+    if inferred and not any(fid in cached for fid in inferred):
+        best_inferred = next(
+            (fid for fid in inferred if fid in STATEWIDE_FEEDS),
+            inferred[0],
+        )
+        ensure_feed_cached(best_inferred)
+        cached.add(best_inferred)
+
+    if not cached:
+        ensure_feed_cached("tnstc")
+        cached.add("tnstc")
 
     return sorted(cached)
 
 
 def _nearest_stop_across_cached(lat: float, lon: float, state_hint: Optional[str] = None) -> Optional[StopSummary]:
-    feeds_map = {f["feed_id"]: f for f in get_india_bus_feeds()}
+    feeds = get_india_bus_feeds()
+    feeds_map = {f["feed_id"]: f for f in feeds}
     cached_ids = list_cached_feed_ids()
+
+    target_state = state_hint or _guess_state_from_coords(lat, lon)
+    if target_state:
+        state_matches = [f for f in feeds if f["state"].lower() == target_state.lower()]
+        if state_matches and not any(f["feed_id"] in cached_ids for f in state_matches):
+            best_fid = _pick_lightest_feed(state_matches)
+            if best_fid:
+                try:
+                    ensure_feed_cached(best_fid)
+                    cached_ids = list_cached_feed_ids()
+                except Exception:
+                    pass
+
     # Prioritize feeds in hinted state first
     if state_hint:
         hint_low = state_hint.lower()
@@ -347,7 +465,8 @@ def search_routes(
     q: str = Query("", description="Search by bus/route number or keyword"),
     limit: int = Query(50, ge=1, le=120),
 ):
-    feed_ids = _resolve_target_feeds(state, network)
+    hint = " ".join(x for x in (from_q, to_q, district, q) if x)
+    feed_ids = _resolve_target_feeds(state, network, q_hint=hint, lat=from_lat, lon=from_lon)
     if not feed_ids:
         return []
 
@@ -716,7 +835,7 @@ def search_stops(
     lon: Optional[float] = Query(None),
     limit: int = Query(30, ge=1, le=100),
 ):
-    feed_ids = _resolve_target_feeds(state, network)
+    feed_ids = _resolve_target_feeds(state, network, q_hint=q, lat=lat, lon=lon)
     if not feed_ids:
         return []
 
@@ -724,75 +843,85 @@ def search_stops(
     q_clean = q.strip()
     results: List[StopSummary] = []
 
-    for fid in feed_ids:
-        meta = feeds_map.get(fid, {})
-        conn = get_sqlite_conn(fid)
-        try:
-            if lat is not None and lon is not None and not q_clean:
-                rows = conn.execute(
-                    """
-                    SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon
-                    FROM stops
-                    WHERE ABS(stop_lat - ?) < 0.8 AND ABS(stop_lon - ?) < 0.8
-                    """,
-                    (lat, lon),
-                ).fetchall()
-                for r in rows:
-                    d = _haversine_km(lat, lon, r["stop_lat"], r["stop_lon"])
-                    results.append(
-                        StopSummary(
-                            feed_id=fid,
-                            state=meta.get("state"),
-                            network_name=meta.get("name"),
-                            stop_id=r["stop_id"],
-                            stop_code=r["stop_code"],
-                            stop_name=r["stop_name"],
-                            stop_lat=r["stop_lat"],
-                            stop_lon=r["stop_lon"],
-                            distance_km=round(d, 2),
-                        )
-                    )
-            else:
-                tokens = [t.strip() for t in q_clean.split(",") if t.strip()]
-                like_main = f"%{tokens[0] if tokens else q_clean}%"
-                rows = conn.execute(
-                    """
-                    SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon
-                    FROM stops
-                    WHERE stop_name LIKE ? OR stop_id LIKE ?
-                    ORDER BY
-                      CASE WHEN LOWER(stop_name) = LOWER(?) THEN 0
-                           WHEN stop_name LIKE ? THEN 1
-                           ELSE 2 END,
-                      LENGTH(stop_name),
-                      stop_name
-                    LIMIT ?
-                    """,
-                    (like_main, like_main, q_clean, f"{tokens[0] if tokens else q_clean}%", 20),
-                ).fetchall()
-
-                if not rows and len(tokens) > 1:
-                    like_sec = f"%{tokens[1]}%"
+    def _scan_feeds(target_fids: List[str]) -> None:
+        for fid in target_fids:
+            meta = feeds_map.get(fid, {})
+            conn = get_sqlite_conn(fid)
+            try:
+                if lat is not None and lon is not None and not q_clean:
                     rows = conn.execute(
-                        "SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon FROM stops WHERE stop_name LIKE ? ORDER BY stop_name LIMIT ?",
-                        (like_sec, 15),
+                        """
+                        SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon
+                        FROM stops
+                        WHERE ABS(stop_lat - ?) < 0.8 AND ABS(stop_lon - ?) < 0.8
+                        """,
+                        (lat, lon),
+                    ).fetchall()
+                    for r in rows:
+                        d = _haversine_km(lat, lon, r["stop_lat"], r["stop_lon"])
+                        results.append(
+                            StopSummary(
+                                feed_id=fid,
+                                state=meta.get("state"),
+                                network_name=meta.get("name"),
+                                stop_id=r["stop_id"],
+                                stop_code=r["stop_code"],
+                                stop_name=r["stop_name"],
+                                stop_lat=r["stop_lat"],
+                                stop_lon=r["stop_lon"],
+                                distance_km=round(d, 2),
+                            )
+                        )
+                else:
+                    tokens = [t.strip() for t in q_clean.split(",") if t.strip()]
+                    like_main = f"%{tokens[0] if tokens else q_clean}%"
+                    rows = conn.execute(
+                        """
+                        SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon
+                        FROM stops
+                        WHERE stop_name LIKE ? OR stop_id LIKE ?
+                        ORDER BY
+                          CASE WHEN LOWER(stop_name) = LOWER(?) THEN 0
+                               WHEN stop_name LIKE ? THEN 1
+                               ELSE 2 END,
+                          LENGTH(stop_name),
+                          stop_name
+                        LIMIT ?
+                        """,
+                        (like_main, like_main, q_clean, f"{tokens[0] if tokens else q_clean}%", 20),
                     ).fetchall()
 
-                for r in rows:
-                    results.append(
-                        StopSummary(
-                            feed_id=fid,
-                            state=meta.get("state"),
-                            network_name=meta.get("name"),
-                            stop_id=r["stop_id"],
-                            stop_code=r["stop_code"],
-                            stop_name=r["stop_name"],
-                            stop_lat=r["stop_lat"],
-                            stop_lon=r["stop_lon"],
+                    if not rows and len(tokens) > 1:
+                        like_sec = f"%{tokens[1]}%"
+                        rows = conn.execute(
+                            "SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon FROM stops WHERE stop_name LIKE ? ORDER BY stop_name LIMIT ?",
+                            (like_sec, 15),
+                        ).fetchall()
+
+                    for r in rows:
+                        results.append(
+                            StopSummary(
+                                feed_id=fid,
+                                state=meta.get("state"),
+                                network_name=meta.get("name"),
+                                stop_id=r["stop_id"],
+                                stop_code=r["stop_code"],
+                                stop_name=r["stop_name"],
+                                stop_lat=r["stop_lat"],
+                                stop_lon=r["stop_lon"],
+                            )
                         )
-                    )
-        finally:
-            conn.close()
+            finally:
+                conn.close()
+
+    _scan_feeds(feed_ids)
+
+    # If city stop (e.g. Broadway/Guindy) wasn't in already-cached feeds, try inferred matching feed
+    if not results and q_clean and network in ("all", ""):
+        inferred = [fid for fid in _infer_feeds_for_query(q_clean, state) if fid not in feed_ids]
+        for extra_fid in inferred[:1]:
+            ensure_feed_cached(extra_fid)
+            _scan_feeds([extra_fid])
 
     if lat is not None and lon is not None and not q_clean:
         results.sort(key=lambda s: s.distance_km if s.distance_km is not None else 9999)

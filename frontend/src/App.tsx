@@ -72,18 +72,18 @@ export function App() {
   const [feeds, setFeeds] = useState<IndiaFeed[]>([]);
   const [stateCenters, setStateCenters] = useState<Record<string, [number, number, number]>>({});
   const [districtsByState, setDistrictsByState] = useState<Record<string, DistrictEntry[]>>({});
-  const [selectedState, setSelectedState] = useState<string>("All India");
-  const [selectedDistrictKey, setSelectedDistrictKey] = useState<string>("all");
-  const [selectedNetwork, setSelectedNetwork] = useState<string>("all");
+  const [selectedState, setSelectedState] = useState<string>("Tamil Nadu");
+  const [selectedDistrictKey, setSelectedDistrictKey] = useState<string>("feed::tnstc::");
+  const [selectedNetwork, setSelectedNetwork] = useState<string>("tnstc");
   const [selectedDistrictQuery, setSelectedDistrictQuery] = useState<string>("");
   const [ingestingFeed, setIngestingFeed] = useState<string | null>(null);
   const [viewportTarget, setViewportTarget] = useState<[number, number, number] | null>(null);
 
   // Module 1: Route Search (Source -> Dest + Live Location + Bus Number + GMap features)
-  const [routeFromQuery, setRouteFromQuery] = useState("");
-  const [routeToQuery, setRouteToQuery] = useState("");
+  const [routeFromQuery, setRouteFromQuery] = useState("Chennai");
+  const [routeToQuery, setRouteToQuery] = useState("Salem");
   const [routeFromCoords, setRouteFromCoords] = useState<{ lat: number; lon: number; label: string } | null>(null);
-  const [routeQuery, setRouteQuery] = useState("21G");
+  const [routeQuery, setRouteQuery] = useState("");
   const [routes, setRoutes] = useState<RouteSummary[]>([]);
   const [routesLoading, setRoutesLoading] = useState(false);
   const [routesMsg, setRoutesMsg] = useState<string | null>(null);
@@ -154,22 +154,41 @@ export function App() {
     return districtsByState[selectedState] || [];
   }, [districtsByState, feeds, selectedState, stateCenters]);
 
-  const refreshFeedsCatalogue = async () => {
+  const refreshFeedsCatalogue = async (): Promise<boolean> => {
     try {
       const res = await api.getIndiaFeeds();
       setStates(res.states);
       setFeeds(res.feeds);
       setStateCenters(res.state_centers);
       setDistrictsByState(res.districts_by_state || {});
+      return true;
     } catch (err) {
       setApiError(err instanceof Error ? err.message : "Failed to load India feeds");
+      return false;
     }
   };
 
   useEffect(() => {
-    refreshFeedsCatalogue();
-    handleSearchRoutes({ q: "21G", state: "Tamil Nadu", network: "mtc", autoSelectFirst: true });
-    handleSearchStopsAndPlaces("Hastampatti, Salem", "Tamil Nadu", "all");
+    let active = true;
+    const bootstrap = async () => {
+      const ok = await refreshFeedsCatalogue();
+      if (!active || !ok) return;
+      // Start with the lightweight TNSTC statewide feed (Chennai -> Salem) to avoid heavy cold-start pressure
+      await handleSearchRoutes({
+        fromQ: "Chennai",
+        toQ: "Salem",
+        q: "",
+        state: "Tamil Nadu",
+        network: "tnstc",
+        autoSelectFirst: true,
+      });
+      if (!active) return;
+      await handleSearchStopsAndPlaces("Hastampatti, Salem", "Tamil Nadu", "tnstc");
+    };
+    bootstrap();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const loadLiveVehicles = async (
@@ -776,10 +795,12 @@ export function App() {
           {(activeTab === "routes" || activeTab === "stops") && (
             <div className="mb-4 grid grid-cols-2 gap-2.5 rounded-2xl border border-slate-200 bg-slate-50/90 p-3">
               <div>
-                <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <label htmlFor="state-select" className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   State / UT
                 </label>
                 <select
+                  id="state-select"
+                  name="state"
                   value={selectedState}
                   onChange={(e) => handleStateChange(e.target.value)}
                   className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-blue-500 cursor-pointer"
@@ -792,10 +813,12 @@ export function App() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <label htmlFor="district-select" className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   District / Hub ({districtsInSelectedState.length})
                 </label>
                 <select
+                  id="district-select"
+                  name="district"
                   value={selectedDistrictKey}
                   onChange={(e) => handleDistrictChange(e.target.value)}
                   className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-blue-500 cursor-pointer"
@@ -1131,10 +1154,31 @@ export function App() {
                   </div>
                   {placeSuggestions.map((p, idx) => (
                     <div key={idx} className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
-                      <div className="text-xs font-bold text-slate-900">{p.short_name}</div>
-                      <div className="mt-0.5 text-[11px] text-slate-600">
-                        {p.district ? `${p.district}, ` : ""}
-                        {p.state}
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-slate-900">{p.short_name}</div>
+                          <div className="mt-0.5 text-[11px] text-slate-600">
+                            {p.district ? `${p.district}, ` : ""}
+                            {p.state}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFocusCenter([p.lon, p.lat]);
+                            setHighlightedStop({
+                              feed_id: p.nearest_stop?.feed_id || selectedNetwork || "tnstc",
+                              stop_id: p.nearest_stop?.stop_id || `geo-${idx}`,
+                              stop_name: p.short_name,
+                              stop_lat: p.lat,
+                              stop_lon: p.lon,
+                              state: p.state,
+                            });
+                          }}
+                          className="shrink-0 rounded-md border border-indigo-200 bg-white px-2 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50 cursor-pointer"
+                        >
+                          Locate
+                        </button>
                       </div>
                       {p.nearest_stop && (
                         <div className="mt-2 rounded-lg border border-indigo-100 bg-white p-2">
@@ -1234,12 +1278,12 @@ export function App() {
           {/* MODULE 3: BUS SCHEDULES */}
           {activeTab === "schedules" && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
                   <h2 className="text-base font-extrabold text-slate-900">Bus Schedules &amp; Trips</h2>
                   <p className="text-xs text-slate-500">Trips/day, timings &amp; complete stop sequence</p>
                 </div>
-                <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
+                <div className="flex shrink-0 rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
                   <button
                     type="button"
                     onClick={() => setSchedMode("route")}
@@ -1714,16 +1758,16 @@ export function App() {
           {/* MODULE 5: LIVE BUS MAP (NEARBY BUSES + TRACK SPECIFIC BUS + STATE COLORS) */}
           {activeTab === "live" && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
                   <h2 className="text-base font-extrabold text-slate-900">All-India Live Bus Radar</h2>
-                  <p className="text-xs text-slate-500">Nearby moving buses, track specific vehicle, state colors</p>
+                  <p className="text-xs text-slate-500 leading-snug">Nearby moving buses, track specific vehicle, state colors</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => loadLiveVehicles(liveStateFilter, liveNearbyCoords, liveRadiusKm, liveSearchInput)}
                   disabled={liveLoading}
-                  className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                  className="flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
                 >
                   <RefreshCw size={13} className={liveLoading ? "animate-spin" : ""} />
                   Refresh
@@ -1778,16 +1822,30 @@ export function App() {
 
               {/* Track Specific Bus Search Bar */}
               <form onSubmit={handleTrackSpecificBusSubmit} className="space-y-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <label htmlFor="live-track-input" className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   Track Specific Bus or Route
                 </label>
                 <div className="flex gap-2">
                   <input
+                    id="live-track-input"
+                    name="liveTrackQuery"
                     value={liveSearchInput}
                     onChange={(e) => setLiveSearchInput(e.target.value)}
                     placeholder="Bus ID, route (e.g. 21G, 500D) or state..."
                     className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium outline-none focus:border-blue-500 focus:bg-white"
                   />
+                  {liveSearchInput && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLiveSearchInput("");
+                        loadLiveVehicles(liveStateFilter, liveNearbyCoords, liveRadiusKm, "");
+                      }}
+                      className="shrink-0 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  )}
                   <button
                     type="submit"
                     className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer"
