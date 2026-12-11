@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8001/api/v1";
+const API_BASE = (import.meta.env.VITE_API_BASE || "http://localhost:8001/api/v1").replace(/\/+$/, "");
 
 export interface IndiaFeed {
   feed_id: string;

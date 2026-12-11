@@ -196,6 +196,22 @@ def list_cached_feed_ids() -> List[str]:
     )
 
 
+def _iter_csv_batches(zf: zipfile.ZipFile, filename: str, batch_size: int = 25000):
+    if filename not in zf.namelist():
+        return
+    with zf.open(filename) as f:
+        text = io.TextIOWrapper(f, encoding="utf-8-sig", newline="")
+        reader = csv.DictReader(text)
+        batch = []
+        for row in reader:
+            batch.append(row)
+            if len(batch) >= batch_size:
+                yield batch
+                batch = []
+        if batch:
+            yield batch
+
+
 def _read_csv_rows(zf: zipfile.ZipFile, filename: str) -> List[dict]:
     if filename not in zf.namelist():
         return []
@@ -322,35 +338,35 @@ def ensure_feed_cached(feed_id: str) -> Path:
         ],
     )
 
-    stop_times = _read_csv_rows(zf, "stop_times.txt")
-    cur.executemany(
-        "INSERT INTO stop_times VALUES (?, ?, ?, ?, ?)",
-        [
-            (
-                r["trip_id"],
-                r.get("arrival_time") or "",
-                r.get("departure_time") or "",
-                r["stop_id"],
-                int(r["stop_sequence"]),
-            )
-            for r in stop_times
-        ],
-    )
+    for batch in _iter_csv_batches(zf, "stop_times.txt"):
+        cur.executemany(
+            "INSERT INTO stop_times VALUES (?, ?, ?, ?, ?)",
+            [
+                (
+                    r["trip_id"],
+                    r.get("arrival_time") or "",
+                    r.get("departure_time") or "",
+                    r["stop_id"],
+                    int(r["stop_sequence"]),
+                )
+                for r in batch
+            ],
+        )
 
-    shapes = _read_csv_rows(zf, "shapes.txt")
-    cur.executemany(
-        "INSERT INTO shapes VALUES (?, ?, ?, ?)",
-        [
-            (
-                r["shape_id"],
-                float(r["shape_pt_lat"]),
-                float(r["shape_pt_lon"]),
-                int(r["shape_pt_sequence"]),
-            )
-            for r in shapes
-            if r.get("shape_pt_lat") and r.get("shape_pt_lon")
-        ],
-    )
+    for batch in _iter_csv_batches(zf, "shapes.txt"):
+        cur.executemany(
+            "INSERT INTO shapes VALUES (?, ?, ?, ?)",
+            [
+                (
+                    r["shape_id"],
+                    float(r["shape_pt_lat"]),
+                    float(r["shape_pt_lon"]),
+                    int(r["shape_pt_sequence"]),
+                )
+                for r in batch
+                if r.get("shape_pt_lat") and r.get("shape_pt_lon")
+            ],
+        )
 
     cur.executescript(
         """

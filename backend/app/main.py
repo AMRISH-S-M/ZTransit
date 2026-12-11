@@ -41,10 +41,20 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.get("/")
+def root_health():
+    return {
+        "service": "ZTransit All-India Transit API",
+        "status": "ok",
+        "docs": "/docs",
+        "feeds": "/api/v1/india/feeds",
+    }
 
 _geocode_cache: Dict[str, List[GeocodeSuggestion]] = {}
 
