@@ -1,1 +1,7 @@
 node_modules/
+backend/gtfs_cache/
+backend/.venv/
+*.tmp.db
+__pycache__/
+*.pyc
+.env

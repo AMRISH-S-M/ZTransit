@@ -22,6 +22,10 @@ class RouteSummary(BaseModel):
     route_long_name: str
     route_type: int = 3
     agency_id: Optional[str] = None
+    from_stop_name: Optional[str] = None
+    to_stop_name: Optional[str] = None
+    distance_km: Optional[float] = None
+    estimated_duration_min: Optional[int] = None
 
 
 class StopSummary(BaseModel):
@@ -59,6 +63,8 @@ class RouteDetail(BaseModel):
     route: RouteSummary
     trip_id: Optional[str] = None
     trip_headsign: Optional[str] = None
+    distance_km: Optional[float] = None
+    estimated_duration_min: Optional[int] = None
     stops: List[OrderedStop] = Field(default_factory=list)
     shape: List[List[float]] = Field(default_factory=list, description="List of [lon, lat] pairs")
     schedule: Optional[RouteScheduleSummary] = None
@@ -88,12 +94,16 @@ class JourneyLeg(BaseModel):
     departure_time: str
     arrival_time: str
     stops_count: int
+    distance_km: float = 0.0
+    estimated_duration_min: int = 0
     shape: List[List[float]] = Field(default_factory=list)
 
 
 class JourneyOption(BaseModel):
     type: str = Field(description="'direct', 'transfer', or 'interstate'")
     total_stops: int
+    total_distance_km: float = 0.0
+    estimated_duration_min: int = 0
     summary: Optional[str] = None
     legs: List[JourneyLeg]
 
@@ -110,6 +120,7 @@ class LiveVehicle(BaseModel):
     lon: float
     bearing: Optional[float] = None
     speed: Optional[float] = None
+    distance_km: Optional[float] = None
     gps_timestamp: int
     updated_at_iso: str
     status: str = "LIVE_VERIFIED"

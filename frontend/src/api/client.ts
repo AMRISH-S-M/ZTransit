@@ -12,11 +12,22 @@ export interface IndiaFeed {
   stops_count: number;
 }
 
+export interface DistrictEntry {
+  label: string;
+  feed_id: string;
+  query: string;
+  lat?: number;
+  lon?: number;
+  is_cached: boolean;
+  kind: "feed" | "district";
+}
+
 export interface IndiaFeedsResponse {
   count: number;
   states: string[];
   state_colors: Record<string, string>;
   state_centers: Record<string, [number, number, number]>;
+  districts_by_state: Record<string, DistrictEntry[]>;
   feeds: IndiaFeed[];
 }
 
@@ -29,6 +40,10 @@ export interface RouteSummary {
   route_long_name: string;
   route_type: number;
   agency_id?: string;
+  from_stop_name?: string;
+  to_stop_name?: string;
+  distance_km?: number;
+  estimated_duration_min?: number;
 }
 
 export interface OrderedStop {
@@ -54,6 +69,8 @@ export interface RouteDetail {
   route: RouteSummary;
   trip_id?: string;
   trip_headsign?: string;
+  distance_km?: number;
+  estimated_duration_min?: number;
   stops: OrderedStop[];
   shape: [number, number][];
   schedule?: RouteScheduleSummary;
@@ -105,12 +122,16 @@ export interface JourneyLeg {
   departure_time: string;
   arrival_time: string;
   stops_count: number;
+  distance_km: number;
+  estimated_duration_min: number;
   shape: [number, number][];
 }
 
 export interface JourneyOption {
   type: string;
   total_stops: number;
+  total_distance_km: number;
+  estimated_duration_min: number;
   summary?: string;
   legs: JourneyLeg[];
 }
@@ -127,6 +148,7 @@ export interface LiveVehicle {
   lon: number;
   bearing?: number;
   speed?: number;
+  distance_km?: number;
   gps_timestamp: number;
   updated_at_iso: string;
   status: string;
@@ -155,6 +177,26 @@ export interface LiveVehiclesResponse {
   vehicles: LiveVehicle[];
 }
 
+export interface RouteSearchParams {
+  q?: string;
+  state?: string;
+  network?: string;
+  district?: string;
+  fromQ?: string;
+  toQ?: string;
+  fromLat?: number;
+  fromLon?: number;
+}
+
+export interface LiveVehicleParams {
+  state?: string;
+  network?: string;
+  lat?: number;
+  lon?: number;
+  radiusKm?: number;
+  q?: string;
+}
+
 async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, init);
   if (!res.ok) {
@@ -174,9 +216,25 @@ export const api = {
     if (state && state !== "All India") params.set("state", state);
     return fetchJson<GeocodeSuggestion[]>(`/geocode?${params.toString()}`);
   },
-  searchRoutes: (q: string, state?: string, network = "all") => {
+  searchRoutes: ({
+    q = "",
+    state,
+    network = "all",
+    district,
+    fromQ,
+    toQ,
+    fromLat,
+    fromLon,
+  }: RouteSearchParams) => {
     const params = new URLSearchParams({ network, q, limit: "50" });
     if (state && state !== "All India") params.set("state", state);
+    if (district) params.set("district", district);
+    if (fromQ) params.set("from_q", fromQ);
+    if (toQ) params.set("to_q", toQ);
+    if (fromLat !== undefined && fromLon !== undefined) {
+      params.set("from_lat", String(fromLat));
+      params.set("from_lon", String(fromLon));
+    }
     return fetchJson<RouteSummary[]>(`/routes?${params.toString()}`);
   },
   getRouteDetail: (routeId: string, network = "mtc", direction = 0) =>
@@ -199,9 +257,15 @@ export const api = {
     fetchJson<JourneyOption[]>(
       `/journeys?from_stop_id=${encodeURIComponent(fromStopId)}&to_stop_id=${encodeURIComponent(toStopId)}&from_feed=${encodeURIComponent(fromFeed)}&to_feed=${encodeURIComponent(toFeed)}`
     ),
-  getLiveVehicles: (state?: string, network = "all") => {
+  getLiveVehicles: ({ state, network = "all", lat, lon, radiusKm, q }: LiveVehicleParams = {}) => {
     const params = new URLSearchParams({ network });
     if (state && state !== "All India") params.set("state", state);
+    if (lat !== undefined && lon !== undefined) {
+      params.set("lat", String(lat));
+      params.set("lon", String(lon));
+      if (radiusKm !== undefined) params.set("radius_km", String(radiusKm));
+    }
+    if (q) params.set("q", q);
     return fetchJson<LiveVehiclesResponse>(`/vehicles/live?${params.toString()}`);
   },
 };

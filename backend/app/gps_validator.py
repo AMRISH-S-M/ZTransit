@@ -1,4 +1,5 @@
 import asyncio
+import math
 import time
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
@@ -10,9 +11,18 @@ from app.models import LiveVehicle, LiveVehiclesResponse, NetworkStatus, StateLi
 IST = timezone(timedelta(hours=5, minutes=30))
 MAX_AGE_SECONDS = 300  # 5-minute strict freshness threshold
 MAX_FUTURE_SKEW_SECONDS = 60
-CACHE_TTL_SECONDS = 12
+CACHE_TTL_SECONDS = 25
 
 _cache: dict = {"all_ts": 0.0, "all_resp": None, "status_ts": 0.0, "status_resp": None}
+
+
+def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(min(1.0, math.sqrt(a)))
 
 
 def _is_valid_coord(lat: float | None, lon: float | None) -> bool:
@@ -20,7 +30,6 @@ def _is_valid_coord(lat: float | None, lon: float | None) -> bool:
         return False
     if lat == 0.0 and lon == 0.0:
         return False
-    # India + surrounding reasonable bounds check as well as valid WGS84
     return -90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0
 
 
@@ -96,7 +105,7 @@ async def _fetch_feed_vehicles(client: httpx.AsyncClient, feed: dict, server_now
         v_desc = veh.get("vehicle") or {}
         trip = veh.get("trip") or {}
 
-        vid = str(v_desc.get("id") or ent.get("id") or "").strip()
+        vid = str(v_desc.get("id") or v_desc.get("label") or ent.get("id") or "").strip()
         ts_raw = veh.get("timestamp")
         lat = pos.get("latitude")
         lon = pos.get("longitude")
@@ -151,71 +160,153 @@ async def _fetch_feed_vehicles(client: httpx.AsyncClient, feed: dict, server_now
     return summary, vehicles, rejected_invalid
 
 
-async def fetch_all_india_live_vehicles(state_filter: Optional[str] = None, feed_filter: Optional[str] = None) -> LiveVehiclesResponse:
+async def fetch_all_india_live_vehicles(
+    state_filter: Optional[str] = None,
+    feed_filter: Optional[str] = None,
+    lat: Optional[float] = None,
+    lon: Optional[float] = None,
+    radius_km: float = 50.0,
+    q: Optional[str] = None,
+) -> LiveVehiclesResponse:
     now = time.time()
-    if _cache["all_resp"] and (now - _cache["all_ts"] < CACHE_TTL_SECONDS) and not state_filter and not feed_filter:
-        return _cache["all_resp"]
+    # Reuse cached unfiltered snapshot when doing nearby / search / state queries within TTL
+    base_resp: Optional[LiveVehiclesResponse] = None
+    if not feed_filter and _cache["all_resp"] and (now - _cache["all_ts"] < CACHE_TTL_SECONDS):
+        cached_full: LiveVehiclesResponse = _cache["all_resp"]
+        if not state_filter or state_filter == "All India":
+            base_resp = cached_full
+        else:
+            st_low = state_filter.lower()
+            st_breakdown = [b for b in cached_full.state_breakdown if b.state.lower() == st_low]
+            st_vehicles = [v for v in cached_full.vehicles if v.state.lower() == st_low]
+            if st_breakdown:
+                base_resp = LiveVehiclesResponse(
+                    network=state_filter,
+                    feed_status="LIVE_VERIFIED" if st_vehicles else "FEED_UNAVAILABLE",
+                    message=(
+                        f"Showing {len(st_vehicles):,} verified live buses in {state_filter} (<= 5m old)."
+                        if st_vehicles
+                        else f"Live tracking unavailable for {state_filter}: no fresh verified GPS fixes."
+                    ),
+                    total_received=sum(b.total_received for b in st_breakdown),
+                    verified_count=len(st_vehicles),
+                    rejected_stale=sum(b.rejected_stale for b in st_breakdown),
+                    rejected_invalid=0,
+                    state_breakdown=st_breakdown,
+                    vehicles=st_vehicles,
+                )
 
-    all_feeds = get_india_bus_feeds()
-    rt_feeds = [f for f in all_feeds if f["has_realtime"] and f["vehicle_positions_url"]]
+    if base_resp is None:
+        all_feeds = get_india_bus_feeds()
+        rt_feeds = [f for f in all_feeds if f["has_realtime"] and f["vehicle_positions_url"]]
 
-    if feed_filter and feed_filter != "all":
-        selected_feeds = [f for f in rt_feeds if f["feed_id"] == feed_filter]
-        if not selected_feeds:
-            return LiveVehiclesResponse(
-                network=feed_filter,
-                feed_status="STATIC_DATA_ONLY",
-                message="Live tracking unavailable (static schedule data only for this network).",
-            )
-    elif state_filter and state_filter != "All India":
-        selected_feeds = [f for f in rt_feeds if f["state"].lower() == state_filter.lower()]
-        if not selected_feeds:
-            return LiveVehiclesResponse(
-                network=state_filter,
-                feed_status="STATIC_DATA_ONLY",
-                message=f"Live tracking unavailable for {state_filter} (static schedule data only).",
-            )
+        if feed_filter and feed_filter != "all":
+            selected_feeds = [f for f in rt_feeds if f["feed_id"] == feed_filter]
+            if not selected_feeds:
+                return LiveVehiclesResponse(
+                    network=feed_filter,
+                    feed_status="STATIC_DATA_ONLY",
+                    message="Live tracking unavailable (static schedule data only for this network).",
+                )
+        elif state_filter and state_filter != "All India":
+            selected_feeds = [f for f in rt_feeds if f["state"].lower() == state_filter.lower()]
+            if not selected_feeds:
+                return LiveVehiclesResponse(
+                    network=state_filter,
+                    feed_status="STATIC_DATA_ONLY",
+                    message=f"Live tracking unavailable for {state_filter} (static schedule data only).",
+                )
+        else:
+            selected_feeds = rt_feeds
+
+        server_now = int(time.time())
+        async with httpx.AsyncClient(timeout=12.0) as client:
+            results = await asyncio.gather(*[_fetch_feed_vehicles(client, f, server_now) for f in selected_feeds])
+
+        breakdown: List[StateLiveCount] = []
+        all_vehicles: List[LiveVehicle] = []
+        total_received = 0
+        rejected_stale = 0
+        rejected_invalid = 0
+
+        for summary, vehicles, inv in results:
+            breakdown.append(summary)
+            all_vehicles.extend(vehicles)
+            total_received += summary.total_received
+            rejected_stale += summary.rejected_stale
+            rejected_invalid += inv
+
+        breakdown.sort(key=lambda b: b.verified_count, reverse=True)
+        feed_status = "LIVE_VERIFIED" if all_vehicles else "FEED_UNAVAILABLE"
+        label = feed_filter or state_filter or "All India"
+        msg = (
+            f"Showing {len(all_vehicles):,} verified live buses across {sum(1 for b in breakdown if b.verified_count > 0)} active networks (<= 5m old)."
+            if all_vehicles
+            else f"Live tracking unavailable for {label}: no fresh verified GPS fixes."
+        )
+
+        base_resp = LiveVehiclesResponse(
+            network=label,
+            feed_status=feed_status,
+            message=msg,
+            total_received=total_received,
+            verified_count=len(all_vehicles),
+            rejected_stale=rejected_stale,
+            rejected_invalid=rejected_invalid,
+            state_breakdown=breakdown,
+            vehicles=all_vehicles,
+        )
+        if (not state_filter or state_filter == "All India") and not feed_filter:
+            _cache["all_ts"] = now
+            _cache["all_resp"] = base_resp
+
+    # Apply optional spatial (nearby buses) and/or specific bus/route filter without mutating cache
+    filtered = list(base_resp.vehicles)
+    q_clean = (q or "").strip().lower()
+    if q_clean:
+        filtered = [
+            v
+            for v in filtered
+            if q_clean in v.vehicle_id.lower()
+            or (v.route_id and q_clean in v.route_id.lower())
+            or q_clean in v.network_name.lower()
+            or q_clean in v.state.lower()
+        ]
+
+    if lat is not None and lon is not None:
+        nearby: List[LiveVehicle] = []
+        for v in filtered:
+            d = _haversine_km(lat, lon, v.lat, v.lon)
+            if d <= radius_km:
+                nearby.append(v.model_copy(update={"distance_km": round(d, 2)}))
+        nearby.sort(key=lambda v: v.distance_km if v.distance_km is not None else 9999.0)
+        filtered = nearby
+
+    if lat is not None and lon is not None:
+        if filtered:
+            msg = f"Showing {len(filtered):,} verified nearby buses within {int(radius_km)} km (sorted closest first)."
+            status = "LIVE_VERIFIED"
+        else:
+            msg = f"Live tracking unavailable nearby: 0 verified GPS buses within {int(radius_km)} km (this city/district may have static schedules only)."
+            status = "FEED_UNAVAILABLE" if base_resp.verified_count == 0 else "STATIC_DATA_ONLY"
+    elif q_clean:
+        if filtered:
+            msg = f"Found {len(filtered):,} verified live bus match(es) for \"{q.strip()}\"."
+            status = "LIVE_VERIFIED"
+        else:
+            msg = f"Live tracking unavailable: no active verified GPS bus found matching \"{q.strip()}\"."
+            status = "FEED_UNAVAILABLE"
     else:
-        selected_feeds = rt_feeds
+        return base_resp
 
-    server_now = int(time.time())
-    async with httpx.AsyncClient(timeout=7.5) as client:
-        results = await asyncio.gather(*[_fetch_feed_vehicles(client, f, server_now) for f in selected_feeds])
-
-    breakdown: List[StateLiveCount] = []
-    all_vehicles: List[LiveVehicle] = []
-    total_received = 0
-    rejected_stale = 0
-    rejected_invalid = 0
-
-    for summary, vehicles, inv in results:
-        breakdown.append(summary)
-        all_vehicles.extend(vehicles)
-        total_received += summary.total_received
-        rejected_stale += summary.rejected_stale
-        rejected_invalid += inv
-
-    breakdown.sort(key=lambda b: b.verified_count, reverse=True)
-    feed_status = "LIVE_VERIFIED" if all_vehicles else "FEED_UNAVAILABLE"
-    label = feed_filter or state_filter or "All India"
-    msg = (
-        f"Showing {len(all_vehicles):,} verified live buses across {sum(1 for b in breakdown if b.verified_count > 0)} active networks (<= 5m old)."
-        if all_vehicles
-        else f"Live tracking unavailable for {label}: no fresh verified GPS fixes."
-    )
-
-    resp = LiveVehiclesResponse(
-        network=label,
-        feed_status=feed_status,
+    return LiveVehiclesResponse(
+        network=base_resp.network,
+        feed_status=status,
         message=msg,
-        total_received=total_received,
-        verified_count=len(all_vehicles),
-        rejected_stale=rejected_stale,
-        rejected_invalid=rejected_invalid,
-        state_breakdown=breakdown,
-        vehicles=all_vehicles,
+        total_received=base_resp.total_received,
+        verified_count=len(filtered),
+        rejected_stale=base_resp.rejected_stale,
+        rejected_invalid=base_resp.rejected_invalid,
+        state_breakdown=base_resp.state_breakdown,
+        vehicles=filtered,
     )
-    if not state_filter and not feed_filter:
-        _cache["all_ts"] = now
-        _cache["all_resp"] = resp
-    return resp

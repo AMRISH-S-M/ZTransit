@@ -20,27 +20,30 @@
   font-family: "Space Grotesk", "Inter", sans-serif;
 }
 
-/* ZTransit 3D falling entrance from top of screen straight to center */
+/* ZTransit 3D architectural entrance falling cleanly from top to center */
 @keyframes fallFromTop3D {
   0% {
     opacity: 0;
-    transform: translateY(-78vh) perspective(900px) rotateX(45deg) scale(0.85);
+    transform: translateY(-76vh) perspective(950px) rotateX(48deg) scale(0.84);
   }
-  68% {
+  65% {
     opacity: 1;
-    transform: translateY(10px) perspective(900px) rotateX(-6deg) scale(1.03);
+    transform: translateY(12px) perspective(950px) rotateX(-6deg) scale(1.03);
   }
-  85% {
-    transform: translateY(-4px) perspective(900px) rotateX(4deg) scale(0.99);
+  84% {
+    transform: translateY(-4px) perspective(950px) rotateX(3deg) scale(0.99);
   }
   100% {
     opacity: 1;
-    transform: translateY(0px) perspective(900px) rotateX(8deg) scale(1);
+    transform: translateY(0px) perspective(950px) rotateX(6deg) scale(1);
   }
 }
 
 .ztransit-fall-3d {
-  animation: fallFromTop3D 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fallFromTop3D 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ztransit-3d-text {
   text-shadow:
     0 1px 0 #cbd5e1,
     0 2px 0 #94a3b8,
@@ -48,7 +51,7 @@
     0 4px 0 #475569,
     0 5px 0 #334155,
     0 6px 0 #1e293b,
-    0 16px 32px rgba(37, 99, 235, 0.25);
+    0 16px 32px rgba(15, 23, 42, 0.22);
 }
 
 /* Wheels spin cleanly forward */
@@ -64,7 +67,7 @@
 .wheel-spin {
   transform-box: fill-box;
   transform-origin: center;
-  animation: wheelSpinForward 0.32s linear infinite;
+  animation: wheelSpinForward 0.28s linear infinite;
 }
 
 /* Road dashes scroll BACKWARDS (right-to-left) so bus drives strictly straight ahead */
@@ -73,20 +76,40 @@
     background-position: 0 0;
   }
   100% {
-    background-position: -64px 0;
+    background-position: -72px 0;
   }
 }
 
 .highway-scroll-back {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.92) 0px,
-    rgba(255, 255, 255, 0.92) 24px,
-    transparent 24px,
-    transparent 44px
+    rgba(255, 255, 255, 0.95) 0px,
+    rgba(255, 255, 255, 0.95) 28px,
+    transparent 28px,
+    transparent 72px
   );
-  background-size: 68px 3px;
-  animation: roadScrollBackwards 0.28s linear infinite;
+  background-size: 72px 3.5px;
+  animation: roadScrollBackwards 0.26s linear infinite;
+}
+
+/* Pulsing GPS live-bus beacon ring */
+@keyframes liveBeaconPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.live-beacon-ring {
+  animation: liveBeaconPulse 1.6s cubic-bezier(0.21, 0.98, 0.6, 0.99) infinite;
 }
 
 .maplibregl-map {

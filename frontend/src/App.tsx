@@ -6,36 +6,41 @@ import {
   Crosshair,
   Globe2,
   Loader2,
+  LocateFixed,
   MapPin,
   Navigation,
   Play,
   Radio,
   RefreshCw,
+  Route as RouteIcon,
   Search,
   Sparkles,
   Square,
+  Timer,
 } from "lucide-react";
 import {
   api,
   type DepartureItem,
+  type DistrictEntry,
   type GeocodeSuggestion,
   type IndiaFeed,
   type JourneyOption,
+  type LiveVehicle,
   type LiveVehiclesResponse,
   type RouteDetail,
   type RouteSummary,
   type StopSummary,
 } from "./api/client";
 import { SplashScreen } from "./components/SplashScreen";
-import { TransitMap } from "./components/TransitMap";
+import { TransitMap, type NavigationHud } from "./components/TransitMap";
 
 type ModuleTab = "routes" | "stops" | "schedules" | "journey" | "live";
 
 const QUICK_ROUTES = [
-  { label: "Chennai 21G", q: "21G", state: "Tamil Nadu", feed: "mtc" },
-  { label: "TNSTC Salem", q: "Salem", state: "Tamil Nadu", feed: "tnstc" },
-  { label: "KSRTC Mysuru", q: "Mysuru", state: "Karnataka", feed: "ksrtc" },
-  { label: "APSRTC Tirupati", q: "Tirupati", state: "Andhra Pradesh", feed: "apsrtc" },
+  { label: "Chennai → Salem", from: "Chennai", to: "Salem", q: "", state: "Tamil Nadu", feed: "tnstc" },
+  { label: "Chennai 21G", from: "", to: "", q: "21G", state: "Tamil Nadu", feed: "mtc" },
+  { label: "Salem → Madurai", from: "Salem", to: "Madurai", q: "", state: "Tamil Nadu", feed: "tnstc" },
+  { label: "KSRTC Mysuru", from: "", to: "", q: "Mysuru", state: "Karnataka", feed: "ksrtc" },
 ];
 
 function computeBearing(p1: [number, number], p2: [number, number]): number {
@@ -49,29 +54,45 @@ function computeBearing(p1: [number, number], p2: [number, number]): number {
   return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
 }
 
+function formatDuration(min?: number | null): string {
+  if (!min || min <= 0) return "—";
+  if (min < 60) return `${min} min`;
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return m > 0 ? `${h}h ${m}m` : `${h}h`;
+}
+
 export function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [activeTab, setActiveTab] = useState<ModuleTab>("routes");
   const [apiError, setApiError] = useState<string | null>(null);
 
-  // All-India Catalogue & State/District Filters
+  // All-India Catalogue & Complete State / District Directory
   const [states, setStates] = useState<string[]>(["All India", "Tamil Nadu"]);
   const [feeds, setFeeds] = useState<IndiaFeed[]>([]);
   const [stateCenters, setStateCenters] = useState<Record<string, [number, number, number]>>({});
+  const [districtsByState, setDistrictsByState] = useState<Record<string, DistrictEntry[]>>({});
   const [selectedState, setSelectedState] = useState<string>("All India");
+  const [selectedDistrictKey, setSelectedDistrictKey] = useState<string>("all");
   const [selectedNetwork, setSelectedNetwork] = useState<string>("all");
+  const [selectedDistrictQuery, setSelectedDistrictQuery] = useState<string>("");
   const [ingestingFeed, setIngestingFeed] = useState<string | null>(null);
   const [viewportTarget, setViewportTarget] = useState<[number, number, number] | null>(null);
 
-  // Module 1: Route Search
+  // Module 1: Route Search (Source -> Dest + Live Location + Bus Number + GMap features)
+  const [routeFromQuery, setRouteFromQuery] = useState("");
+  const [routeToQuery, setRouteToQuery] = useState("");
+  const [routeFromCoords, setRouteFromCoords] = useState<{ lat: number; lon: number; label: string } | null>(null);
   const [routeQuery, setRouteQuery] = useState("21G");
   const [routes, setRoutes] = useState<RouteSummary[]>([]);
   const [routesLoading, setRoutesLoading] = useState(false);
+  const [routesMsg, setRoutesMsg] = useState<string | null>(null);
   const [selectedRoute, setSelectedRoute] = useState<RouteDetail | null>(null);
   const [routeDirection, setRouteDirection] = useState<0 | 1>(0);
   const [routeDetailLoading, setRouteDetailLoading] = useState(false);
+  const [routeLiveMsg, setRouteLiveMsg] = useState<string | null>(null);
 
-  // Module 2: Stop Discovery (+ Nominatim Place Suggestions like "Hastampatti, Salem")
+  // Module 2: Stop Discovery
   const [stopQuery, setStopQuery] = useState("Hastampatti, Salem");
   const [stops, setStops] = useState<StopSummary[]>([]);
   const [placeSuggestions, setPlaceSuggestions] = useState<GeocodeSuggestion[]>([]);
@@ -87,9 +108,9 @@ export function App() {
   const [departuresLoading, setDeparturesLoading] = useState(false);
   const [upcomingOnly, setUpcomingOnly] = useState(false);
 
-  // Module 4: Journey Planner (Intra-city, Inter-district, State-to-State + 3D Bus Preview)
-  const [fromQuery, setFromQuery] = useState("Salem");
-  const [toQuery, setToQuery] = useState("Chennai");
+  // Module 4: All-India Journey Planner
+  const [fromQuery, setFromQuery] = useState("Chennai");
+  const [toQuery, setToQuery] = useState("Salem");
   const [fromSuggestions, setFromSuggestions] = useState<StopSummary[]>([]);
   const [toSuggestions, setToSuggestions] = useState<StopSummary[]>([]);
   const [fromStop, setFromStop] = useState<StopSummary | null>(null);
@@ -98,45 +119,81 @@ export function App() {
   const [journeyLoading, setJourneyLoading] = useState(false);
   const [journeyMsg, setJourneyMsg] = useState<string | null>(null);
   const [selectedJourneyIdx, setSelectedJourneyIdx] = useState<number>(0);
+
+  // Shared GMap-style 3D Bus Preview & User Location state
   const [previewShape, setPreviewShape] = useState<[number, number][]>([]);
   const [previewPoint, setPreviewPoint] = useState<[number, number] | null>(null);
   const [previewBearing, setPreviewBearing] = useState<number>(90);
+  const [previewProgressPct, setPreviewProgressPct] = useState<number>(0);
   const [isPreviewing, setIsPreviewing] = useState(false);
   const [refitTrigger, setRefitTrigger] = useState(0);
+  const [userLocation, setUserLocation] = useState<{ lat: number; lon: number; label: string } | null>(null);
 
-  // Module 5: All-India Live Bus Map (State-colored)
+  // Module 5: Live Bus Map (State Colors + Nearby Buses + Track Specific Bus)
   const [liveData, setLiveData] = useState<LiveVehiclesResponse | null>(null);
   const [liveLoading, setLiveLoading] = useState(false);
   const [liveStateFilter, setLiveStateFilter] = useState<string>("All India");
-  const [liveRouteFilter, setLiveRouteFilter] = useState("");
+  const [liveSearchInput, setLiveSearchInput] = useState("");
+  const [liveNearbyCoords, setLiveNearbyCoords] = useState<{ lat: number; lon: number; label: string } | null>(null);
+  const [liveRadiusKm, setLiveRadiusKm] = useState<number>(35);
+  const [trackedVehicle, setTrackedVehicle] = useState<LiveVehicle | null>(null);
   const [autoRefresh, setAutoRefresh] = useState(true);
 
-  const feedsInSelectedState = useMemo(() => {
-    if (selectedState === "All India") return feeds;
-    return feeds.filter((f) => f.state === selectedState);
-  }, [feeds, selectedState]);
+  const districtsInSelectedState = useMemo<DistrictEntry[]>(() => {
+    if (selectedState === "All India") {
+      return feeds.map((f) => ({
+        label: `${f.name} (${f.state})`,
+        feed_id: f.feed_id,
+        query: "",
+        lat: stateCenters[f.state]?.[1],
+        lon: stateCenters[f.state]?.[0],
+        is_cached: f.is_cached,
+        kind: "feed" as const,
+      }));
+    }
+    return districtsByState[selectedState] || [];
+  }, [districtsByState, feeds, selectedState, stateCenters]);
 
-  // Initial load: India feeds + sample route & stops
+  const refreshFeedsCatalogue = async () => {
+    try {
+      const res = await api.getIndiaFeeds();
+      setStates(res.states);
+      setFeeds(res.feeds);
+      setStateCenters(res.state_centers);
+      setDistrictsByState(res.districts_by_state || {});
+    } catch (err) {
+      setApiError(err instanceof Error ? err.message : "Failed to load India feeds");
+    }
+  };
+
   useEffect(() => {
-    api
-      .getIndiaFeeds()
-      .then((res) => {
-        setStates(res.states);
-        setFeeds(res.feeds);
-        setStateCenters(res.state_centers);
-      })
-      .catch((err) => setApiError(err.message));
-
-    handleSearchRoutesText("21G", "Tamil Nadu", "mtc", true);
+    refreshFeedsCatalogue();
+    handleSearchRoutes({ q: "21G", state: "Tamil Nadu", network: "mtc", autoSelectFirst: true });
     handleSearchStopsAndPlaces("Hastampatti, Salem", "Tamil Nadu", "all");
   }, []);
 
-  const loadLiveVehicles = async (st = liveStateFilter) => {
+  const loadLiveVehicles = async (
+    st = liveStateFilter,
+    nearby = liveNearbyCoords,
+    radius = liveRadiusKm,
+    query = liveSearchInput
+  ) => {
     setLiveLoading(true);
     try {
-      const res = await api.getLiveVehicles(st, "all");
+      const res = await api.getLiveVehicles({
+        state: nearby ? "All India" : st,
+        network: "all",
+        lat: nearby?.lat,
+        lon: nearby?.lon,
+        radiusKm: radius,
+        q: query.trim() || undefined,
+      });
       setLiveData(res);
       setApiError(null);
+      if (trackedVehicle) {
+        const updated = res.vehicles.find((v) => v.vehicle_id === trackedVehicle.vehicle_id);
+        if (updated) setTrackedVehicle(updated);
+      }
     } catch (err) {
       setApiError(err instanceof Error ? err.message : "Failed to load live GPS feed");
     } finally {
@@ -146,25 +203,35 @@ export function App() {
 
   useEffect(() => {
     if (activeTab !== "live") return;
-    loadLiveVehicles(liveStateFilter);
+    loadLiveVehicles(liveStateFilter, liveNearbyCoords, liveRadiusKm, liveSearchInput);
     if (!autoRefresh) return;
-    const id = setInterval(() => loadLiveVehicles(liveStateFilter), 15000);
+    const id = setInterval(
+      () => loadLiveVehicles(liveStateFilter, liveNearbyCoords, liveRadiusKm, liveSearchInput),
+      15000
+    );
     return () => clearInterval(id);
-  }, [activeTab, autoRefresh, liveStateFilter]);
+  }, [activeTab, autoRefresh, liveStateFilter, liveNearbyCoords, liveRadiusKm]);
 
-  // Smooth 3D Bus Preview animation along polyline with interpolation & bearing
+  // Determine active route polyline for both map rendering & 3D bus animation
+  const activeShape = useMemo(() => {
+    if (activeTab === "journey") return previewShape;
+    if (activeTab === "routes" || activeTab === "schedules") return selectedRoute?.shape || [];
+    return [];
+  }, [activeTab, previewShape, selectedRoute]);
+
+  // Smooth 3D Bus Preview animation along whichever route polyline is active
   useEffect(() => {
-    if (!isPreviewing || previewShape.length < 2) return;
-    // Build smoothly sampled path (~180 frames)
-    const totalPts = previewShape.length;
-    const step = Math.max(1, Math.floor(totalPts / 140));
+    if (!isPreviewing || activeShape.length < 2) return;
+    const totalPts = activeShape.length;
+    const step = Math.max(1, Math.floor(totalPts / 150));
     let idx = 0;
 
     const id = setInterval(() => {
       const nextIdx = idx + step < totalPts ? idx + step : 0;
-      const currPt = previewShape[idx];
-      const nextPt = previewShape[nextIdx] || currPt;
+      const currPt = activeShape[idx];
+      const nextPt = activeShape[nextIdx] || currPt;
       setPreviewPoint(currPt);
+      setPreviewProgressPct(Math.round((idx / Math.max(1, totalPts - 1)) * 100));
       if (currPt[0] !== nextPt[0] || currPt[1] !== nextPt[1]) {
         setPreviewBearing(computeBearing(currPt, nextPt));
       }
@@ -172,51 +239,128 @@ export function App() {
     }, 80);
 
     return () => clearInterval(id);
-  }, [isPreviewing, previewShape]);
+  }, [isPreviewing, activeShape]);
+
+  const stopPreview = () => {
+    setIsPreviewing(false);
+    setPreviewPoint(null);
+    setPreviewProgressPct(0);
+  };
+
+  const startGMapJourneyPreview = () => {
+    if (activeShape.length < 2) return;
+    setPreviewPoint(activeShape[0]);
+    setPreviewProgressPct(0);
+    setIsPreviewing(true);
+    setRefitTrigger((n) => n + 1);
+  };
 
   const handleStateChange = (newState: string) => {
     setSelectedState(newState);
+    setSelectedDistrictKey("all");
     setSelectedNetwork("all");
+    setSelectedDistrictQuery("");
     if (stateCenters[newState]) {
       setViewportTarget(stateCenters[newState]);
     }
   };
 
-  const handleNetworkChange = async (newFeedId: string) => {
-    setSelectedNetwork(newFeedId);
-    if (newFeedId !== "all") {
-      const meta = feeds.find((f) => f.feed_id === newFeedId);
-      if (meta && !meta.is_cached) {
-        setIngestingFeed(meta.name);
-        try {
-          await api.ingestFeed(newFeedId);
-          setFeeds((prev) =>
-            prev.map((f) => (f.feed_id === newFeedId ? { ...f, is_cached: true } : f))
-          );
-        } catch (err) {
-          setApiError(err instanceof Error ? err.message : "Failed to load feed");
-        } finally {
-          setIngestingFeed(null);
-        }
+  const handleDistrictChange = async (key: string) => {
+    setSelectedDistrictKey(key);
+    if (key === "all") {
+      setSelectedNetwork("all");
+      setSelectedDistrictQuery("");
+      return;
+    }
+
+    const [kind, fid, ...qParts] = key.split("::");
+    const distQuery = qParts.join("::");
+    setSelectedNetwork(fid);
+    setSelectedDistrictQuery(distQuery);
+
+    const meta = feeds.find((f) => f.feed_id === fid);
+    if (meta && !meta.is_cached) {
+      setIngestingFeed(meta.name);
+      try {
+        await api.ingestFeed(fid);
+        await refreshFeedsCatalogue();
+      } catch (err) {
+        setApiError(err instanceof Error ? err.message : "Failed to load network");
+      } finally {
+        setIngestingFeed(null);
       }
-      if (meta && stateCenters[meta.state]) {
-        setViewportTarget(stateCenters[meta.state]);
-      }
+    }
+
+    const matchedEntry = districtsInSelectedState.find(
+      (d) => d.kind === kind && d.feed_id === fid && d.query === distQuery
+    );
+    if (matchedEntry?.lat && matchedEntry?.lon) {
+      setViewportTarget([matchedEntry.lon, matchedEntry.lat, matchedEntry.kind === "district" ? 11.4 : 10.6]);
+    } else if (meta && stateCenters[meta.state]) {
+      setViewportTarget(stateCenters[meta.state]);
+    }
+
+    if (activeTab === "routes") {
+      handleSearchRoutes({
+        q: routeQuery,
+        state: selectedState,
+        network: fid,
+        district: distQuery,
+        fromQ: routeFromQuery,
+        toQ: routeToQuery,
+        fromLat: routeFromCoords?.lat,
+        fromLon: routeFromCoords?.lon,
+        autoSelectFirst: true,
+      });
+    } else if (activeTab === "stops" && distQuery) {
+      setStopQuery(distQuery);
+      handleSearchStopsAndPlaces(distQuery, selectedState, fid);
     }
   };
 
-  const handleSearchRoutesText = async (
-    q: string,
-    st = selectedState,
-    net = selectedNetwork,
-    autoSelectFirst = false
-  ) => {
+  const handleSearchRoutes = async ({
+    q = routeQuery,
+    state = selectedState,
+    network = selectedNetwork,
+    district = selectedDistrictQuery,
+    fromQ = routeFromQuery,
+    toQ = routeToQuery,
+    fromLat = routeFromCoords?.lat,
+    fromLon = routeFromCoords?.lon,
+    autoSelectFirst = false,
+  }: {
+    q?: string;
+    state?: string;
+    network?: string;
+    district?: string;
+    fromQ?: string;
+    toQ?: string;
+    fromLat?: number;
+    fromLon?: number;
+    autoSelectFirst?: boolean;
+  } = {}) => {
     setRoutesLoading(true);
+    setRoutesMsg(null);
     setApiError(null);
     try {
-      const res = await api.searchRoutes(q, st, net);
+      const res = await api.searchRoutes({
+        q,
+        state,
+        network,
+        district,
+        fromQ: fromQ.trim() || undefined,
+        toQ: toQ.trim() || undefined,
+        fromLat,
+        fromLon,
+      });
       setRoutes(res);
-      if (autoSelectFirst && res.length > 0) {
+      if (res.length === 0) {
+        setRoutesMsg(
+          fromQ || toQ
+            ? `No direct corridor route matched "${fromLat ? "Live Location" : fromQ}" → "${toQ}". Try Journey Planner for multi-stop or interstate trips!`
+            : `No routes found matching "${q}" in ${district || state}.`
+        );
+      } else if (autoSelectFirst) {
         await handleSelectRoute(res[0].route_id, res[0].feed_id, 0);
       }
     } catch (err) {
@@ -228,20 +372,63 @@ export function App() {
 
   const handleSelectRoute = async (routeId: string, feedId: string, dir: 0 | 1 = 0) => {
     setRouteDetailLoading(true);
+    setRouteLiveMsg(null);
     setApiError(null);
     try {
       const detail = await api.getRouteDetail(routeId, feedId, dir);
       setSelectedRoute(detail);
       setRouteDirection(dir);
-      setPreviewShape([]);
-      setIsPreviewing(false);
-      setPreviewPoint(null);
+      stopPreview();
       setHighlightedStop(null);
     } catch (err) {
       setApiError(err instanceof Error ? err.message : "Failed to load route details");
     } finally {
       setRouteDetailLoading(false);
     }
+  };
+
+  const handleCheckRouteLiveGps = async () => {
+    if (!selectedRoute) return;
+    setRouteLiveMsg("Checking real-time GPS feed...");
+    try {
+      const res = await api.getLiveVehicles({
+        network: selectedRoute.feed_id,
+        q: selectedRoute.route.route_short_name,
+      });
+      if (res.verified_count > 0) {
+        setLiveData(res);
+        setLiveStateFilter(selectedRoute.route.state || "All India");
+        setLiveSearchInput(selectedRoute.route.route_short_name);
+        setTrackedVehicle(res.vehicles[0]);
+        setActiveTab("live");
+      } else {
+        setRouteLiveMsg(
+          res.feed_status === "STATIC_DATA_ONLY"
+            ? "Live tracking unavailable (this network provides static schedule data only)."
+            : `Live tracking unavailable: no active GPS buses currently reporting for Route ${selectedRoute.route.route_short_name}.`
+        );
+      }
+    } catch {
+      setRouteLiveMsg("Live tracking unavailable right now.");
+    }
+  };
+
+  const handleUseLiveForRouteSource = () => {
+    const applyCoords = (lat: number, lon: number, label: string) => {
+      setRouteFromCoords({ lat, lon, label });
+      setRouteFromQuery(label);
+      setUserLocation({ lat, lon, label });
+      setFocusCenter([lon, lat]);
+    };
+    if (!navigator.geolocation) {
+      applyCoords(13.0827, 80.2707, "Live GPS (Chennai Central)");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => applyCoords(pos.coords.latitude, pos.coords.longitude, "My Live Location"),
+      () => applyCoords(13.0827, 80.2707, "Live GPS (Chennai Central)"),
+      { timeout: 5500 }
+    );
   };
 
   const handleSearchStopsAndPlaces = async (q: string, st = selectedState, net = selectedNetwork) => {
@@ -268,6 +455,7 @@ export function App() {
   const handleFindNearCoords = async (lat: number, lon: number, label: string) => {
     setStopsLoading(true);
     setPlaceSuggestions([]);
+    setUserLocation({ lat, lon, label });
     setStopMsg(`Showing nearest bus stands to ${label}`);
     setFocusCenter([lon, lat]);
     try {
@@ -297,6 +485,32 @@ export function App() {
     );
   };
 
+  const handleUseLiveNearbyBuses = () => {
+    const activateNearby = (lat: number, lon: number, label: string) => {
+      const coords = { lat, lon, label };
+      setUserLocation(coords);
+      setLiveNearbyCoords(coords);
+      setTrackedVehicle(null);
+      setViewportTarget([lon, lat, 12.2]);
+      loadLiveVehicles("All India", coords, liveRadiusKm, liveSearchInput);
+    };
+    if (!navigator.geolocation) {
+      activateNearby(13.0827, 80.2707, "Chennai Hub");
+      return;
+    }
+    setLiveLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => activateNearby(pos.coords.latitude, pos.coords.longitude, "Your Live Location"),
+      () => activateNearby(13.0827, 80.2707, "Chennai Hub"),
+      { timeout: 6000 }
+    );
+  };
+
+  const handleTrackSpecificBusSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    loadLiveVehicles(liveStateFilter, liveNearbyCoords, liveRadiusKm, liveSearchInput);
+  };
+
   const handleViewStopSchedule = async (stop: StopSummary, useUpcoming = upcomingOnly) => {
     setSelectedStopForSched(stop);
     setHighlightedStop(stop);
@@ -322,7 +536,6 @@ export function App() {
     }
     const direct = await api.searchStops(query, "All India", "all");
     if (direct.length > 0) return direct[0];
-    // Fallback to Nominatim locality -> nearest GTFS stop (e.g. "Hastampatti, Salem" -> "Salem")
     const geo = await api.geocodePlace(query);
     if (geo.length > 0 && geo[0].nearest_stop) {
       return geo[0].nearest_stop;
@@ -339,8 +552,7 @@ export function App() {
     setJourneyLoading(true);
     setJourneyMsg(null);
     setJourneys([]);
-    setIsPreviewing(false);
-    setPreviewPoint(null);
+    stopPreview();
 
     try {
       const [fStop, tStop] = await Promise.all([
@@ -349,7 +561,7 @@ export function App() {
       ]);
 
       if (!fStop || !tStop) {
-        setJourneyMsg("Could not locate one of those stops. Try selecting a stop or city like Salem, Chennai, Bengaluru, or Tirupati.");
+        setJourneyMsg("Could not locate one of those stops. Try selecting from suggestions like Chennai, Salem, Bengaluru, or Tirupati.");
         return;
       }
       setFromStop(fStop);
@@ -365,7 +577,7 @@ export function App() {
         setRefitTrigger((n) => n + 1);
       } else {
         setPreviewShape([]);
-        setJourneyMsg(`No bus connection found between ${fStop.stop_name} (${fStop.state}) and ${tStop.stop_name} (${tStop.state}).`);
+        setJourneyMsg(`No practical bus corridor found between ${fStop.stop_name} (${fStop.state}) and ${tStop.stop_name} (${tStop.state}).`);
       }
     } catch (err) {
       setJourneyMsg(err instanceof Error ? err.message : "Failed to plan journey");
@@ -376,15 +588,16 @@ export function App() {
 
   const filteredLiveVehicles = useMemo(() => {
     const list = liveData?.vehicles || [];
-    const q = liveRouteFilter.trim().toLowerCase();
+    const q = liveSearchInput.trim().toLowerCase();
     if (!q) return list;
     return list.filter(
       (v) =>
         (v.route_id && v.route_id.toLowerCase().includes(q)) ||
         v.vehicle_id.toLowerCase().includes(q) ||
-        v.state.toLowerCase().includes(q)
+        v.state.toLowerCase().includes(q) ||
+        v.network_name.toLowerCase().includes(q)
     );
-  }, [liveData, liveRouteFilter]);
+  }, [liveData, liveSearchInput]);
 
   const groupedRouteDepartures = useMemo(() => {
     const times = selectedRoute?.schedule?.departures || [];
@@ -404,11 +617,41 @@ export function App() {
     return buckets.filter((b) => b.items.length > 0);
   }, [selectedRoute]);
 
-  const activeShape = useMemo(() => {
-    if (activeTab === "journey") return previewShape;
-    if (activeTab === "routes" || activeTab === "schedules") return selectedRoute?.shape || [];
-    return [];
-  }, [activeTab, previewShape, selectedRoute]);
+  const activeNavHud: NavigationHud | null = useMemo(() => {
+    if (activeTab === "journey" && journeys[selectedJourneyIdx]) {
+      const j = journeys[selectedJourneyIdx];
+      const names = j.legs.map((l) => l.route_short_name).join(" → ");
+      const corridor =
+        j.legs.length > 0
+          ? `${j.legs[0].from_stop_name} → ${j.legs[j.legs.length - 1].to_stop_name}`
+          : `${fromQuery} → ${toQuery}`;
+      return {
+        routeName: `Route ${names}`,
+        corridor,
+        distanceKm: j.total_distance_km,
+        durationMin: j.estimated_duration_min,
+        progressPct: previewProgressPct,
+        isPreviewing,
+        onStop: isPreviewing ? stopPreview : undefined,
+      };
+    }
+    if ((activeTab === "routes" || activeTab === "schedules") && selectedRoute && (isPreviewing || selectedRoute.distance_km)) {
+      const corridor =
+        selectedRoute.stops.length >= 2
+          ? `${selectedRoute.stops[0].stop_name} → ${selectedRoute.stops[selectedRoute.stops.length - 1].stop_name}`
+          : selectedRoute.route.route_long_name;
+      return {
+        routeName: `Bus ${selectedRoute.route.route_short_name}`,
+        corridor,
+        distanceKm: selectedRoute.distance_km,
+        durationMin: selectedRoute.estimated_duration_min,
+        progressPct: previewProgressPct,
+        isPreviewing,
+        onStop: isPreviewing ? stopPreview : undefined,
+      };
+    }
+    return null;
+  }, [activeTab, journeys, selectedJourneyIdx, selectedRoute, isPreviewing, previewProgressPct, fromQuery, toQuery]);
 
   const tabs: { id: ModuleTab; label: string; icon: React.ReactNode }[] = [
     { id: "routes", label: "Route Search", icon: <Bus size={15} /> },
@@ -422,58 +665,62 @@ export function App() {
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-50 text-slate-900">
       {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
 
-      {/* Top Navigation Bar */}
+      {/* Polished Top Navigation Bar */}
       <header className="z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200/90 bg-white/95 px-4 sm:px-6 shadow-xs backdrop-blur">
-        {/* Bus-Structure ZTransit Emblem (no Chennai MTC subtitle) */}
+        {/* Redesigned ZTransit Bus-Crest Brand Button (No Chennai MTC subtitle) */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setShowSplash(true)}
             title="Replay ZTransit Intro"
-            className="flex items-center gap-2.5 rounded-xl py-1 pr-2 transition hover:bg-slate-100 cursor-pointer"
+            className="group flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/90 px-2.5 py-1.5 shadow-xs transition hover:border-blue-300 hover:shadow-sm cursor-pointer"
           >
-            <svg viewBox="0 0 64 42" className="h-9 w-13 shrink-0 drop-shadow-sm" aria-label="ZTransit Bus Logo">
-              <defs>
-                <linearGradient id="topLogoBody" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#3b82f6" />
-                  <stop offset="100%" stopColor="#1d4ed8" />
-                </linearGradient>
-              </defs>
-              {/* Roof AC pod */}
-              <rect x="16" y="2" width="28" height="4" rx="2" fill="#93c5fd" />
-              {/* Sleek Bus Body */}
-              <path
-                d="M6,7 L50,7 Q58,7 60,17 L61,30 Q61,34 55,34 L8,34 Q4,34 4,29 L5,11 Q5,7 6,7 Z"
-                fill="url(#topLogoBody)"
-              />
-              {/* Windows */}
-              <rect x="9" y="11" width="12" height="8" rx="2" fill="#e0f2fe" />
-              <rect x="24" y="11" width="12" height="8" rx="2" fill="#e0f2fe" />
-              <path d="M39,11 L54,11 Q57,11 58,19 L39,19 Z" fill="#bae6fd" />
-              {/* Z Transit Lightning Stripe integrated into bus side */}
-              <path
-                d="M10,23 L23,23 L13,29 L26,29"
-                stroke="#34d399"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-              <rect x="30" y="25" width="22" height="2.5" rx="1.2" fill="#ffffff" opacity="0.85" />
-              {/* Headlight & Wheels */}
-              <circle cx="58" cy="28" r="2" fill="#fde047" />
-              <circle cx="17" cy="35" r="5" fill="#0f172a" stroke="#ffffff" strokeWidth="1.8" />
-              <circle cx="47" cy="35" r="5" fill="#0f172a" stroke="#ffffff" strokeWidth="1.8" />
-            </svg>
+            <div className="relative flex h-9 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 via-blue-950 to-blue-800 shadow-inner">
+              <svg viewBox="0 0 64 40" className="h-7 w-10" aria-label="ZTransit Bus Crest">
+                <defs>
+                  <linearGradient id="dashCoachGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#f8fafc" />
+                    <stop offset="100%" stopColor="#cbd5e1" />
+                  </linearGradient>
+                </defs>
+                {/* AC Roof Pods */}
+                <rect x="14" y="3" width="14" height="3" rx="1.5" fill="#93c5fd" />
+                <rect x="34" y="3" width="14" height="3" rx="1.5" fill="#93c5fd" />
+                {/* Sleek Coach Body */}
+                <path
+                  d="M6,7 L51,7 Q58,7 60,17 L60,30 Q60,33 55,33 L8,33 Q5,33 5,28 L5,11 Q5,7 6,7 Z"
+                  fill="url(#dashCoachGrad)"
+                />
+                {/* Panoramic Tinted Windows */}
+                <path d="M8,10 L46,10 L48,20 L8,20 Z" fill="#0f172a" />
+                <path d="M50,10 L56,10 Q58,13 59,20 L50,20 Z" fill="#0284c7" />
+                {/* Cobalt/Emerald Z Ribbon */}
+                <path d="M6,23 L59,23 L59,26.5 L6,26.5 Z" fill="#2563eb" />
+                <path
+                  d="M11,22 L21,22 L13,29 L23,29"
+                  stroke="#34d399"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+                {/* Headlight & Wheels */}
+                <circle cx="57" cy="28" r="2.1" fill="#fde047" />
+                <circle cx="17" cy="34" r="4.8" fill="#0f172a" stroke="#e2e8f0" strokeWidth="1.6" />
+                <circle cx="47" cy="34" r="4.8" fill="#0f172a" stroke="#e2e8f0" strokeWidth="1.6" />
+              </svg>
+            </div>
             <span className="font-display text-xl font-black tracking-tight text-slate-900">
-              <span className="text-blue-600">Z</span>Transit
+              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                Z
+              </span>
+              <span className="text-slate-900">Transit</span>
             </span>
           </button>
 
-          {/* All-India State Quick Pill */}
-          <div className="hidden 2xl:flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
-            <Globe2 size={14} className="text-blue-600" />
-            <span>India ({feeds.length || 80} networks)</span>
+          <div className="hidden 2xl:flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50/70 px-3 py-1 text-xs font-bold text-emerald-700">
+            <Globe2 size={14} className="text-emerald-600" />
+            <span>All-India ({feeds.length || 75} networks)</span>
           </div>
         </div>
 
@@ -486,10 +733,10 @@ export function App() {
                 key={t.id}
                 type="button"
                 onClick={() => setActiveTab(t.id)}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 sm:px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                   active
                     ? "bg-blue-600 text-white shadow-sm shadow-blue-600/30"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-slate-900"
+                    : "bg-slate-100/90 text-slate-700 hover:bg-slate-200/80 hover:text-slate-900"
                 }`}
               >
                 {t.icon}
@@ -510,7 +757,7 @@ export function App() {
         >
           <span>
             {ingestingFeed
-              ? `Downloading & indexing ${ingestingFeed} GTFS data from Reclaim City...`
+              ? `Indexing ${ingestingFeed} district GTFS network...`
               : `Notice: ${apiError}`}
           </span>
           {apiError && (
@@ -523,14 +770,14 @@ export function App() {
 
       {/* Main Split Workspace */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
-        {/* Left Interactive Sidebar */}
-        <aside className="flex w-[370px] lg:w-[410px] shrink-0 flex-col border-r border-slate-200 bg-white overflow-y-auto p-5">
-          {/* Shared State & District/Network Filter Bar (for Route Search & Stop Discovery) */}
+        {/* Left Interactive Panel */}
+        <aside className="flex w-[385px] lg:w-[425px] shrink-0 flex-col border-r border-slate-200 bg-white overflow-y-auto p-5">
+          {/* Shared State & Complete District Selector (Route Search & Stop Discovery) */}
           {(activeTab === "routes" || activeTab === "stops") && (
-            <div className="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-3">
+            <div className="mb-4 grid grid-cols-2 gap-2.5 rounded-2xl border border-slate-200 bg-slate-50/90 p-3">
               <div>
                 <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  State
+                  State / UT
                 </label>
                 <select
                   value={selectedState}
@@ -546,19 +793,19 @@ export function App() {
               </div>
               <div>
                 <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  District / Network
+                  District / Hub ({districtsInSelectedState.length})
                 </label>
                 <select
-                  value={selectedNetwork}
-                  onChange={(e) => handleNetworkChange(e.target.value)}
+                  value={selectedDistrictKey}
+                  onChange={(e) => handleDistrictChange(e.target.value)}
                   className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-blue-500 cursor-pointer"
                 >
                   <option value="all">
                     All in {selectedState === "All India" ? "India" : selectedState}
                   </option>
-                  {feedsInSelectedState.map((f) => (
-                    <option key={f.feed_id} value={f.feed_id}>
-                      {f.name} {f.is_cached ? "✓" : "(Load)"}
+                  {districtsInSelectedState.map((d, i) => (
+                    <option key={`${d.kind}-${d.feed_id}-${d.query}-${i}`} value={`${d.kind}::${d.feed_id}::${d.query}`}>
+                      {d.label} {d.kind === "feed" ? (d.is_cached ? "✓" : "(Load)") : ""}
                     </option>
                   ))}
                 </select>
@@ -566,36 +813,88 @@ export function App() {
             </div>
           )}
 
-          {/* MODULE 1: ROUTE SEARCH */}
+          {/* MODULE 1: ROUTE SEARCH (Source -> Destination + Live GPS + Bus Number + GMap Features) */}
           {activeTab === "routes" && (
             <div className="space-y-4">
               <div>
-                <h2 className="text-base font-bold text-slate-900">All-India Bus Route Search</h2>
+                <h2 className="text-base font-extrabold text-slate-900">All-India Bus Route Search</h2>
                 <p className="text-xs text-slate-500">
-                  Search routes by number, city, or corridor across India
+                  Search by <strong>Source → Destination</strong>, <strong>Live GPS Location</strong>, or <strong>Bus Number</strong>
                 </p>
               </div>
 
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  handleSearchRoutesText(routeQuery);
+                  handleSearchRoutes();
                 }}
-                className="flex gap-2"
+                className="space-y-2 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-3"
               >
-                <input
-                  value={routeQuery}
-                  onChange={(e) => setRouteQuery(e.target.value)}
-                  placeholder="Route no., Salem, Madurai, 21G, Tirupati..."
-                  className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
-                />
-                <button
-                  type="submit"
-                  disabled={routesLoading}
-                  className="flex items-center justify-center rounded-xl bg-blue-600 px-4 text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
-                >
-                  {routesLoading ? <Loader2 size={17} className="animate-spin" /> : <Search size={17} />}
-                </button>
+                {/* Source Input + Live GPS button */}
+                <div className="relative flex gap-1.5">
+                  <input
+                    value={routeFromQuery}
+                    onChange={(e) => {
+                      setRouteFromQuery(e.target.value);
+                      setRouteFromCoords(null);
+                    }}
+                    placeholder="From source stop / city (optional)..."
+                    className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium outline-none transition focus:border-blue-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleUseLiveForRouteSource}
+                    title="Use Live Location as Source"
+                    className={`flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-2 text-[11px] font-bold transition cursor-pointer ${
+                      routeFromCoords
+                        ? "border-blue-600 bg-blue-600 text-white"
+                        : "border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100"
+                    }`}
+                  >
+                    <Crosshair size={13} />
+                    Live GPS
+                  </button>
+                </div>
+
+                {/* Destination Input */}
+                <div className="flex gap-1.5">
+                  <input
+                    value={routeToQuery}
+                    onChange={(e) => setRouteToQuery(e.target.value)}
+                    placeholder="To destination (e.g. Salem, Madurai, T.Nagar)..."
+                    className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium outline-none transition focus:border-blue-500"
+                  />
+                  <button
+                    type="button"
+                    title="Swap Source & Destination"
+                    onClick={() => {
+                      setRouteFromQuery(routeToQuery);
+                      setRouteToQuery(routeFromQuery);
+                      setRouteFromCoords(null);
+                    }}
+                    className="flex shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-2.5 text-slate-600 hover:bg-slate-100 cursor-pointer"
+                  >
+                    <ArrowLeftRight size={13} />
+                  </button>
+                </div>
+
+                {/* Bus Number / Route Name + Search CTA */}
+                <div className="flex gap-2 pt-0.5">
+                  <input
+                    value={routeQuery}
+                    onChange={(e) => setRouteQuery(e.target.value)}
+                    placeholder="Bus no. or keyword (e.g. 21G, 422, 175)..."
+                    className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold outline-none transition focus:border-blue-500"
+                  />
+                  <button
+                    type="submit"
+                    disabled={routesLoading}
+                    className="flex shrink-0 items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+                  >
+                    {routesLoading ? <Loader2 size={14} className="animate-spin" /> : <Search size={14} />}
+                    Search
+                  </button>
+                </div>
               </form>
 
               <div className="flex flex-wrap items-center gap-1.5">
@@ -605,9 +904,22 @@ export function App() {
                     type="button"
                     onClick={() => {
                       setSelectedState(qr.state);
+                      setSelectedDistrictKey(`feed::${qr.feed}::`);
                       setSelectedNetwork(qr.feed);
+                      setSelectedDistrictQuery("");
+                      setRouteFromQuery(qr.from);
+                      setRouteToQuery(qr.to);
+                      setRouteFromCoords(null);
                       setRouteQuery(qr.q);
-                      handleSearchRoutesText(qr.q, qr.state, qr.feed, true);
+                      handleSearchRoutes({
+                        q: qr.q,
+                        state: qr.state,
+                        network: qr.feed,
+                        district: "",
+                        fromQ: qr.from,
+                        toQ: qr.to,
+                        autoSelectFirst: true,
+                      });
                     }}
                     className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 cursor-pointer"
                   >
@@ -616,32 +928,78 @@ export function App() {
                 ))}
               </div>
 
+              {routesMsg && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                  {routesMsg}
+                </div>
+              )}
+
+              {/* GMap-Featured Selected Route Card */}
               {selectedRoute && (
-                <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50/90 to-indigo-50/60 p-3.5 shadow-xs">
+                <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50/90 to-indigo-50/70 p-3.5 shadow-xs">
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-2">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span className="inline-block rounded-lg bg-blue-600 px-2.5 py-0.5 text-xs font-extrabold text-white">
-                          {selectedRoute.route.route_short_name}
+                          Bus {selectedRoute.route.route_short_name}
                         </span>
-                        <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600 border border-slate-200">
+                        <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600">
                           {selectedRoute.route.state || "India"} • {(selectedRoute.feed_id || "mtc").toUpperCase()}
                         </span>
                       </div>
-                      <div className="mt-1.5 text-xs font-semibold text-slate-800">
+                      <div className="mt-1.5 text-xs font-bold text-slate-900">
                         {selectedRoute.stops.length >= 2
                           ? `${selectedRoute.stops[0].stop_name} → ${selectedRoute.stops[selectedRoute.stops.length - 1].stop_name}`
                           : selectedRoute.route.route_long_name}
-                      </div>
-                      <div className="mt-1 text-[11px] text-slate-600">
-                        {selectedRoute.stops.length} stops •{" "}
-                        <strong>{selectedRoute.schedule?.trips_per_day ?? 0} trips/day</strong>
                       </div>
                     </div>
                     {routeDetailLoading && <Loader2 size={16} className="animate-spin text-blue-600" />}
                   </div>
 
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  {/* GMap Distance / ETA / Frequency Metrics */}
+                  <div className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-xl border border-blue-100 bg-white/85 p-2 text-center">
+                    <div>
+                      <div className="text-[10px] font-bold uppercase text-slate-400">Distance</div>
+                      <div className="font-display text-xs font-extrabold text-slate-900">
+                        {selectedRoute.distance_km ? `${selectedRoute.distance_km} km` : "—"}
+                      </div>
+                    </div>
+                    <div className="border-x border-slate-200">
+                      <div className="text-[10px] font-bold uppercase text-slate-400">Est. Time</div>
+                      <div className="font-display text-xs font-extrabold text-emerald-700">
+                        {formatDuration(selectedRoute.estimated_duration_min)}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-bold uppercase text-slate-400">Frequency</div>
+                      <div className="font-display text-xs font-extrabold text-blue-700">
+                        {selectedRoute.schedule?.trips_per_day ?? 0} trips/day
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* GMap Actions: Start Journey, Live Tracking, Switch Direction, Schedule */}
+                  <div className="mt-2.5 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => (isPreviewing ? stopPreview() : startGMapJourneyPreview())}
+                      className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-white shadow-xs transition cursor-pointer ${
+                        isPreviewing ? "bg-rose-600 hover:bg-rose-700" : "bg-emerald-600 hover:bg-emerald-700"
+                      }`}
+                    >
+                      {isPreviewing ? <Square size={13} /> : <Play size={13} />}
+                      {isPreviewing ? "Stop Journey" : "Start Journey"}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleCheckRouteLiveGps}
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700 cursor-pointer"
+                    >
+                      <LocateFixed size={13} />
+                      Live Tracking
+                    </button>
+
                     <button
                       type="button"
                       onClick={() =>
@@ -651,10 +1009,10 @@ export function App() {
                           routeDirection === 0 ? 1 : 0
                         )
                       }
-                      className="flex items-center gap-1 rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50 cursor-pointer"
+                      className="flex items-center justify-center gap-1 rounded-xl border border-blue-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-blue-700 hover:bg-blue-50 cursor-pointer"
                     >
-                      <ArrowLeftRight size={13} />
-                      Switch Direction
+                      <ArrowLeftRight size={12} />
+                      Reverse Dir
                     </button>
                     <button
                       type="button"
@@ -662,12 +1020,18 @@ export function App() {
                         setSchedMode("route");
                         setActiveTab("schedules");
                       }}
-                      className="flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer"
+                      className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
                     >
-                      <Clock size={13} />
-                      View Full Schedule
+                      <Clock size={12} />
+                      Full Schedule
                     </button>
                   </div>
+
+                  {routeLiveMsg && (
+                    <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-800">
+                      {routeLiveMsg}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -690,12 +1054,21 @@ export function App() {
                         <span className="font-display text-sm font-extrabold text-blue-700">
                           {r.route_short_name}
                         </span>
-                        <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
-                          {r.state || "India"} ({(r.feed_id || "mtc").toUpperCase()})
-                        </span>
+                        <div className="flex items-center gap-1.5">
+                          {r.distance_km != null && (
+                            <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                              {r.distance_km} km • {formatDuration(r.estimated_duration_min)}
+                            </span>
+                          )}
+                          <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+                            {r.state || "India"} ({(r.feed_id || "mtc").toUpperCase()})
+                          </span>
+                        </div>
                       </div>
                       <div className="mt-1 text-xs text-slate-600 line-clamp-2">
-                        {r.route_long_name || r.network_name}
+                        {r.from_stop_name && r.to_stop_name
+                          ? `${r.from_stop_name} → ${r.to_stop_name} (${r.route_long_name})`
+                          : r.route_long_name || r.network_name}
                       </div>
                     </button>
                   );
@@ -708,9 +1081,9 @@ export function App() {
           {activeTab === "stops" && (
             <div className="space-y-4">
               <div>
-                <h2 className="text-base font-bold text-slate-900">All-India Stop &amp; Locality Search</h2>
+                <h2 className="text-base font-extrabold text-slate-900">All-India Stop &amp; Locality Search</h2>
                 <p className="text-xs text-slate-500">
-                  Try any locality or stop, e.g. &ldquo;Hastampatti, Salem&rdquo; or &ldquo;Guindy&rdquo;
+                  Search any locality or stand, e.g. &ldquo;Hastampatti, Salem&rdquo; or &ldquo;Guindy&rdquo;
                 </p>
               </div>
 
@@ -751,24 +1124,20 @@ export function App() {
                 </div>
               )}
 
-              {/* Geocoded Locality Suggestions (e.g. Hastampatti, Salem -> Nearest Bus Stand) */}
               {placeSuggestions.length > 0 && (
                 <div className="space-y-2">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
                     Locality &amp; District Suggestions
                   </div>
                   {placeSuggestions.map((p, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3"
-                    >
+                    <div key={idx} className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
                       <div className="text-xs font-bold text-slate-900">{p.short_name}</div>
                       <div className="mt-0.5 text-[11px] text-slate-600">
                         {p.district ? `${p.district}, ` : ""}
                         {p.state}
                       </div>
                       {p.nearest_stop && (
-                        <div className="mt-2 rounded-lg bg-white p-2 border border-indigo-100">
+                        <div className="mt-2 rounded-lg border border-indigo-100 bg-white p-2">
                           <div className="text-[11px] font-semibold text-blue-700">
                             Nearest Bus Hub: {p.nearest_stop.stop_name} ({p.nearest_stop.distance_km} km)
                           </div>
@@ -816,7 +1185,6 @@ export function App() {
                 </div>
               )}
 
-              {/* Direct GTFS Bus Stops */}
               {stops.length > 0 && (
                 <div className="space-y-2">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -831,14 +1199,10 @@ export function App() {
                           isActive ? "border-blue-500 bg-blue-50/60" : "border-slate-200 bg-white"
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <div className="text-sm font-bold text-slate-900">{s.stop_name}</div>
-                            <div className="mt-0.5 text-[11px] text-slate-500">
-                              {s.state || "India"} ({(s.feed_id || "mtc").toUpperCase()}) • ID: {s.stop_id}
-                              {s.distance_km != null ? ` • ${s.distance_km} km away` : ""}
-                            </div>
-                          </div>
+                        <div className="text-sm font-bold text-slate-900">{s.stop_name}</div>
+                        <div className="mt-0.5 text-[11px] text-slate-500">
+                          {s.state || "India"} ({(s.feed_id || "mtc").toUpperCase()}) • ID: {s.stop_id}
+                          {s.distance_km != null ? ` • ${s.distance_km} km away` : ""}
                         </div>
                         <div className="mt-2.5 flex gap-2">
                           <button
@@ -867,12 +1231,12 @@ export function App() {
             </div>
           )}
 
-          {/* MODULE 3: ENHANCED BUS SCHEDULES */}
+          {/* MODULE 3: BUS SCHEDULES */}
           {activeTab === "schedules" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">Bus Schedules &amp; Trips</h2>
+                  <h2 className="text-base font-extrabold text-slate-900">Bus Schedules &amp; Trips</h2>
                   <p className="text-xs text-slate-500">Trips/day, timings &amp; complete stop sequence</p>
                 </div>
                 <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
@@ -902,9 +1266,7 @@ export function App() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between rounded-xl border border-blue-200 bg-blue-50/70 p-3">
                       <div>
-                        <div className="text-xs font-bold text-blue-700">
-                          {selectedStopForSched.stop_name}
-                        </div>
+                        <div className="text-xs font-bold text-blue-700">{selectedStopForSched.stop_name}</div>
                         <div className="text-[11px] text-slate-500">
                           {selectedStopForSched.state || "India"} • {(selectedStopForSched.feed_id || "mtc").toUpperCase()}
                         </div>
@@ -964,9 +1326,7 @@ export function App() {
                   </div>
                 ) : (
                   <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center">
-                    <p className="text-xs text-slate-500 mb-3">
-                      Pick a stop in Stop Discovery to inspect its departures.
-                    </p>
+                    <p className="mb-3 text-xs text-slate-500">Pick a stop in Stop Discovery to inspect its departures.</p>
                     <button
                       type="button"
                       onClick={() => setActiveTab("stops")}
@@ -978,7 +1338,6 @@ export function App() {
                 )
               ) : selectedRoute ? (
                 <div className="space-y-4">
-                  {/* Trips Per Day + Operating Days Summary Card */}
                   <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50/70 p-3.5">
                     <div className="flex items-center justify-between">
                       <span className="rounded-lg bg-blue-600 px-2.5 py-0.5 text-xs font-extrabold text-white">
@@ -992,6 +1351,10 @@ export function App() {
                       {selectedRoute.stops.length >= 2
                         ? `${selectedRoute.stops[0].stop_name} → ${selectedRoute.stops[selectedRoute.stops.length - 1].stop_name}`
                         : selectedRoute.route.route_long_name}
+                    </div>
+                    <div className="mt-1.5 flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+                      {selectedRoute.distance_km && <span>{selectedRoute.distance_km} km</span>}
+                      {selectedRoute.estimated_duration_min && <span>{formatDuration(selectedRoute.estimated_duration_min)}</span>}
                     </div>
                     {selectedRoute.schedule && (
                       <div className="mt-2.5 space-y-2">
@@ -1018,9 +1381,20 @@ export function App() {
                         )}
                       </div>
                     )}
+                    {selectedRoute.shape.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => (isPreviewing ? stopPreview() : startGMapJourneyPreview())}
+                        className={`mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold text-white transition cursor-pointer ${
+                          isPreviewing ? "bg-rose-600 hover:bg-rose-700" : "bg-amber-500 hover:bg-amber-600"
+                        }`}
+                      >
+                        {isPreviewing ? <Square size={13} /> : <Play size={13} />}
+                        {isPreviewing ? "Stop 3D Bus Preview" : "Start 3D Bus Preview Along Schedule"}
+                      </button>
+                    )}
                   </div>
 
-                  {/* Grouped Daily Departure Timings */}
                   {groupedRouteDepartures.length > 0 && (
                     <div className="space-y-2.5">
                       <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -1044,7 +1418,6 @@ export function App() {
                     </div>
                   )}
 
-                  {/* Full Route Stop Sequence */}
                   <div>
                     <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                       Covered Stops &amp; Timings ({selectedRoute.stops.length} stops)
@@ -1077,7 +1450,7 @@ export function App() {
                             }`}
                           />
                           <span className="truncate pr-2 font-medium text-slate-800">
-                            <span className="text-slate-400 mr-1.5">#{st.stop_sequence}</span>
+                            <span className="mr-1.5 text-slate-400">#{st.stop_sequence}</span>
                             {st.stop_name}
                           </span>
                           <span className="shrink-0 font-semibold text-slate-500 tabular-nums">
@@ -1090,9 +1463,7 @@ export function App() {
                 </div>
               ) : (
                 <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center">
-                  <p className="text-xs text-slate-500 mb-3">
-                    Select any route in Route Search to view trips/day, timings, and stop coverage.
-                  </p>
+                  <p className="mb-3 text-xs text-slate-500">Select any route in Route Search to view schedule details.</p>
                   <button
                     type="button"
                     onClick={() => setActiveTab("routes")}
@@ -1105,13 +1476,13 @@ export function App() {
             </div>
           )}
 
-          {/* MODULE 4: ALL-INDIA & STATE-TO-STATE JOURNEY PLANNER */}
+          {/* MODULE 4: ALL-INDIA & STATE-TO-STATE JOURNEY PLANNER (NO UNNECESSARY DETOURS) */}
           {activeTab === "journey" && (
             <div className="space-y-4">
               <div>
-                <h2 className="text-base font-bold text-slate-900">All-India Journey Planner</h2>
+                <h2 className="text-base font-extrabold text-slate-900">All-India Journey Planner</h2>
                 <p className="text-xs text-slate-500">
-                  Intra-city, district-to-district &amp; state-to-state bus planning
+                  Direct corridors, inter-district &amp; interstate route options with distance &amp; ETA
                 </p>
               </div>
 
@@ -1130,11 +1501,11 @@ export function App() {
                         setFromSuggestions([]);
                       }
                     }}
-                    placeholder="From city / stop (e.g. Salem, Hastampatti, Broadway)"
+                    placeholder="From city / stop (e.g. Chennai, Salem, Broadway)"
                     className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 focus:bg-white"
                   />
                   {fromSuggestions.length > 0 && (
-                    <div className="absolute z-30 mt-1 w-full rounded-xl border border-slate-200 bg-white shadow-lg max-h-48 overflow-y-auto">
+                    <div className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg">
                       {fromSuggestions.map((s) => (
                         <button
                           key={`${s.feed_id}-${s.stop_id}`}
@@ -1185,11 +1556,11 @@ export function App() {
                         setToSuggestions([]);
                       }
                     }}
-                    placeholder="To city / stop (e.g. Chennai, Bengaluru, Tirupati)"
+                    placeholder="To city / stop (e.g. Salem, Bengaluru, Madurai)"
                     className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 focus:bg-white"
                   />
                   {toSuggestions.length > 0 && (
-                    <div className="absolute z-30 mt-1 w-full rounded-xl border border-slate-200 bg-white shadow-lg max-h-48 overflow-y-auto">
+                    <div className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg">
                       {toSuggestions.map((s) => (
                         <button
                           key={`${s.feed_id}-${s.stop_id}`}
@@ -1217,16 +1588,15 @@ export function App() {
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                 >
                   {journeyLoading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-                  Find Bus Journeys
+                  Find Direct &amp; Possible Routes
                 </button>
               </form>
 
-              {/* Inter-District & State-to-State Sample Trips */}
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  ["Salem", "Chennai"],
-                  ["Chennai", "Bengaluru"],
+                  ["Chennai", "Salem"],
                   ["Salem", "Madurai"],
+                  ["Chennai", "Bengaluru"],
                   ["Broadway", "Guindy"],
                 ].map(([f, t]) => (
                   <button
@@ -1247,7 +1617,7 @@ export function App() {
               </div>
 
               {journeyMsg && (
-                <div className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
+                <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
                   {journeyMsg}
                 </div>
               )}
@@ -1264,8 +1634,7 @@ export function App() {
                         const merged = j.legs.flatMap((l) => l.shape);
                         setPreviewShape(merged);
                         setHighlightedStop(null);
-                        setIsPreviewing(false);
-                        setPreviewPoint(null);
+                        stopPreview();
                         setRefitTrigger((n) => n + 1);
                       }}
                       className={`w-full rounded-xl border p-3 text-left transition cursor-pointer ${
@@ -1274,7 +1643,7 @@ export function App() {
                           : "border-slate-200 bg-white hover:border-blue-300"
                       }`}
                     >
-                      <div className="flex items-center justify-between mb-1.5">
+                      <div className="mb-1.5 flex items-center justify-between gap-2">
                         <span
                           className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
                             j.type === "interstate"
@@ -1290,9 +1659,16 @@ export function App() {
                               ? "Direct Bus"
                               : "1 Transfer"}
                         </span>
-                        <span className="text-xs font-semibold text-slate-500">
-                          {j.total_stops} stops
-                        </span>
+                        <div className="flex items-center gap-2 text-[11px] font-bold text-slate-700">
+                          <span className="inline-flex items-center gap-1 text-slate-800">
+                            <RouteIcon size={11} className="text-blue-600" />
+                            {j.total_distance_km} km
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-emerald-700">
+                            <Timer size={11} />
+                            {formatDuration(j.estimated_duration_min)}
+                          </span>
+                        </div>
                       </div>
                       {j.summary && (
                         <div className="mb-1 text-[11px] font-semibold text-indigo-600">{j.summary}</div>
@@ -1301,16 +1677,16 @@ export function App() {
                         <div key={lIdx} className="mt-1.5 border-t border-slate-100 pt-1.5 first:border-0 first:pt-0">
                           <div className="flex items-center justify-between">
                             <span className="font-display text-sm font-extrabold text-blue-700">
-                              {leg.route_short_name}
+                              Bus {leg.route_short_name}
                               <span className="ml-1.5 text-[10px] font-semibold text-slate-500">
                                 ({(leg.feed_id || "mtc").toUpperCase()})
                               </span>
                             </span>
                             <span className="text-xs font-semibold text-slate-700 tabular-nums">
-                              {leg.departure_time} → {leg.arrival_time}
+                              {leg.departure_time?.slice(0, 5)} → {leg.arrival_time?.slice(0, 5)}
                             </span>
                           </div>
-                          <div className="text-[11px] text-slate-500 mt-0.5">
+                          <div className="mt-0.5 text-[11px] text-slate-500">
                             {leg.from_stop_name} → {leg.to_stop_name} ({leg.stops_count} stops)
                           </div>
                         </div>
@@ -1323,37 +1699,29 @@ export function App() {
               {previewShape.length > 1 && (
                 <button
                   type="button"
-                  onClick={() => {
-                    const next = !isPreviewing;
-                    setIsPreviewing(next);
-                    if (next) {
-                      setRefitTrigger((n) => n + 1);
-                    } else {
-                      setPreviewPoint(null);
-                    }
-                  }}
+                  onClick={() => (isPreviewing ? stopPreview() : startGMapJourneyPreview())}
                   className={`flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer ${
-                    isPreviewing ? "bg-rose-600 hover:bg-rose-700" : "bg-amber-500 hover:bg-amber-600"
+                    isPreviewing ? "bg-rose-600 hover:bg-rose-700" : "bg-emerald-600 hover:bg-emerald-700"
                   }`}
                 >
                   {isPreviewing ? <Square size={14} /> : <Play size={14} />}
-                  {isPreviewing ? "Stop 3D Bus Preview" : "Start 3D Bus Preview (Schedule-based)"}
+                  {isPreviewing ? "Stop 3D Journey Preview" : "Start Journey (3D Bus Preview)"}
                 </button>
               )}
             </div>
           )}
 
-          {/* MODULE 5: ALL-INDIA STATE-COLORED LIVE BUS MAP */}
+          {/* MODULE 5: LIVE BUS MAP (NEARBY BUSES + TRACK SPECIFIC BUS + STATE COLORS) */}
           {activeTab === "live" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">All-India Live Bus Map</h2>
-                  <p className="text-xs text-slate-500">Color-coded by State (verified GPS &le; 5m)</p>
+                  <h2 className="text-base font-extrabold text-slate-900">All-India Live Bus Radar</h2>
+                  <p className="text-xs text-slate-500">Nearby moving buses, track specific vehicle, state colors</p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => loadLiveVehicles(liveStateFilter)}
+                  onClick={() => loadLiveVehicles(liveStateFilter, liveNearbyCoords, liveRadiusKm, liveSearchInput)}
                   disabled={liveLoading}
                   className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
                 >
@@ -1361,6 +1729,107 @@ export function App() {
                   Refresh
                 </button>
               </div>
+
+              {/* Nearby Moving Buses + Radius Selector */}
+              <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-3 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-800">
+                    Nearby Moving Buses
+                  </span>
+                  <div className="flex gap-1">
+                    {[15, 35, 75].map((r) => (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => setLiveRadiusKm(r)}
+                        className={`rounded-md px-2 py-0.5 text-[10px] font-bold cursor-pointer ${
+                          liveRadiusKm === r ? "bg-blue-600 text-white" : "bg-white text-slate-600"
+                        }`}
+                      >
+                        {r} km
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={handleUseLiveNearbyBuses}
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-2 text-xs font-bold text-white shadow-xs hover:bg-blue-700 cursor-pointer"
+                  >
+                    <Crosshair size={14} />
+                    {liveNearbyCoords ? `Nearby (${liveNearbyCoords.label})` : "Find Nearby Live Buses"}
+                  </button>
+                  {liveNearbyCoords && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLiveNearbyCoords(null);
+                        setViewportTarget(stateCenters["All India"]);
+                        loadLiveVehicles(liveStateFilter, null, liveRadiusKm, liveSearchInput);
+                      }}
+                      className="rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                    >
+                      All India
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Track Specific Bus Search Bar */}
+              <form onSubmit={handleTrackSpecificBusSubmit} className="space-y-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  Track Specific Bus or Route
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    value={liveSearchInput}
+                    onChange={(e) => setLiveSearchInput(e.target.value)}
+                    placeholder="Bus ID, route (e.g. 21G, 500D) or state..."
+                    className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium outline-none focus:border-blue-500 focus:bg-white"
+                  />
+                  <button
+                    type="submit"
+                    className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer"
+                  >
+                    <LocateFixed size={13} />
+                    Track
+                  </button>
+                </div>
+              </form>
+
+              {/* Tracked Bus Locked Card */}
+              {trackedVehicle && (
+                <div className="rounded-2xl border-2 border-emerald-500 bg-emerald-50/90 p-3 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2.5 w-2.5 animate-ping rounded-full bg-emerald-600" />
+                      <span className="font-display text-sm font-black text-slate-900">
+                        Tracking Bus {trackedVehicle.vehicle_id}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setTrackedVehicle(null)}
+                      className="text-[11px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
+                    >
+                      Unlock
+                    </button>
+                  </div>
+                  <div className="mt-1 text-xs font-semibold text-slate-700">
+                    {trackedVehicle.state} • {trackedVehicle.network_name}
+                    {trackedVehicle.route_id ? ` • Route ${trackedVehicle.route_id}` : ""}
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap gap-3 text-[11px] font-bold text-emerald-800">
+                    <span>GPS: {trackedVehicle.lat.toFixed(4)}, {trackedVehicle.lon.toFixed(4)}</span>
+                    {trackedVehicle.speed != null && trackedVehicle.speed > 0 && (
+                      <span>{Math.round(trackedVehicle.speed * 3.6)} km/h</span>
+                    )}
+                    {trackedVehicle.distance_km != null && <span>{trackedVehicle.distance_km} km away</span>}
+                    <span>Updated {trackedVehicle.updated_at_iso}</span>
+                  </div>
+                </div>
+              )}
 
               {liveData ? (
                 <>
@@ -1373,9 +1842,7 @@ export function App() {
                   >
                     <div
                       className={`text-xs font-extrabold uppercase tracking-wide ${
-                        liveData.feed_status === "LIVE_VERIFIED"
-                          ? "text-emerald-700"
-                          : "text-rose-700"
+                        liveData.feed_status === "LIVE_VERIFIED" ? "text-emerald-700" : "text-rose-700"
                       }`}
                     >
                       {liveData.feed_status === "LIVE_VERIFIED"
@@ -1399,18 +1866,19 @@ export function App() {
                     </div>
                   </div>
 
-                  {/* State Color Legend & Click-to-Filter */}
+                  {/* State Color Legend */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-700">Live States Color Legend</span>
                       <button
                         type="button"
                         onClick={() => {
+                          setLiveNearbyCoords(null);
                           setLiveStateFilter("All India");
                           if (stateCenters["All India"]) setViewportTarget(stateCenters["All India"]);
                         }}
                         className={`rounded-md px-2 py-0.5 text-[11px] font-bold cursor-pointer ${
-                          liveStateFilter === "All India"
+                          liveStateFilter === "All India" && !liveNearbyCoords
                             ? "bg-blue-600 text-white"
                             : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                         }`}
@@ -1424,11 +1892,12 @@ export function App() {
                           key={st.feed_id}
                           type="button"
                           onClick={() => {
+                            setLiveNearbyCoords(null);
                             setLiveStateFilter(st.state);
                             if (stateCenters[st.state]) setViewportTarget(stateCenters[st.state]);
                           }}
                           className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition cursor-pointer ${
-                            liveStateFilter === st.state
+                            liveStateFilter === st.state && !liveNearbyCoords
                               ? "border-blue-500 bg-blue-50/70"
                               : "border-slate-200 bg-white hover:bg-slate-50"
                           }`}
@@ -1451,60 +1920,64 @@ export function App() {
                     </div>
                   </div>
 
-                  {/* Filter live vehicles */}
+                  {/* Verified Buses List with Click-to-Track */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-semibold text-slate-700">
-                        Buses ({filteredLiveVehicles.length.toLocaleString()})
-                      </label>
+                      <span className="text-xs font-bold text-slate-700">
+                        Active Verified Buses ({filteredLiveVehicles.length.toLocaleString()})
+                      </span>
                       <button
                         type="button"
                         onClick={() => setAutoRefresh((v) => !v)}
                         className={`rounded-md px-2 py-0.5 text-[11px] font-bold cursor-pointer ${
-                          autoRefresh
-                            ? "bg-emerald-100 text-emerald-700"
-                            : "bg-slate-100 text-slate-500"
+                          autoRefresh ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"
                         }`}
                       >
-                        Auto-refresh: {autoRefresh ? "ON (15s)" : "OFF"}
+                        Auto-refresh: {autoRefresh ? "ON" : "OFF"}
                       </button>
                     </div>
-                    <input
-                      value={liveRouteFilter}
-                      onChange={(e) => setLiveRouteFilter(e.target.value)}
-                      placeholder="Filter by state, route, or vehicle ID..."
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs outline-none focus:border-blue-500 focus:bg-white"
-                    />
-                  </div>
 
-                  <div className="space-y-1.5">
-                    {filteredLiveVehicles.slice(0, 35).map((v) => (
-                      <button
-                        key={`${v.feed_id}-${v.vehicle_id}`}
-                        type="button"
-                        onClick={() => setFocusCenter([v.lon, v.lat])}
-                        className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs transition hover:border-blue-400 hover:bg-blue-50/30 cursor-pointer"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span
-                            className="h-2.5 w-2.5 rounded-full shrink-0"
-                            style={{ backgroundColor: v.state_color }}
-                          />
-                          <div>
-                            <span className="font-bold text-slate-900">Bus {v.vehicle_id}</span>
-                            <span className="ml-1.5 text-[10px] text-slate-500">{v.state}</span>
-                            {v.route_id && (
-                              <span className="ml-1.5 rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
-                                {v.route_id}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        <span className="text-[11px] font-semibold text-emerald-600 tabular-nums">
-                          {v.updated_at_iso}
-                        </span>
-                      </button>
-                    ))}
+                    <div className="space-y-1.5">
+                      {filteredLiveVehicles.slice(0, 40).map((v) => {
+                        const isTracked = trackedVehicle?.vehicle_id === v.vehicle_id;
+                        return (
+                          <button
+                            key={`${v.feed_id}-${v.vehicle_id}`}
+                            type="button"
+                            onClick={() => setTrackedVehicle(v)}
+                            className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition cursor-pointer ${
+                              isTracked
+                                ? "border-emerald-500 bg-emerald-50/80 shadow-xs"
+                                : "border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/30"
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span
+                                className="h-2.5 w-2.5 rounded-full shrink-0"
+                                style={{ backgroundColor: v.state_color }}
+                              />
+                              <div className="min-w-0 truncate">
+                                <span className="font-bold text-slate-900">Bus {v.vehicle_id}</span>
+                                <span className="ml-1.5 text-[10px] text-slate-500">{v.state}</span>
+                                {v.route_id && (
+                                  <span className="ml-1.5 rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
+                                    {v.route_id}
+                                  </span>
+                                )}
+                                {v.distance_km != null && (
+                                  <span className="ml-1.5 text-[10px] font-bold text-cyan-700">
+                                    {v.distance_km} km
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                            <span className="shrink-0 text-[11px] font-bold text-emerald-600 tabular-nums">
+                              {isTracked ? "Tracking" : v.updated_at_iso}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </>
               ) : (
@@ -1516,17 +1989,20 @@ export function App() {
           )}
         </aside>
 
-        {/* Right: Full-Height Interactive MapLibre Canvas */}
+        {/* Right: Interactive MapLibre Canvas */}
         <main className="relative min-w-0 flex-1">
           <TransitMap
             shape={activeShape}
             stops={activeTab === "routes" || activeTab === "schedules" ? selectedRoute?.stops || [] : []}
             highlightedStop={activeTab === "stops" || activeTab === "schedules" ? highlightedStop : null}
             liveVehicles={activeTab === "live" ? filteredLiveVehicles : []}
-            previewPoint={activeTab === "journey" ? previewPoint : null}
+            trackedVehicle={activeTab === "live" ? trackedVehicle : null}
+            userLocation={userLocation}
+            previewPoint={previewPoint}
             previewBearing={previewBearing}
             focusCenter={focusCenter}
             viewportTarget={viewportTarget}
+            navigationHud={activeNavHud}
             refitTrigger={refitTrigger}
           />
         </main>
