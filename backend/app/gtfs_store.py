@@ -302,6 +302,8 @@ def ensure_feed_cached(feed_id: str) -> Path:
                     CREATE TABLE trips (trip_id TEXT PRIMARY KEY, route_id TEXT, service_id TEXT, trip_headsign TEXT, direction_id INTEGER, shape_id TEXT);
                     CREATE TABLE stop_times (trip_id TEXT, arrival_time TEXT, departure_time TEXT, stop_id TEXT, stop_sequence INTEGER);
                     CREATE TABLE shapes (shape_id TEXT, shape_pt_lat REAL, shape_pt_lon REAL, shape_pt_sequence INTEGER);
+                    CREATE TABLE fare_attributes (fare_id TEXT PRIMARY KEY, price REAL, currency_type TEXT, payment_method INTEGER, transfers INTEGER);
+                    CREATE TABLE fare_rules (fare_id TEXT, route_id TEXT, origin_id TEXT, destination_id TEXT, contains_id TEXT);
                     """
                 )
 
@@ -412,6 +414,29 @@ def ensure_feed_cached(feed_id: str) -> Path:
                     )
                 conn.commit()
 
+                for batch in _iter_csv_batches(
+                    zf, "fare_attributes.txt", ["fare_id", "price", "currency_type", "payment_method", "transfers"]
+                ):
+                    rows_fa = []
+                    for fid_row, price_s, curr, pm, tr in batch:
+                        if not fid_row or not price_s:
+                            continue
+                        try:
+                            rows_fa.append((fid_row, float(price_s), curr or "INR", int(pm) if pm else 0, int(tr) if tr not in ("", None) else -1))
+                        except ValueError:
+                            continue
+                    if rows_fa:
+                        cur.executemany("INSERT OR IGNORE INTO fare_attributes VALUES (?, ?, ?, ?, ?)", rows_fa)
+
+                for batch in _iter_csv_batches(
+                    zf, "fare_rules.txt", ["fare_id", "route_id", "origin_id", "destination_id", "contains_id"]
+                ):
+                    cur.executemany(
+                        "INSERT INTO fare_rules VALUES (?, ?, ?, ?, ?)",
+                        [(fa, r_id or "", orig or "", dest or "", cont or "") for fa, r_id, orig, dest, cont in batch if fa],
+                    )
+                conn.commit()
+
                 cur.executescript(
                     """
                     CREATE INDEX idx_routes_short ON routes (route_short_name);
@@ -420,6 +445,7 @@ def ensure_feed_cached(feed_id: str) -> Path:
                     CREATE INDEX idx_st_trip ON stop_times (trip_id, stop_sequence);
                     CREATE INDEX idx_st_stop ON stop_times (stop_id);
                     CREATE INDEX idx_shapes_id ON shapes (shape_id, shape_pt_sequence);
+                    CREATE INDEX idx_fare_rules_route ON fare_rules (route_id);
                     """
                 )
                 conn.commit()
@@ -543,19 +569,50 @@ def get_districts_by_state(force: bool = False) -> Dict[str, List[dict]]:
                                 break
 
             by_state.setdefault(st, {})
-            for name, lat, lon in rows:
-                clean = name.strip()
-                if not clean or clean in by_state[st]:
-                    continue
-                by_state[st][clean] = {
-                    "label": clean,
-                    "feed_id": fid,
-                    "query": clean,
-                    "lat": lat,
-                    "lon": lon,
-                    "is_cached": True,
-                    "kind": "district",
-                }
+            if fid == "tnstc":
+                from app.tn_districts import DUPLICATE_TN_VARIANTS, NON_TN_TNSTC_STOPS, get_tn_38_districts
+
+                for d in get_tn_38_districts():
+                    dname = d["district"]
+                    by_state[st][dname] = {
+                        "label": f"{dname} District ({d['hub']})",
+                        "feed_id": "tnstc",
+                        "query": dname,
+                        "lat": d["lat"],
+                        "lon": d["lon"],
+                        "is_cached": True,
+                        "kind": "district",
+                    }
+                for name, lat, lon in rows:
+                    clean = name.strip()
+                    low = clean.lower()
+                    if not clean or low in NON_TN_TNSTC_STOPS or low in DUPLICATE_TN_VARIANTS:
+                        continue
+                    if clean in by_state[st]:
+                        continue
+                    by_state[st][clean] = {
+                        "label": clean,
+                        "feed_id": fid,
+                        "query": clean,
+                        "lat": lat,
+                        "lon": lon,
+                        "is_cached": True,
+                        "kind": "district",
+                    }
+            else:
+                for name, lat, lon in rows:
+                    clean = name.strip()
+                    if not clean or clean in by_state[st]:
+                        continue
+                    by_state[st][clean] = {
+                        "label": clean,
+                        "feed_id": fid,
+                        "query": clean,
+                        "lat": lat,
+                        "lon": lon,
+                        "is_cached": True,
+                        "kind": "district",
+                    }
         finally:
             conn.close()
 

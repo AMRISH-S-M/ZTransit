@@ -45,11 +45,19 @@ export interface RouteSummary {
   route_short_name: string;
   route_long_name: string;
   route_type: number;
+  mode_label?: string;
   agency_id?: string;
   from_stop_name?: string;
   to_stop_name?: string;
   distance_km?: number;
   estimated_duration_min?: number;
+  fare_amount?: number;
+  fare_currency?: string;
+  fare_label?: string;
+  fare_source?: string;
+  fare_tiers?: Record<string, number>;
+  women_free_eligible?: boolean;
+  has_realtime?: boolean;
 }
 
 export interface OrderedStop {
@@ -104,6 +112,22 @@ export interface GeocodeSuggestion {
   nearest_stop?: StopSummary;
 }
 
+export interface SuggestItem {
+  label: string;
+  clean_name: string;
+  stop_id?: string;
+  feed_id?: string;
+  state?: string;
+  category: string;
+}
+
+export interface SuggestResponse {
+  query: string;
+  did_you_mean?: string;
+  corrected_query?: string;
+  items: SuggestItem[];
+}
+
 export interface DepartureItem {
   feed_id: string;
   trip_id: string;
@@ -114,6 +138,33 @@ export interface DepartureItem {
   departure_time: string;
 }
 
+export interface AccessTransportOption {
+  mode: string;
+  distance_km: number;
+  duration_min: number;
+  fare_display: string;
+  route_short_name?: string;
+  board_stop_name?: string;
+  next_departures: string[];
+  note?: string;
+}
+
+export interface StopAccessPlan {
+  stop_id: string;
+  stop_name: string;
+  feed_id: string;
+  stop_lat: number;
+  stop_lon: number;
+  user_lat: number;
+  user_lon: number;
+  distance_km: number;
+  walk_duration_min: number;
+  auto_duration_min: number;
+  shape: [number, number][];
+  transports: AccessTransportOption[];
+  next_stop_departures: DepartureItem[];
+}
+
 export interface JourneyLeg {
   feed_id: string;
   network_name?: string;
@@ -121,6 +172,8 @@ export interface JourneyLeg {
   route_id: string;
   route_short_name: string;
   route_long_name: string;
+  route_type?: number;
+  mode_label?: string;
   from_stop_id: string;
   from_stop_name: string;
   to_stop_id: string;
@@ -130,11 +183,29 @@ export interface JourneyLeg {
   stops_count: number;
   distance_km: number;
   estimated_duration_min: number;
+  fare_amount?: number;
+  fare_currency?: string;
+  fare_label?: string;
+  fare_source?: string;
+  fare_tiers?: Record<string, number>;
+  women_free_eligible?: boolean;
+  has_realtime?: boolean;
+  stops?: OrderedStop[];
   shape: [number, number][];
 }
 
 export interface JourneyOption {
   type: string;
+  transfers_count: number;
+  is_best?: boolean;
+  transport_modes?: string[];
+  fare_amount?: number;
+  fare_currency?: string;
+  fare_label?: string;
+  fare_source?: string;
+  fare_tiers?: Record<string, number>;
+  women_free_eligible?: boolean;
+  has_live_tracking?: boolean;
   total_stops: number;
   total_distance_km: number;
   estimated_duration_min: number;
@@ -194,6 +265,23 @@ export interface RouteSearchParams {
   fromLon?: number;
 }
 
+export interface VehicleInsight {
+  feed_id: string;
+  vehicle_id: string;
+  route_short_name?: string;
+  route_long_name?: string;
+  origin_stop?: string;
+  destination_stop?: string;
+  nearest_stop_name?: string;
+  nearest_stop_lat?: number;
+  nearest_stop_lon?: number;
+  nearest_stop_distance_km?: number;
+  next_stop_name?: string;
+  next_stop_distance_km?: number;
+  direction_label?: string;
+  bearing?: number;
+}
+
 export interface LiveVehicleParams {
   state?: string;
   network?: string;
@@ -239,6 +327,11 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   getIndiaFeeds: () => fetchJson<IndiaFeedsResponse>("/india/feeds"),
+  suggestPlaces: (q: string, state?: string, network = "all", mode: "routes" | "journey" = "routes", limit = 12) => {
+    const params = new URLSearchParams({ q, network, mode, limit: String(limit) });
+    if (state && state !== "All India") params.set("state", state);
+    return fetchJson<SuggestResponse>(`/suggest?${params.toString()}`);
+  },
   ingestFeed: (feedId: string) =>
     fetchJson<{ ok: boolean; feed_id: string; size_mb: number }>(`/india/ingest/${encodeURIComponent(feedId)}`, {
       method: "POST",
@@ -285,10 +378,49 @@ export const api = {
     if (afterTime) params.set("after_time", afterTime);
     return fetchJson<DepartureItem[]>(`/stops/${encodeURIComponent(stopId)}/departures?${params.toString()}`);
   },
-  planJourney: (fromStopId: string, toStopId: string, fromFeed = "mtc", toFeed = "mtc") =>
+  getStopAccessPlan: (stopId: string, feedId: string, userLat: number, userLon: number) => {
+    const params = new URLSearchParams({
+      feed_id: feedId,
+      user_lat: String(userLat),
+      user_lon: String(userLon),
+    });
+    return fetchJson<StopAccessPlan>(`/stops/${encodeURIComponent(stopId)}/access-plan?${params.toString()}`);
+  },
+  planJourney: (fromStopId: string, toStopId: string, fromFeed = "mtc", toFeed = "mtc", maxTransfers = 5) =>
     fetchJson<JourneyOption[]>(
-      `/journeys?from_stop_id=${encodeURIComponent(fromStopId)}&to_stop_id=${encodeURIComponent(toStopId)}&from_feed=${encodeURIComponent(fromFeed)}&to_feed=${encodeURIComponent(toFeed)}`
+      `/journeys?from_stop_id=${encodeURIComponent(fromStopId)}&to_stop_id=${encodeURIComponent(toStopId)}&from_feed=${encodeURIComponent(fromFeed)}&to_feed=${encodeURIComponent(toFeed)}&max_transfers=${maxTransfers}`
     ),
+  searchJourneyByQuery: ({
+    fromQ,
+    toQ,
+    fromLat,
+    fromLon,
+    state,
+    network = "all",
+    maxTransfers = 5,
+  }: {
+    fromQ?: string;
+    toQ: string;
+    fromLat?: number;
+    fromLon?: number;
+    state?: string;
+    network?: string;
+    maxTransfers?: number;
+  }) => {
+    const params = new URLSearchParams({
+      to_q: toQ,
+      network,
+      max_transfers: String(maxTransfers),
+      limit: "12",
+    });
+    if (fromQ) params.set("from_q", fromQ);
+    if (state && state !== "All India") params.set("state", state);
+    if (fromLat !== undefined && fromLon !== undefined) {
+      params.set("from_lat", String(fromLat));
+      params.set("from_lon", String(fromLon));
+    }
+    return fetchJson<JourneyOption[]>(`/journeys/by-query?${params.toString()}`);
+  },
   getLiveVehicles: ({ state, network = "all", lat, lon, radiusKm, q }: LiveVehicleParams = {}) => {
     const params = new URLSearchParams({ network });
     if (state && state !== "All India") params.set("state", state);
@@ -299,5 +431,17 @@ export const api = {
     }
     if (q) params.set("q", q);
     return fetchJson<LiveVehiclesResponse>(`/vehicles/live?${params.toString()}`);
+  },
+  inspectVehicle: (v: LiveVehicle) => {
+    const params = new URLSearchParams({
+      feed_id: v.feed_id,
+      vehicle_id: v.vehicle_id,
+      lat: String(v.lat),
+      lon: String(v.lon),
+    });
+    if (v.route_id) params.set("route_id", v.route_id);
+    if (v.trip_id) params.set("trip_id", v.trip_id);
+    if (v.bearing !== undefined && v.bearing !== null) params.set("bearing", String(v.bearing));
+    return fetchJson<VehicleInsight>(`/vehicles/inspect?${params.toString()}`);
   },
 };

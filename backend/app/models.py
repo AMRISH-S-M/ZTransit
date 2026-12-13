@@ -21,11 +21,19 @@ class RouteSummary(BaseModel):
     route_short_name: str
     route_long_name: str
     route_type: int = 3
+    mode_label: str = "Bus"
     agency_id: Optional[str] = None
     from_stop_name: Optional[str] = None
     to_stop_name: Optional[str] = None
     distance_km: Optional[float] = None
     estimated_duration_min: Optional[int] = None
+    fare_amount: Optional[float] = None
+    fare_currency: Optional[str] = None
+    fare_label: Optional[str] = None
+    fare_source: Optional[str] = None
+    fare_tiers: Optional[Dict[str, int]] = None
+    women_free_eligible: bool = False
+    has_realtime: bool = False
 
 
 class StopSummary(BaseModel):
@@ -87,6 +95,8 @@ class JourneyLeg(BaseModel):
     route_id: str
     route_short_name: str
     route_long_name: str
+    route_type: int = 3
+    mode_label: str = "Bus"
     from_stop_id: str
     from_stop_name: str
     to_stop_id: str
@@ -96,11 +106,29 @@ class JourneyLeg(BaseModel):
     stops_count: int
     distance_km: float = 0.0
     estimated_duration_min: int = 0
+    fare_amount: Optional[float] = None
+    fare_currency: Optional[str] = None
+    fare_label: Optional[str] = None
+    fare_source: Optional[str] = None
+    fare_tiers: Optional[Dict[str, int]] = None
+    women_free_eligible: bool = False
+    has_realtime: bool = False
+    stops: List[OrderedStop] = Field(default_factory=list)
     shape: List[List[float]] = Field(default_factory=list)
 
 
 class JourneyOption(BaseModel):
     type: str = Field(description="'direct', 'transfer', or 'interstate'")
+    transfers_count: int = 0
+    is_best: bool = False
+    transport_modes: List[str] = Field(default_factory=list)
+    fare_amount: Optional[float] = None
+    fare_currency: Optional[str] = None
+    fare_label: str = "Fare calculated per Govt. tariff"
+    fare_source: Optional[str] = None
+    fare_tiers: Optional[Dict[str, int]] = None
+    women_free_eligible: bool = False
+    has_live_tracking: bool = False
     total_stops: int
     total_distance_km: float = 0.0
     estimated_duration_min: int = 0
@@ -159,6 +187,23 @@ class NetworkStatus(BaseModel):
     static_feed_version: Optional[str] = None
 
 
+class VehicleInsightResponse(BaseModel):
+    feed_id: str
+    vehicle_id: str
+    route_short_name: Optional[str] = None
+    route_long_name: Optional[str] = None
+    origin_stop: Optional[str] = None
+    destination_stop: Optional[str] = None
+    nearest_stop_name: Optional[str] = None
+    nearest_stop_lat: Optional[float] = None
+    nearest_stop_lon: Optional[float] = None
+    nearest_stop_distance_km: Optional[float] = None
+    next_stop_name: Optional[str] = None
+    next_stop_distance_km: Optional[float] = None
+    direction_label: Optional[str] = None
+    bearing: Optional[float] = None
+
+
 class GeocodeSuggestion(BaseModel):
     display_name: str
     short_name: str
@@ -167,3 +212,46 @@ class GeocodeSuggestion(BaseModel):
     lat: float
     lon: float
     nearest_stop: Optional[StopSummary] = None
+
+
+class SuggestItem(BaseModel):
+    label: str
+    clean_name: str
+    stop_id: Optional[str] = None
+    feed_id: Optional[str] = None
+    state: Optional[str] = None
+    category: str = "Primary Hub"
+
+
+class SuggestResponse(BaseModel):
+    query: str
+    did_you_mean: Optional[str] = None
+    corrected_query: Optional[str] = None
+    items: List[SuggestItem] = Field(default_factory=list)
+
+
+class AccessTransportOption(BaseModel):
+    mode: str
+    distance_km: float
+    duration_min: int
+    fare_display: str
+    route_short_name: Optional[str] = None
+    board_stop_name: Optional[str] = None
+    next_departures: List[str] = Field(default_factory=list)
+    note: Optional[str] = None
+
+
+class StopAccessPlan(BaseModel):
+    stop_id: str
+    stop_name: str
+    feed_id: str
+    stop_lat: float
+    stop_lon: float
+    user_lat: float
+    user_lon: float
+    distance_km: float
+    walk_duration_min: int
+    auto_duration_min: int
+    shape: List[List[float]] = Field(default_factory=list)
+    transports: List[AccessTransportOption] = Field(default_factory=list)
+    next_stop_departures: List[DepartureItem] = Field(default_factory=list)

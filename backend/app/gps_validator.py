@@ -11,7 +11,7 @@ from app.models import LiveVehicle, LiveVehiclesResponse, NetworkStatus, StateLi
 IST = timezone(timedelta(hours=5, minutes=30))
 MAX_AGE_SECONDS = 300  # 5-minute strict freshness threshold
 MAX_FUTURE_SKEW_SECONDS = 60
-CACHE_TTL_SECONDS = 25
+CACHE_TTL_SECONDS = 8
 
 _cache: dict = {"all_ts": 0.0, "all_resp": None, "status_ts": 0.0, "status_resp": None}
 

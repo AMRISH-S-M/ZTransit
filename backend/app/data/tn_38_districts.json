@@ -1,0 +1,5537 @@
+{
+  "districts": [
+    {
+      "district": "Ariyalur",
+      "lat": 11.1401,
+      "lon": 79.0786,
+      "tnstc_name": "Ariyalur",
+      "hub": "Ariyalur Bus Stand"
+    },
+    {
+      "district": "Chengalpattu",
+      "lat": 12.6921,
+      "lon": 79.9756,
+      "tnstc_name": "Melmaruvathur",
+      "hub": "Chengalpattu New Bus Stand"
+    },
+    {
+      "district": "Chennai",
+      "lat": 13.0827,
+      "lon": 80.2707,
+      "tnstc_name": "Chennai Koyambedu",
+      "hub": "Chennai Koyambedu (CMBT) / Kilambakkam"
+    },
+    {
+      "district": "Coimbatore",
+      "lat": 11.0168,
+      "lon": 76.9558,
+      "tnstc_name": "Coimbatore",
+      "hub": "Coimbatore Gandhipuram / Ukkadam"
+    },
+    {
+      "district": "Cuddalore",
+      "lat": 11.748,
+      "lon": 79.7714,
+      "tnstc_name": "Cuddalore",
+      "hub": "Cuddalore Bus Stand"
+    },
+    {
+      "district": "Dharmapuri",
+      "lat": 12.1211,
+      "lon": 78.1582,
+      "tnstc_name": "Dharmapuri",
+      "hub": "Dharmapuri Town Bus Stand"
+    },
+    {
+      "district": "Dindigul",
+      "lat": 10.3624,
+      "lon": 77.9695,
+      "tnstc_name": "Dindigul",
+      "hub": "Dindigul Bus Stand"
+    },
+    {
+      "district": "Erode",
+      "lat": 11.341,
+      "lon": 77.7172,
+      "tnstc_name": "Erode",
+      "hub": "Erode Central Bus Stand"
+    },
+    {
+      "district": "Kallakurichi",
+      "lat": 11.7384,
+      "lon": 78.9639,
+      "tnstc_name": "Kallakurichi",
+      "hub": "Kallakurichi Bus Stand"
+    },
+    {
+      "district": "Kanchipuram",
+      "lat": 12.8342,
+      "lon": 79.7036,
+      "tnstc_name": "Kanchipuram",
+      "hub": "Kanchipuram Bus Stand"
+    },
+    {
+      "district": "Kanyakumari",
+      "lat": 8.0883,
+      "lon": 77.5385,
+      "tnstc_name": "Kanyakumari",
+      "hub": "Nagercoil Vadasery / Kanyakumari Stand"
+    },
+    {
+      "district": "Karur",
+      "lat": 10.9601,
+      "lon": 78.0766,
+      "tnstc_name": "Karur",
+      "hub": "Karur Bus Stand"
+    },
+    {
+      "district": "Krishnagiri",
+      "lat": 12.5186,
+      "lon": 78.2137,
+      "tnstc_name": "Krishnagiri",
+      "hub": "Krishnagiri / Hosur Bus Stand"
+    },
+    {
+      "district": "Madurai",
+      "lat": 9.9252,
+      "lon": 78.1198,
+      "tnstc_name": "Madurai",
+      "hub": "Madurai Mattuthavani / Arapalayam"
+    },
+    {
+      "district": "Mayiladuthurai",
+      "lat": 11.1025,
+      "lon": 79.655,
+      "tnstc_name": "Mayiladuthurai",
+      "hub": "Mayiladuthurai Bus Stand"
+    },
+    {
+      "district": "Nagapattinam",
+      "lat": 10.7672,
+      "lon": 79.8449,
+      "tnstc_name": "Nagapattinam",
+      "hub": "Nagapattinam New Bus Stand"
+    },
+    {
+      "district": "Namakkal",
+      "lat": 11.2189,
+      "lon": 78.1677,
+      "tnstc_name": "Namakkal",
+      "hub": "Namakkal Bus Stand"
+    },
+    {
+      "district": "Nilgiris",
+      "lat": 11.4102,
+      "lon": 76.695,
+      "tnstc_name": "Ooty",
+      "hub": "Udhagamandalam (Ooty) Bus Stand"
+    },
+    {
+      "district": "Perambalur",
+      "lat": 11.2342,
+      "lon": 78.8807,
+      "tnstc_name": "Perambalur",
+      "hub": "Perambalur New Bus Stand"
+    },
+    {
+      "district": "Pudukkottai",
+      "lat": 10.3797,
+      "lon": 78.8208,
+      "tnstc_name": "Pudukkottai",
+      "hub": "Pudukkottai Bus Stand"
+    },
+    {
+      "district": "Ramanathapuram",
+      "lat": 9.3639,
+      "lon": 78.8395,
+      "tnstc_name": "Ramanathapuram",
+      "hub": "Ramanathapuram Bus Stand"
+    },
+    {
+      "district": "Ranipet",
+      "lat": 12.9275,
+      "lon": 79.333,
+      "tnstc_name": "Vellore",
+      "hub": "Ranipet / Walajapet Bus Stand"
+    },
+    {
+      "district": "Salem",
+      "lat": 11.6643,
+      "lon": 78.146,
+      "tnstc_name": "Salem",
+      "hub": "Salem New Bus Stand"
+    },
+    {
+      "district": "Sivaganga",
+      "lat": 9.8433,
+      "lon": 78.4809,
+      "tnstc_name": "Sivaganga",
+      "hub": "Sivaganga / Karaikudi Bus Stand"
+    },
+    {
+      "district": "Tenkasi",
+      "lat": 8.9594,
+      "lon": 77.3161,
+      "tnstc_name": "Tenkasi",
+      "hub": "Tenkasi New Bus Stand"
+    },
+    {
+      "district": "Thanjavur",
+      "lat": 10.787,
+      "lon": 79.1378,
+      "tnstc_name": "Thanjavur",
+      "hub": "Thanjavur New Bus Stand"
+    },
+    {
+      "district": "Theni",
+      "lat": 10.0104,
+      "lon": 77.4768,
+      "tnstc_name": "Theni",
+      "hub": "Theni Bus Stand"
+    },
+    {
+      "district": "Thoothukudi",
+      "lat": 8.7642,
+      "lon": 78.1348,
+      "tnstc_name": "Thoothukudi",
+      "hub": "Thoothukudi New Bus Stand"
+    },
+    {
+      "district": "Tiruchirappalli",
+      "lat": 10.7905,
+      "lon": 78.7047,
+      "tnstc_name": "Trichy",
+      "hub": "Tiruchirappalli Central / Chathiram"
+    },
+    {
+      "district": "Tirunelveli",
+      "lat": 8.7139,
+      "lon": 77.7567,
+      "tnstc_name": "Tirunelveli",
+      "hub": "Tirunelveli New Bus Stand"
+    },
+    {
+      "district": "Tirupattur",
+      "lat": 12.495,
+      "lon": 78.5678,
+      "tnstc_name": "Tirupathur",
+      "hub": "Tirupattur Bus Stand"
+    },
+    {
+      "district": "Tiruppur",
+      "lat": 11.1085,
+      "lon": 77.3411,
+      "tnstc_name": "Tiruppur",
+      "hub": "Tiruppur Old & New Bus Stand"
+    },
+    {
+      "district": "Tiruvallur",
+      "lat": 13.1438,
+      "lon": 79.9089,
+      "tnstc_name": "Tiruvallur",
+      "hub": "Tiruvallur Bus Stand"
+    },
+    {
+      "district": "Tiruvannamalai",
+      "lat": 12.2253,
+      "lon": 79.0747,
+      "tnstc_name": "Tiruvannamalai",
+      "hub": "Tiruvannamalai Central Bus Stand"
+    },
+    {
+      "district": "Tiruvarur",
+      "lat": 10.7661,
+      "lon": 79.6344,
+      "tnstc_name": "Tiruvarur",
+      "hub": "Tiruvarur New Bus Stand"
+    },
+    {
+      "district": "Vellore",
+      "lat": 12.9165,
+      "lon": 79.1325,
+      "tnstc_name": "Vellore",
+      "hub": "Vellore New Bus Terminus"
+    },
+    {
+      "district": "Villupuram",
+      "lat": 11.9401,
+      "lon": 79.4861,
+      "tnstc_name": "Villupuram",
+      "hub": "Villupuram New Bus Stand"
+    },
+    {
+      "district": "Virudhunagar",
+      "lat": 9.5872,
+      "lon": 77.9514,
+      "tnstc_name": "Virudhunagar",
+      "hub": "Virudhunagar Bus Stand"
+    }
+  ],
+  "stations": [
+    {
+      "id": "osm_node_243060332",
+      "name": "Mylapore Bus Terminus",
+      "lat": 13.033434,
+      "lon": 80.267946,
+      "district": "Chennai",
+      "dist_to_hq_km": 5.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_247677936",
+      "name": "Foreshore Estate Bus Terminus",
+      "lat": 13.022402,
+      "lon": 80.276327,
+      "district": "Chennai",
+      "dist_to_hq_km": 6.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_247691544",
+      "name": "V House Bus Terminus",
+      "lat": 13.051211,
+      "lon": 80.277839,
+      "district": "Chennai",
+      "dist_to_hq_km": 3.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_248454339",
+      "name": "Poonamallee MTC Terminus",
+      "lat": 13.05116,
+      "lon": 80.094955,
+      "district": "Chennai",
+      "dist_to_hq_km": 19.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_262308392",
+      "name": "GingerBread",
+      "lat": 13.080216,
+      "lon": 80.173696,
+      "district": "Chennai",
+      "dist_to_hq_km": 10.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_278746634",
+      "name": "Nanganallur Bus Terminus",
+      "lat": 12.977807,
+      "lon": 80.181248,
+      "district": "Chennai",
+      "dist_to_hq_km": 15.2,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_node_306104406",
+      "name": "Puratchi Thalaivar Dr. M.G.R Bus Terminus",
+      "lat": 13.06846,
+      "lon": 80.205125,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_306105674",
+      "name": "Ramapuram Bus Stand",
+      "lat": 13.034805,
+      "lon": 80.173857,
+      "district": "Chennai",
+      "dist_to_hq_km": 11.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_308032774",
+      "name": "Saligramam Bus Terminus",
+      "lat": 13.053339,
+      "lon": 80.197083,
+      "district": "Chennai",
+      "dist_to_hq_km": 8.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_311284385",
+      "name": "Perambur MTC Terminus",
+      "lat": 13.108569,
+      "lon": 80.248252,
+      "district": "Chennai",
+      "dist_to_hq_km": 3.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_311337040",
+      "name": "ICF MTC Terminus",
+      "lat": 13.100243,
+      "lon": 80.214714,
+      "district": "Chennai",
+      "dist_to_hq_km": 6.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_321420713",
+      "name": "Kovilpalayam Main Bus Stop",
+      "lat": 11.135418,
+      "lon": 77.033752,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 15.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_321652675",
+      "name": "Minjur MTC Terminus",
+      "lat": 13.28201,
+      "lon": 80.253705,
+      "district": "Chennai",
+      "dist_to_hq_km": 22.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_321659385",
+      "name": "Manali MTC Terminus",
+      "lat": 13.169977,
+      "lon": 80.257159,
+      "district": "Chennai",
+      "dist_to_hq_km": 9.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_321661962",
+      "name": "Madhavaram MTC Terminus",
+      "lat": 13.152368,
+      "lon": 80.228345,
+      "district": "Chennai",
+      "dist_to_hq_km": 9.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_332004894",
+      "name": "Kundrathur Temple MTC Terminus",
+      "lat": 12.987217,
+      "lon": 80.093238,
+      "district": "Chennai",
+      "dist_to_hq_km": 22.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_340042533",
+      "name": "Hasthinapuram MTC Terminus",
+      "lat": 12.940444,
+      "lon": 80.150586,
+      "district": "Chennai",
+      "dist_to_hq_km": 20.5,
+      "operator": "Tamil Nadu State Transport Corporation (TNSTC)"
+    },
+    {
+      "id": "osm_node_340088810",
+      "name": "Tambaram MTC Terminus",
+      "lat": 12.925339,
+      "lon": 80.116745,
+      "district": "Chennai",
+      "dist_to_hq_km": 24.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_340088821",
+      "name": "Tambaram East MTC Terminus",
+      "lat": 12.923598,
+      "lon": 80.117091,
+      "district": "Chennai",
+      "dist_to_hq_km": 24.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_340766697",
+      "name": "Pulicat Bus Stand",
+      "lat": 13.417722,
+      "lon": 80.313942,
+      "district": "Chennai",
+      "dist_to_hq_km": 37.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_344420267",
+      "name": "Ayanavaram MTC Terminus",
+      "lat": 13.098591,
+      "lon": 80.242004,
+      "district": "Chennai",
+      "dist_to_hq_km": 3.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_353064229",
+      "name": "Courtallam Bus Station",
+      "lat": 8.93331,
+      "lon": 77.273823,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 5.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_353065113",
+      "name": "Shencottai Bus Stand",
+      "lat": 8.976832,
+      "lon": 77.249891,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 7.5,
+      "operator": "Tamil Nadu's TNSTC Tamil Nadu State Transport Corporation, KSRTC Kerala State Road Transport Corporation and private transport companies."
+    },
+    {
+      "id": "osm_node_353409857",
+      "name": "Town Bus Stand",
+      "lat": 10.086309,
+      "lon": 77.06008,
+      "district": "Theni",
+      "dist_to_hq_km": 46.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_353978506",
+      "name": "Mahabalipuram Bus Station",
+      "lat": 12.617473,
+      "lon": 80.193882,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 25.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_354952665",
+      "name": "Yercaud Bus Stand",
+      "lat": 11.776765,
+      "lon": 78.209127,
+      "district": "Salem",
+      "dist_to_hq_km": 14.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_359120280",
+      "name": "Erumaivettipalayam Bus Stand",
+      "lat": 13.242455,
+      "lon": 80.120113,
+      "district": "Chennai",
+      "dist_to_hq_km": 24.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_360562773",
+      "name": "Puzhuthivakkam Bus Stand",
+      "lat": 12.97398,
+      "lon": 80.202931,
+      "district": "Chennai",
+      "dist_to_hq_km": 14.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_370969659",
+      "name": "Ayyapanthangal",
+      "lat": 13.037793,
+      "lon": 80.134942,
+      "district": "Chennai",
+      "dist_to_hq_km": 15.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_373077167",
+      "name": "Ennore MTC Terminus",
+      "lat": 13.214722,
+      "lon": 80.320837,
+      "district": "Chennai",
+      "dist_to_hq_km": 15.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_389531981",
+      "name": "Old Bus Stand",
+      "lat": 10.786954,
+      "lon": 79.137605,
+      "district": "Thanjavur",
+      "dist_to_hq_km": 0.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_389964614",
+      "name": "KK Nagar West MTC Terminus",
+      "lat": 13.044159,
+      "lon": 80.193303,
+      "district": "Chennai",
+      "dist_to_hq_km": 9.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_401695312",
+      "name": "Kannagi Nagar MTCTerminus",
+      "lat": 12.925654,
+      "lon": 80.238308,
+      "district": "Chennai",
+      "dist_to_hq_km": 17.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_401769770",
+      "name": "NGO Colony Bus Terminus",
+      "lat": 12.994789,
+      "lon": 80.206816,
+      "district": "Chennai",
+      "dist_to_hq_km": 12.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_402290805",
+      "name": "Thiruverkadu Bus Depot",
+      "lat": 13.069585,
+      "lon": 80.124022,
+      "district": "Chennai",
+      "dist_to_hq_km": 16.0,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_node_402298612",
+      "name": "Semmanchery MTC Terminus",
+      "lat": 12.874697,
+      "lon": 80.209765,
+      "district": "Chennai",
+      "dist_to_hq_km": 24.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_402656745",
+      "name": "Elango Nagar MTC Terminus",
+      "lat": 13.090602,
+      "lon": 80.185474,
+      "district": "Chennai",
+      "dist_to_hq_km": 9.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_402750050",
+      "name": "Parvathi Nagar MTC Terminus",
+      "lat": 13.145751,
+      "lon": 80.250441,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_442132009",
+      "name": "Tambaram Bus Stand",
+      "lat": 12.927719,
+      "lon": 80.118742,
+      "district": "Chennai",
+      "dist_to_hq_km": 23.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_442538699",
+      "name": "Madipakkam Bus Stand",
+      "lat": 12.962861,
+      "lon": 80.198284,
+      "district": "Chennai",
+      "dist_to_hq_km": 15.5,
+      "operator": "Chennai Metro Transport Services"
+    },
+    {
+      "id": "osm_node_540535250",
+      "name": "Bhavani Bus Stand",
+      "lat": 11.452748,
+      "lon": 77.688559,
+      "district": "Erode",
+      "dist_to_hq_km": 12.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_541983076",
+      "name": "Thiruvayar Bus Stand",
+      "lat": 10.787695,
+      "lon": 79.138529,
+      "district": "Thanjavur",
+      "dist_to_hq_km": 0.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_608384703",
+      "name": "Tirumayam Bus Stop",
+      "lat": 10.245785,
+      "lon": 78.746841,
+      "district": "Pudukkottai",
+      "dist_to_hq_km": 16.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_648952834",
+      "name": "Sirkazhi Bus Stand",
+      "lat": 11.234463,
+      "lon": 79.738467,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 17.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_675894194",
+      "name": "Vinayakapuram",
+      "lat": 13.139863,
+      "lon": 80.20568,
+      "district": "Chennai",
+      "dist_to_hq_km": 9.5,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_node_811321015",
+      "name": "Karamadai Bus Stand",
+      "lat": 11.23952,
+      "lon": 76.959869,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 24.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_958185174",
+      "name": "main bus station",
+      "lat": 9.234909,
+      "lon": 78.787688,
+      "district": "Ramanathapuram",
+      "dist_to_hq_km": 15.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_978253320",
+      "name": "Padappai Bus Stand",
+      "lat": 12.886724,
+      "lon": 80.021501,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 22.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1083228335",
+      "name": "Kovilpatti Town Bus Stand",
+      "lat": 9.175034,
+      "lon": 77.865927,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 46.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1083550811",
+      "name": "Ramanathapuram Bus Station",
+      "lat": 9.360385,
+      "lon": 78.837492,
+      "district": "Ramanathapuram",
+      "dist_to_hq_km": 0.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1106092622",
+      "name": "Mohanur Bus Stand",
+      "lat": 11.061753,
+      "lon": 78.138621,
+      "district": "Karur",
+      "dist_to_hq_km": 13.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1113380367",
+      "name": "Tenkasi Old Bus Stand",
+      "lat": 8.958353,
+      "lon": 77.306022,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 1.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1141167996",
+      "name": "Bus Stand Kovalam",
+      "lat": 12.786607,
+      "lon": 80.250199,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 31.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1141197866",
+      "name": "Bus Stand",
+      "lat": 12.611072,
+      "lon": 80.056511,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 12.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1145642404",
+      "name": "Guduvancheri MTC Terminus",
+      "lat": 12.844796,
+      "lon": 80.061804,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 19.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1161722780",
+      "name": "Sulur Bus Stand",
+      "lat": 11.025944,
+      "lon": 77.125217,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 18.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1165014624",
+      "name": "Local Bus Stand",
+      "lat": 11.405584,
+      "lon": 76.704222,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 1.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1166263035",
+      "name": "Sembatti Bus Stand",
+      "lat": 10.28104,
+      "lon": 77.871426,
+      "district": "Dindigul",
+      "dist_to_hq_km": 14.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1166461239",
+      "name": "Vadipatti Bus Stand",
+      "lat": 10.082445,
+      "lon": 77.966555,
+      "district": "Madurai",
+      "dist_to_hq_km": 24.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1191337551",
+      "name": "Ooralpatty",
+      "lat": 10.284046,
+      "lon": 77.630297,
+      "district": "Theni",
+      "dist_to_hq_km": 34.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1195120299",
+      "name": "Bus Stand",
+      "lat": 10.274912,
+      "lon": 77.159921,
+      "district": "Theni",
+      "dist_to_hq_km": 45.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1300454510",
+      "name": "Uttangarai",
+      "lat": 12.267338,
+      "lon": 78.53567,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 25.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1311589260",
+      "name": "Municipal Bus Stand Coonoor",
+      "lat": 11.343729,
+      "lon": 76.794665,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 13.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1324158650",
+      "name": "Vallam main bus station",
+      "lat": 10.718151,
+      "lon": 79.062459,
+      "district": "Thanjavur",
+      "dist_to_hq_km": 11.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1348980037",
+      "name": "Vellore Old Bus Stand",
+      "lat": 12.922152,
+      "lon": 79.132522,
+      "district": "Vellore",
+      "dist_to_hq_km": 0.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1354561546",
+      "name": "boarder",
+      "lat": 8.971338,
+      "lon": 77.261675,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 6.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1354562623",
+      "name": "vanji nagar busstop",
+      "lat": 8.95719,
+      "lon": 77.266921,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 5.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1391028778",
+      "name": "KK Nagar MTC Terminus",
+      "lat": 13.035422,
+      "lon": 80.205717,
+      "district": "Chennai",
+      "dist_to_hq_km": 8.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1391573894",
+      "name": "IOC MTC Terminus",
+      "lat": 13.139069,
+      "lon": 80.282031,
+      "district": "Chennai",
+      "dist_to_hq_km": 6.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1391573897",
+      "name": "Thirovttriyur MTC Terminus",
+      "lat": 13.172164,
+      "lon": 80.305091,
+      "district": "Chennai",
+      "dist_to_hq_km": 10.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1423338598",
+      "name": "Thiruporur Bus Stand",
+      "lat": 12.722079,
+      "lon": 80.187714,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 23.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1428608424",
+      "name": "Mathur MMDA",
+      "lat": 13.171374,
+      "lon": 80.247506,
+      "district": "Chennai",
+      "dist_to_hq_km": 10.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1463853118",
+      "name": "Old Bus Stand",
+      "lat": 11.929748,
+      "lon": 79.823996,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 21.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1666769374",
+      "name": "Thennambulam Mill",
+      "lat": 10.432519,
+      "lon": 79.775646,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 38.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1666770107",
+      "name": "Thennambulam Road",
+      "lat": 10.430285,
+      "lon": 79.777706,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 38.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1666770511",
+      "name": "Sathiraththadi Bus Stop",
+      "lat": 10.424892,
+      "lon": 79.783529,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 38.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1666770866",
+      "name": "Karuppambulam Road Bus Stop",
+      "lat": 10.422503,
+      "lon": 79.785823,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 38.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1666771487",
+      "name": "Kuravappulam Kadaitheru",
+      "lat": 10.421332,
+      "lon": 79.787869,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 39.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1668205940",
+      "name": "Pallipalayam Bus Stop",
+      "lat": 11.364648,
+      "lon": 77.747779,
+      "district": "Erode",
+      "dist_to_hq_km": 4.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1671336757",
+      "name": "Karuppambulam",
+      "lat": 10.388013,
+      "lon": 79.788576,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 42.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1693526124",
+      "name": "Medavakkam Bus Terminus",
+      "lat": 12.919728,
+      "lon": 80.182261,
+      "district": "Chennai",
+      "dist_to_hq_km": 20.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1766472210",
+      "name": "Tuticorin Old Bus Stand",
+      "lat": 8.803681,
+      "lon": 78.140794,
+      "district": "Thoothukudi",
+      "dist_to_hq_km": 4.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1822742936",
+      "name": "Town Bus station",
+      "lat": 12.52864,
+      "lon": 78.217862,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 1.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1861428239",
+      "name": "Bus Stand Kumbakonam",
+      "lat": 10.958716,
+      "lon": 79.388067,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 33.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1878166058",
+      "name": "Melur",
+      "lat": 10.029882,
+      "lon": 78.335159,
+      "district": "Sivaganga",
+      "dist_to_hq_km": 26.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1878343480",
+      "name": "TNSTC Bus Stand , Kallakurichi",
+      "lat": 11.738688,
+      "lon": 78.964777,
+      "district": "Kallakurichi",
+      "dist_to_hq_km": 0.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1888223232",
+      "name": "Gudiyattam New Bus Stand",
+      "lat": 12.945364,
+      "lon": 78.8715,
+      "district": "Vellore",
+      "dist_to_hq_km": 28.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1918590889",
+      "name": "Surandai Bus stand",
+      "lat": 8.978286,
+      "lon": 77.42075,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 11.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1925243313",
+      "name": "Karur Mini Bus Station",
+      "lat": 10.961245,
+      "lon": 78.075655,
+      "district": "Karur",
+      "dist_to_hq_km": 0.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1971370218",
+      "name": "NLC Central Bus Stand",
+      "lat": 11.60533,
+      "lon": 79.507189,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 32.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_1974106069",
+      "name": "Main bus stand",
+      "lat": 11.442455,
+      "lon": 77.694326,
+      "district": "Erode",
+      "dist_to_hq_km": 11.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2025908172",
+      "name": "Punjai Puliampatti Bus Stand",
+      "lat": 11.349744,
+      "lon": 77.166971,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 32.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2048647910",
+      "name": "Old Bus Stand",
+      "lat": 10.766737,
+      "lon": 79.634871,
+      "district": "Tiruvarur",
+      "dist_to_hq_km": 0.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2061092424",
+      "name": "Arakkonam Bus stand",
+      "lat": 13.085404,
+      "lon": 79.660698,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 27.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2123457121",
+      "name": "Pavoorchatram",
+      "lat": 8.916676,
+      "lon": 77.380681,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 8.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2123494583",
+      "name": "Kattumannarkoil",
+      "lat": 11.276905,
+      "lon": 79.55101,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 22.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2152043504",
+      "name": "Thuckalay Bus Station",
+      "lat": 8.242915,
+      "lon": 77.318451,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 29.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2153276819",
+      "name": "Aduturai",
+      "lat": 11.017347,
+      "lon": 79.480246,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 21.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2153276927",
+      "name": "Vaitheeshwaran Koil",
+      "lat": 11.192714,
+      "lon": 79.709468,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 11.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2156884619",
+      "name": "Vettavalam Bus Stand",
+      "lat": 12.107903,
+      "lon": 79.246345,
+      "district": "Tiruvannamalai",
+      "dist_to_hq_km": 22.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2191968092",
+      "name": "Manapparai Bus Stand",
+      "lat": 10.606314,
+      "lon": 78.420078,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 37.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2191971705",
+      "name": "Virudhunagar New Bus Stand",
+      "lat": 9.57319,
+      "lon": 77.951129,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 1.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2210065615",
+      "name": "Valluvar Nagar Bus Stop",
+      "lat": 12.893383,
+      "lon": 80.183493,
+      "district": "Chennai",
+      "dist_to_hq_km": 23.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2268366730",
+      "name": "Udangudi main bus stand",
+      "lat": 8.430256,
+      "lon": 78.031439,
+      "district": "Thoothukudi",
+      "dist_to_hq_km": 38.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2445664101",
+      "name": "New Bus Stand",
+      "lat": 9.51663,
+      "lon": 78.094991,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 17.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2508302672",
+      "name": "Kallumkadavu Bus Stand",
+      "lat": 9.094549,
+      "lon": 76.852586,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 53.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2567888369",
+      "name": "Ram Nagar",
+      "lat": 11.245999,
+      "lon": 77.10149,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 30.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2567888740",
+      "name": "Sellanur",
+      "lat": 11.255127,
+      "lon": 77.099296,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 30.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2567890753",
+      "name": "Kolli Pannai",
+      "lat": 11.262408,
+      "lon": 77.097585,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 31.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2567891584",
+      "name": "Vadakkalur",
+      "lat": 11.268064,
+      "lon": 77.098057,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 31.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2567891716",
+      "name": "Karia Goundanur",
+      "lat": 11.272331,
+      "lon": 77.098142,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 32.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2567892251",
+      "name": "Karia Goundanur Kovil",
+      "lat": 11.276197,
+      "lon": 77.097982,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 32.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2578988769",
+      "name": "Gingee Bus Station",
+      "lat": 12.254202,
+      "lon": 79.416502,
+      "district": "Villupuram",
+      "dist_to_hq_km": 35.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2592708041",
+      "name": "Pallam",
+      "lat": 8.099176,
+      "lon": 77.431946,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 11.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2592755333",
+      "name": "SETC",
+      "lat": 8.182243,
+      "lon": 77.43549,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 15.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2804608303",
+      "name": "Mayiladuthurai Old Bus Stand",
+      "lat": 11.101996,
+      "lon": 79.650491,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 0.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_2884932592",
+      "name": "Edakkara Bus Stand",
+      "lat": 11.356582,
+      "lon": 76.306033,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 42.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3264836692",
+      "name": "Chembarambakkam",
+      "lat": 13.031804,
+      "lon": 80.055528,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 20.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3264888779",
+      "name": "Guindy Bus Stand",
+      "lat": 13.009059,
+      "lon": 80.210793,
+      "district": "Chennai",
+      "dist_to_hq_km": 10.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3447915389",
+      "name": "Konni",
+      "lat": 9.228845,
+      "lon": 76.848301,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 59.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3526233529",
+      "name": "Ayoor",
+      "lat": 8.898529,
+      "lon": 76.859686,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 50.6,
+      "operator": "KSRTC"
+    },
+    {
+      "id": "osm_node_3532951086",
+      "name": "Gudiyattam Old Bus Stand",
+      "lat": 12.943819,
+      "lon": 78.870045,
+      "district": "Vellore",
+      "dist_to_hq_km": 28.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3623163884",
+      "name": "Vadavalli Bus Stand",
+      "lat": 11.026755,
+      "lon": 76.90583,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 5.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3627084049",
+      "name": "Aniyapuram Bus Stop",
+      "lat": 11.14108,
+      "lon": 78.158563,
+      "district": "Namakkal",
+      "dist_to_hq_km": 8.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3780080257",
+      "name": "Poompuhar Bus Stand",
+      "lat": 11.144219,
+      "lon": 79.853389,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 22.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3844632734",
+      "name": "Sikkal Bus Stop",
+      "lat": 10.757349,
+      "lon": 79.800102,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 5.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3869542176",
+      "name": "Vedaranyam",
+      "lat": 10.376529,
+      "lon": 79.851678,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 43.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3922114934",
+      "name": "Dharmapuri bus stand",
+      "lat": 12.134852,
+      "lon": 78.162584,
+      "district": "Dharmapuri",
+      "dist_to_hq_km": 1.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3922126457",
+      "name": "Hogenakkal",
+      "lat": 12.120847,
+      "lon": 77.778683,
+      "district": "Dharmapuri",
+      "dist_to_hq_km": 41.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_3922126458",
+      "name": "Pennagaram",
+      "lat": 12.133658,
+      "lon": 77.897348,
+      "district": "Dharmapuri",
+      "dist_to_hq_km": 28.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4120545566",
+      "name": "Thermal Bus Station",
+      "lat": 11.59685,
+      "lon": 79.478,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 36.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4306384096",
+      "name": "Thudupathi Bus Station",
+      "lat": 11.302424,
+      "lon": 77.549236,
+      "district": "Erode",
+      "dist_to_hq_km": 18.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4391380394",
+      "name": "Mimisal Bus Stand",
+      "lat": 9.920113,
+      "lon": 79.141095,
+      "district": "Pudukkottai",
+      "dist_to_hq_km": 62.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4407482289",
+      "name": "puliyangudi bus stand",
+      "lat": 9.18129,
+      "lon": 77.399381,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 26.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4420664522",
+      "name": "K.K.Nagar Bus Station",
+      "lat": 10.757342,
+      "lon": 78.692068,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 3.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4471042693",
+      "name": "Sentharapatti",
+      "lat": 11.443981,
+      "lon": 78.540933,
+      "district": "Perambalur",
+      "dist_to_hq_km": 43.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4490972189",
+      "name": "Puthanatham",
+      "lat": 10.465366,
+      "lon": 78.369479,
+      "district": "Dindigul",
+      "dist_to_hq_km": 45.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4527593390",
+      "name": "Pethanaickenpalayam",
+      "lat": 11.116067,
+      "lon": 77.043087,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 14.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4542263590",
+      "name": "Ponneri New Bus Stand",
+      "lat": 13.336173,
+      "lon": 80.193917,
+      "district": "Chennai",
+      "dist_to_hq_km": 29.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4546369389",
+      "name": "Paulo bus stand",
+      "lat": 13.069513,
+      "lon": 80.199087,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4567914289",
+      "name": "DeevatiPatti",
+      "lat": 11.866188,
+      "lon": 78.095445,
+      "district": "Salem",
+      "dist_to_hq_km": 23.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4594346689",
+      "name": "ESI Bus Stop",
+      "lat": 11.007115,
+      "lon": 77.010998,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 6.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4616175089",
+      "name": "Local bus stand",
+      "lat": 10.086325,
+      "lon": 77.061182,
+      "district": "Theni",
+      "dist_to_hq_km": 46.3,
+      "operator": "KSRTC,Private"
+    },
+    {
+      "id": "osm_node_4693434799",
+      "name": "TNEB bus stop",
+      "lat": 12.956587,
+      "lon": 79.141792,
+      "district": "Vellore",
+      "dist_to_hq_km": 4.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4700743589",
+      "name": "Nanjundapuram",
+      "lat": 11.116333,
+      "lon": 77.04822,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 15.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4728480289",
+      "name": "Kokkampalayam",
+      "lat": 10.894513,
+      "lon": 77.408948,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 24.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4750431522",
+      "name": "Melmonavoor Bus stop",
+      "lat": 12.919581,
+      "lon": 79.093986,
+      "district": "Vellore",
+      "dist_to_hq_km": 4.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4820763127",
+      "name": "Kaveripakkam",
+      "lat": 12.900766,
+      "lon": 79.461288,
+      "district": "Ranipet",
+      "dist_to_hq_km": 14.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4820805923",
+      "name": "Vadalur Bus Stand",
+      "lat": 11.555689,
+      "lon": 79.555404,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 31.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4883771221",
+      "name": "Sayalgudi",
+      "lat": 9.170257,
+      "lon": 78.443636,
+      "district": "Ramanathapuram",
+      "dist_to_hq_km": 48.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4910970424",
+      "name": "Sattur Bus Stand",
+      "lat": 9.356702,
+      "lon": 77.919319,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 25.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_4945955296",
+      "name": "Kaveripattinam",
+      "lat": 12.423426,
+      "lon": 78.218987,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 10.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_5230370403",
+      "name": "Mogappair West Bus Terminus",
+      "lat": 13.082209,
+      "lon": 80.170411,
+      "district": "Chennai",
+      "dist_to_hq_km": 10.9,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_node_5234732307",
+      "name": "bus stop",
+      "lat": 10.810711,
+      "lon": 78.679406,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 3.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_5300484122",
+      "name": "Bus stand",
+      "lat": 12.792552,
+      "lon": 79.817293,
+      "district": "Kanchipuram",
+      "dist_to_hq_km": 13.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_5318548733",
+      "name": "SRM Travels",
+      "lat": 13.071098,
+      "lon": 80.202996,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_5569048844",
+      "name": "Pachoor Bus Stop",
+      "lat": 12.593064,
+      "lon": 78.462992,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 15.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_5586064553",
+      "name": "Vaiyampatti",
+      "lat": 10.55079,
+      "lon": 78.303671,
+      "district": "Dindigul",
+      "dist_to_hq_km": 42.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_5713786234",
+      "name": "Musiri",
+      "lat": 10.951872,
+      "lon": 78.440335,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 34.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6033750388",
+      "name": "manappatti",
+      "lat": 10.307993,
+      "lon": 78.404158,
+      "district": "Pudukkottai",
+      "dist_to_hq_km": 46.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6109509207",
+      "name": "Kurinjipadi Bustand",
+      "lat": 11.562529,
+      "lon": 79.597126,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 28.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6126093265",
+      "name": "Viralimalai",
+      "lat": 10.607542,
+      "lon": 78.546825,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 26.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6139826890",
+      "name": "Mayiladuthurai new bus stand",
+      "lat": 11.099623,
+      "lon": 79.651287,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 0.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6143848628",
+      "name": "maruthamalai bus stand",
+      "lat": 11.043499,
+      "lon": 76.863919,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 10.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6144316491",
+      "name": "Vadavalli Bus Stand",
+      "lat": 11.027921,
+      "lon": 76.905941,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 5.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6207001231",
+      "name": "Somanur Bus Stand",
+      "lat": 11.084525,
+      "lon": 77.187703,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 16.9,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "osm_node_6354463623",
+      "name": "Tiruninravur Bus Stand",
+      "lat": 13.124774,
+      "lon": 80.032386,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 13.5,
+      "operator": "M.T.C."
+    },
+    {
+      "id": "osm_node_6367812216",
+      "name": "Toll gate",
+      "lat": 12.572261,
+      "lon": 78.477925,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 13.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6367890824",
+      "name": "Pochampalli Bus Stand",
+      "lat": 12.333296,
+      "lon": 78.365793,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 26.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6367890912",
+      "name": "Vilakkethi",
+      "lat": 11.136745,
+      "lon": 77.765341,
+      "district": "Erode",
+      "dist_to_hq_km": 23.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6367890924",
+      "name": "Patchur",
+      "lat": 12.572239,
+      "lon": 78.477087,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 13.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6367890933",
+      "name": "Palacode",
+      "lat": 12.302638,
+      "lon": 78.074055,
+      "district": "Dharmapuri",
+      "dist_to_hq_km": 22.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6367890995",
+      "name": "Masinagudi",
+      "lat": 11.568105,
+      "lon": 76.639341,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 18.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6367893427",
+      "name": "Ratna Mahal",
+      "lat": 11.186735,
+      "lon": 78.193178,
+      "district": "Namakkal",
+      "dist_to_hq_km": 4.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6367899488",
+      "name": "Valaithottam",
+      "lat": 12.313132,
+      "lon": 78.055604,
+      "district": "Dharmapuri",
+      "dist_to_hq_km": 24.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6367904192",
+      "name": "Vellar",
+      "lat": 11.893393,
+      "lon": 77.97483,
+      "district": "Salem",
+      "dist_to_hq_km": 31.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6461529788",
+      "name": "Mulanur",
+      "lat": 10.795596,
+      "lon": 77.717835,
+      "district": "Karur",
+      "dist_to_hq_km": 43.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6763716139",
+      "name": "Netaji bus station chinnamanur",
+      "lat": 9.848159,
+      "lon": 77.382953,
+      "district": "Theni",
+      "dist_to_hq_km": 20.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_6763784406",
+      "name": "cumbum bus stand",
+      "lat": 9.738292,
+      "lon": 77.288386,
+      "district": "Theni",
+      "dist_to_hq_km": 36.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7083322813",
+      "name": "Omni Bus stand",
+      "lat": 10.796953,
+      "lon": 78.682597,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 2.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7126143587",
+      "name": "KV Kuppam",
+      "lat": 12.955765,
+      "lon": 78.987342,
+      "district": "Vellore",
+      "dist_to_hq_km": 16.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7126156086",
+      "name": "Virinchipuram",
+      "lat": 12.96231,
+      "lon": 79.028641,
+      "district": "Vellore",
+      "dist_to_hq_km": 12.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7205568985",
+      "name": "Tambaram sanatorium bus stand",
+      "lat": 12.937195,
+      "lon": 80.127285,
+      "district": "Chennai",
+      "dist_to_hq_km": 22.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7263218085",
+      "name": "Chinna Salem",
+      "lat": 11.635316,
+      "lon": 78.877262,
+      "district": "Kallakurichi",
+      "dist_to_hq_km": 14.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7342322422",
+      "name": "Kallada Tours And Travels Kottarakara",
+      "lat": 9.004456,
+      "lon": 76.783235,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 58.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7467637511",
+      "name": "Rajakad Bus Stand",
+      "lat": 9.961674,
+      "lon": 77.098409,
+      "district": "Theni",
+      "dist_to_hq_km": 41.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7490127386",
+      "name": "Ambalamkunnu",
+      "lat": 8.900992,
+      "lon": 76.793121,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 57.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7510448663",
+      "name": "Manalinmmel Bus Stand",
+      "lat": 11.193431,
+      "lon": 76.235333,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 55.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7526726456",
+      "name": "Chengam Bus Stand",
+      "lat": 12.30408,
+      "lon": 78.792552,
+      "district": "Tiruvannamalai",
+      "dist_to_hq_km": 31.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7652446224",
+      "name": "Pattur Bus Stand",
+      "lat": 13.023185,
+      "lon": 80.118511,
+      "district": "Chennai",
+      "dist_to_hq_km": 17.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7796591114",
+      "name": "Anna Nagar West",
+      "lat": 13.093755,
+      "lon": 80.198494,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_7853234879",
+      "name": "Avinashi New Bus stand",
+      "lat": 11.187599,
+      "lon": 77.278265,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 11.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_8047635285",
+      "name": "Edappadi bus stand",
+      "lat": 11.584326,
+      "lon": 77.83585,
+      "district": "Erode",
+      "dist_to_hq_km": 30.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_8047657085",
+      "name": "Konganapuram bus stand",
+      "lat": 11.570397,
+      "lon": 77.902379,
+      "district": "Salem",
+      "dist_to_hq_km": 28.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_8047740085",
+      "name": "Poolampatti bus stand",
+      "lat": 11.656329,
+      "lon": 77.764205,
+      "district": "Erode",
+      "dist_to_hq_km": 35.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_8069287056",
+      "name": "New Bus Stand",
+      "lat": 11.132187,
+      "lon": 77.341242,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 2.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_8078653117",
+      "name": "Thiruppathur",
+      "lat": 10.111057,
+      "lon": 78.595267,
+      "district": "Sivaganga",
+      "dist_to_hq_km": 32.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_8571043809",
+      "name": "Nedumkandam Bus Stand",
+      "lat": 9.8437,
+      "lon": 77.151864,
+      "district": "Theni",
+      "dist_to_hq_km": 40.1,
+      "operator": "Public"
+    },
+    {
+      "id": "osm_node_8994602010",
+      "name": "Sholavandhan Bus Stand",
+      "lat": 10.022595,
+      "lon": 77.963651,
+      "district": "Madurai",
+      "dist_to_hq_km": 20.2,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "osm_node_9034584853",
+      "name": "Veppa Maram bus stop",
+      "lat": 10.018313,
+      "lon": 77.962814,
+      "district": "Madurai",
+      "dist_to_hq_km": 20.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_9052554617",
+      "name": "Thiruppathu Bus Stand",
+      "lat": 10.110531,
+      "lon": 78.599979,
+      "district": "Sivaganga",
+      "dist_to_hq_km": 32.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_9283075817",
+      "name": "Valliyur bus stand",
+      "lat": 8.387427,
+      "lon": 77.609905,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 34.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_9331600151",
+      "name": "Anakaputhur Bus Stand",
+      "lat": 12.985252,
+      "lon": 80.12308,
+      "district": "Chennai",
+      "dist_to_hq_km": 19.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_9345529190",
+      "name": "Aasanur",
+      "lat": 11.674273,
+      "lon": 77.128544,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 55.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_9346299137",
+      "name": "Sathyamangalam",
+      "lat": 11.498625,
+      "lon": 77.245595,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 44.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_9346781643",
+      "name": "Koyil Vazhi bus stand, Tiruppur",
+      "lat": 11.05822,
+      "lon": 77.388707,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 7.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_9416824779",
+      "name": "Vikravandi Bus Station",
+      "lat": 12.037624,
+      "lon": 79.543218,
+      "district": "Villupuram",
+      "dist_to_hq_km": 12.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_9546540314",
+      "name": "TNSTC Bus depot",
+      "lat": 11.472527,
+      "lon": 78.157693,
+      "district": "Salem",
+      "dist_to_hq_km": 21.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_9778655081",
+      "name": "Thachangod bus stop",
+      "lat": 11.189654,
+      "lon": 76.269744,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 52.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_9796683105",
+      "name": "Perumbakkam Bus Depot",
+      "lat": 12.886663,
+      "lon": 80.209688,
+      "district": "Chennai",
+      "dist_to_hq_km": 22.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10308702109",
+      "name": "Mecheri",
+      "lat": 11.834154,
+      "lon": 77.942514,
+      "district": "Salem",
+      "dist_to_hq_km": 29.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10595383254",
+      "name": "Annur Bus Stand",
+      "lat": 11.234004,
+      "lon": 77.102301,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 29.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10791388479",
+      "name": "Harur Bus Stand",
+      "lat": 12.053452,
+      "lon": 78.483548,
+      "district": "Dharmapuri",
+      "dist_to_hq_km": 36.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10833318522",
+      "name": "APSRTC Bus Station , Palamaneru",
+      "lat": 13.202038,
+      "lon": 78.744441,
+      "district": "Vellore",
+      "dist_to_hq_km": 52.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10833384871",
+      "name": "APSRTC Bus Station , Kuppam",
+      "lat": 12.748914,
+      "lon": 78.345529,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 29.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10833384873",
+      "name": "APSRTC Bus Station , VenkatagiriKota",
+      "lat": 13.000856,
+      "lon": 78.490586,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 56.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10833403761",
+      "name": "APSRTC Bus Station , Pichchatur",
+      "lat": 13.400725,
+      "lon": 79.740081,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 33.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10833403767",
+      "name": "APSRTC Bus Station , Nagalapuram",
+      "lat": 13.390804,
+      "lon": 79.793688,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 30.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10833403769",
+      "name": "UTHUKOTTAI BUS STAND",
+      "lat": 13.334483,
+      "lon": 79.893781,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 21.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10833403771",
+      "name": "APSRTC Bus Station , Satyavedu",
+      "lat": 13.434839,
+      "lon": 79.954101,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 32.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10848041900",
+      "name": "Madhavaram Mofussil Bus Terminus",
+      "lat": 13.146104,
+      "lon": 80.2217,
+      "district": "Chennai",
+      "dist_to_hq_km": 8.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10848041902",
+      "name": "PERIYAPALAYAM BUS STAND",
+      "lat": 13.308127,
+      "lon": 80.046225,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 23.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10848063713",
+      "name": "Tiruttani Bus Stand",
+      "lat": 13.174315,
+      "lon": 79.613294,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 32.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10848063716",
+      "name": "Thiruvannamalai Bus Stand",
+      "lat": 12.239974,
+      "lon": 79.073379,
+      "district": "Tiruvannamalai",
+      "dist_to_hq_km": 1.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10848063717",
+      "name": "Kanchipuram Bus Stand",
+      "lat": 12.835645,
+      "lon": 79.705241,
+      "district": "Kanchipuram",
+      "dist_to_hq_km": 0.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10848063719",
+      "name": "Krishnagiri Moffusil Bus Stand",
+      "lat": 12.533195,
+      "lon": 78.207014,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 1.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10875750049",
+      "name": "Ranipet New Bus Station",
+      "lat": 12.928863,
+      "lon": 79.331711,
+      "district": "Ranipet",
+      "dist_to_hq_km": 0.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10885617705",
+      "name": "New Bus Stand",
+      "lat": 10.124989,
+      "lon": 77.545496,
+      "district": "Theni",
+      "dist_to_hq_km": 14.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10951278204",
+      "name": "Red Hills MTC Bus Terminus",
+      "lat": 13.192939,
+      "lon": 80.183987,
+      "district": "Chennai",
+      "dist_to_hq_km": 15.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10951379005",
+      "name": "Red Hills Bypass Bus Stop",
+      "lat": 13.196737,
+      "lon": 80.181051,
+      "district": "Chennai",
+      "dist_to_hq_km": 16.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10951379006",
+      "name": "Red Hills Bypass Bus Stop",
+      "lat": 13.187026,
+      "lon": 80.191907,
+      "district": "Chennai",
+      "dist_to_hq_km": 14.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10951379007",
+      "name": "Madhavarm APSRTC , TNSTC Bus Terminus",
+      "lat": 13.145566,
+      "lon": 80.221364,
+      "district": "Chennai",
+      "dist_to_hq_km": 8.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10959439214",
+      "name": "Kannampalayam Bus Stop",
+      "lat": 10.997527,
+      "lon": 77.099384,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 15.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10980207098",
+      "name": "Koyambedu Mofussil Bus Terminal",
+      "lat": 13.065835,
+      "lon": 80.205601,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10980207099",
+      "name": "CMBT Koyambedu Bus Terminal",
+      "lat": 13.066529,
+      "lon": 80.206286,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10980207100",
+      "name": "Koyambedu Mofussil Bus Terminal",
+      "lat": 13.066402,
+      "lon": 80.204973,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10980209411",
+      "name": "TNSTC Tanthiperiyar Bus Depot , Tiruvannamalai",
+      "lat": 12.213783,
+      "lon": 79.056561,
+      "district": "Tiruvannamalai",
+      "dist_to_hq_km": 2.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_10980209412",
+      "name": "TNSTC Bus Depot , Tiruvannamalai",
+      "lat": 12.252044,
+      "lon": 79.067277,
+      "district": "Tiruvannamalai",
+      "dist_to_hq_km": 3.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11015126595",
+      "name": "Damalacheruvu Bus Stop",
+      "lat": 13.481877,
+      "lon": 79.042967,
+      "district": "Vellore",
+      "dist_to_hq_km": 63.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11035214397",
+      "name": "Pernumbut Bus Stand",
+      "lat": 12.933465,
+      "lon": 78.717364,
+      "district": "Vellore",
+      "dist_to_hq_km": 45.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11262162987",
+      "name": "Samireddypalli Bus Stop",
+      "lat": 13.052691,
+      "lon": 78.95723,
+      "district": "Vellore",
+      "dist_to_hq_km": 24.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11295817488",
+      "name": "Namakkal New Bus Stand",
+      "lat": 11.256637,
+      "lon": 78.171259,
+      "district": "Namakkal",
+      "dist_to_hq_km": 4.2,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "osm_node_11340534691",
+      "name": "Balija Khandriga Bus Stop",
+      "lat": 13.222139,
+      "lon": 79.443846,
+      "district": "Ranipet",
+      "dist_to_hq_km": 34.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11340538205",
+      "name": "Nochili Bus Stop",
+      "lat": 13.230345,
+      "lon": 79.474276,
+      "district": "Ranipet",
+      "dist_to_hq_km": 37.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11341045851",
+      "name": "Vanadurgapuram Bus Stop",
+      "lat": 13.24746,
+      "lon": 79.400648,
+      "district": "Ranipet",
+      "dist_to_hq_km": 36.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11389788038",
+      "name": "Mettur Bus Stand",
+      "lat": 11.791703,
+      "lon": 77.799168,
+      "district": "Salem",
+      "dist_to_hq_km": 40.3,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "osm_node_11429318455",
+      "name": "SALEM BUS PORT",
+      "lat": 11.703533,
+      "lon": 78.111931,
+      "district": "Salem",
+      "dist_to_hq_km": 5.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11446386962",
+      "name": "Dasegowniyur Bus Stop",
+      "lat": 12.755009,
+      "lon": 78.383694,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 32.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11446472848",
+      "name": "Paluru Bus Stop",
+      "lat": 12.76927,
+      "lon": 78.418219,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 34.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11449042353",
+      "name": "Varatanapalli Bus Stop",
+      "lat": 12.580225,
+      "lon": 78.301,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 11.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11464575720",
+      "name": "Vengalrajukuppam Bus Stop",
+      "lat": 13.20855,
+      "lon": 79.383048,
+      "district": "Ranipet",
+      "dist_to_hq_km": 31.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11464587088",
+      "name": "Eguva Kammakandriga Bus Stop",
+      "lat": 13.233835,
+      "lon": 79.324895,
+      "district": "Ranipet",
+      "dist_to_hq_km": 34.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11598619872",
+      "name": "Bus to Mamallapuram",
+      "lat": 13.06852,
+      "lon": 80.204936,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11658784713",
+      "name": "MukkundramBus Stop",
+      "lat": 12.986651,
+      "lon": 78.862083,
+      "district": "Vellore",
+      "dist_to_hq_km": 30.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11906447553",
+      "name": "Thoothukudi New Bus Station",
+      "lat": 8.810572,
+      "lon": 78.137361,
+      "district": "Thoothukudi",
+      "dist_to_hq_km": 5.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11906447555",
+      "name": "Besant Nagar MTC Terminus",
+      "lat": 13.000348,
+      "lon": 80.265776,
+      "district": "Chennai",
+      "dist_to_hq_km": 9.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11907185331",
+      "name": "Zambada Bus Stop",
+      "lat": 13.235579,
+      "lon": 79.714838,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 23.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11959766020",
+      "name": "Teachers Colony",
+      "lat": 13.129995,
+      "lon": 80.202191,
+      "district": "Chennai",
+      "dist_to_hq_km": 9.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11974380292",
+      "name": "Pedda Bangarunatham Bus Stop",
+      "lat": 12.716536,
+      "lon": 78.367075,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 27.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11974381684",
+      "name": "Vanaguttapalli Bus Stop",
+      "lat": 12.686232,
+      "lon": 78.389669,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 26.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11974381695",
+      "name": "Mallanur Bus Stop",
+      "lat": 12.661819,
+      "lon": 78.409337,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 25.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11974381764",
+      "name": "Gandhi Nagar Bus Stop",
+      "lat": 12.627316,
+      "lon": 78.435754,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 20.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11974381777",
+      "name": "Kothur Bus Stop",
+      "lat": 12.617197,
+      "lon": 78.440837,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 19.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11974381891",
+      "name": "Natrampalli Bus Stop",
+      "lat": 12.590085,
+      "lon": 78.509472,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 12.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11974381988",
+      "name": "Mottur bUS sTOP",
+      "lat": 12.542848,
+      "lon": 78.506731,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 8.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11976913071",
+      "name": "Adavi Budugur Bus Stop",
+      "lat": 12.657954,
+      "lon": 78.431748,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 23.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11976913072",
+      "name": "Gundlamadugu Bus Stop",
+      "lat": 12.657541,
+      "lon": 78.455544,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 21.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11976913073",
+      "name": "Sivanandhapuram Bus Stop",
+      "lat": 12.658315,
+      "lon": 78.462052,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 21.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11976913112",
+      "name": "Nayanacheruvu Bus Stop",
+      "lat": 12.614914,
+      "lon": 78.496472,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 15.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11983623448",
+      "name": "Kottaindlu Bus Stop",
+      "lat": 12.734611,
+      "lon": 78.372564,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 29.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11983645715",
+      "name": "Erramannuguntalu Bus Stop",
+      "lat": 12.642077,
+      "lon": 78.457121,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 20.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11983652830",
+      "name": "Chandam Bus Stop",
+      "lat": 12.732509,
+      "lon": 78.376106,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 29.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11983652831",
+      "name": "Mittapalle Junction  Bus Stop",
+      "lat": 12.689621,
+      "lon": 78.402404,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 27.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11983652832",
+      "name": "Vepur Mittapalli Junction Bus Stop",
+      "lat": 12.68416,
+      "lon": 78.400993,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 27.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11983652833",
+      "name": "Vepur Mittapalli Village Bus Stop",
+      "lat": 12.683374,
+      "lon": 78.408558,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 27.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11983652834",
+      "name": "Mittapalle Village  Bus Stop",
+      "lat": 12.691523,
+      "lon": 78.407729,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 27.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11983652973",
+      "name": "Thagarakuppam Bus Stop",
+      "lat": 12.653424,
+      "lon": 78.484339,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 19.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_11983653108",
+      "name": "Nattrampalli Bus Stand",
+      "lat": 12.592289,
+      "lon": 78.515497,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 12.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12246061208",
+      "name": "Peddavanka Bus Stop",
+      "lat": 12.704336,
+      "lon": 78.49572,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 24.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12247620362",
+      "name": "Vaniyambadi Bus Station",
+      "lat": 12.678112,
+      "lon": 78.620754,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 21.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12265626015",
+      "name": "Devarajapuram Bus Stop",
+      "lat": 12.762734,
+      "lon": 78.563847,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 29.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12309547002",
+      "name": "pallapatti",
+      "lat": 10.723013,
+      "lon": 77.891689,
+      "district": "Karur",
+      "dist_to_hq_km": 33.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12309552101",
+      "name": "pallapatti",
+      "lat": 10.722216,
+      "lon": 77.890453,
+      "district": "Karur",
+      "dist_to_hq_km": 33.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12309566901",
+      "name": "pallapatti",
+      "lat": 10.722713,
+      "lon": 77.890717,
+      "district": "Karur",
+      "dist_to_hq_km": 33.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12347266611",
+      "name": "Mallasamudram Bus Station",
+      "lat": 11.494195,
+      "lon": 78.028536,
+      "district": "Salem",
+      "dist_to_hq_km": 22.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12386291200",
+      "name": "Irala Bus Stop",
+      "lat": 13.387358,
+      "lon": 78.982028,
+      "district": "Vellore",
+      "dist_to_hq_km": 54.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12433027091",
+      "name": "Chadayamangalam",
+      "lat": 8.874066,
+      "lon": 76.869061,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 50.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12458756394",
+      "name": "Bus Stop",
+      "lat": 13.188672,
+      "lon": 80.314964,
+      "district": "Chennai",
+      "dist_to_hq_km": 12.7,
+      "operator": "Public"
+    },
+    {
+      "id": "osm_node_12474070991",
+      "name": "Ukkadam Bus Stand",
+      "lat": 10.988599,
+      "lon": 76.961668,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 3.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12495337950",
+      "name": "Anchal Municipal Bus Station",
+      "lat": 8.929098,
+      "lon": 76.90798,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 45.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12495381828",
+      "name": "Punalur Chemmanthoor Private Bus Station",
+      "lat": 9.018684,
+      "lon": 76.917686,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 44.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12661984393",
+      "name": "Kottampatti Bus stand",
+      "lat": 10.224377,
+      "lon": 78.374373,
+      "district": "Madurai",
+      "dist_to_hq_km": 43.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12704595388",
+      "name": "Maruthamalai Bus",
+      "lat": 11.044342,
+      "lon": 76.862225,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 10.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12860320697",
+      "name": "Sankarnkovil New Bus Stand",
+      "lat": 9.175508,
+      "lon": 77.545517,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 34.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12882865068",
+      "name": "TNSTC Bus Depot , Palani",
+      "lat": 10.451329,
+      "lon": 77.517216,
+      "district": "Theni",
+      "dist_to_hq_km": 49.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12882891477",
+      "name": "M.G.R Mattuthavani Bus Stand , Madurai",
+      "lat": 9.944091,
+      "lon": 78.156043,
+      "district": "Madurai",
+      "dist_to_hq_km": 4.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12882891478",
+      "name": "Periyar Bus Stand , Madurai",
+      "lat": 9.916054,
+      "lon": 78.111172,
+      "district": "Madurai",
+      "dist_to_hq_km": 1.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12882891479",
+      "name": "Tiruchirapalli New Bus Stand",
+      "lat": 10.75504,
+      "lon": 78.655764,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 6.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_12882891481",
+      "name": "Palani Bus Stand",
+      "lat": 10.449561,
+      "lon": 77.515576,
+      "district": "Theni",
+      "dist_to_hq_km": 49.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13020947984",
+      "name": "Pannuru Bus Stop",
+      "lat": 13.317067,
+      "lon": 79.713622,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 28.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13265033240",
+      "name": "Kadayanallur Bus Stand",
+      "lat": 9.078989,
+      "lon": 77.346645,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 13.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13338837714",
+      "name": "Villupuram Bus Stand",
+      "lat": 11.930639,
+      "lon": 79.482801,
+      "district": "Villupuram",
+      "dist_to_hq_km": 1.1,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "osm_node_13396460295",
+      "name": "SALEM OLD BUS STAND",
+      "lat": 11.652604,
+      "lon": 78.159538,
+      "district": "Salem",
+      "dist_to_hq_km": 2.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13413964607",
+      "name": "Dharmapuri Mofussil Bus Stand",
+      "lat": 12.133744,
+      "lon": 78.162309,
+      "district": "Dharmapuri",
+      "dist_to_hq_km": 1.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13475991323",
+      "name": "Venkatagirikota X Roads Bus Stop",
+      "lat": 13.001687,
+      "lon": 78.479669,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 57.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13534166182",
+      "name": "Tadukupeta Bus Stop",
+      "lat": 13.271573,
+      "lon": 79.582112,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 38.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13534166183",
+      "name": "Tadukupetq Bus Stop",
+      "lat": 13.270025,
+      "lon": 79.582108,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 38.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13594274920",
+      "name": "Tiruvannamalai New Bus Stand",
+      "lat": 12.237892,
+      "lon": 79.079444,
+      "district": "Tiruvannamalai",
+      "dist_to_hq_km": 1.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13629927901",
+      "name": "Parthibanur Bus Stand",
+      "lat": 9.587625,
+      "lon": 78.453985,
+      "district": "Sivaganga",
+      "dist_to_hq_km": 28.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13700568101",
+      "name": "Karur New Bus stand",
+      "lat": 10.945167,
+      "lon": 78.081157,
+      "district": "Karur",
+      "dist_to_hq_km": 1.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13919249193",
+      "name": "Dasukuppam Bus Stop",
+      "lat": 13.337805,
+      "lon": 79.89105,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 21.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13919275815",
+      "name": "Mogili Highway Bus Stop",
+      "lat": 13.186611,
+      "lon": 78.832454,
+      "district": "Vellore",
+      "dist_to_hq_km": 44.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13919275816",
+      "name": "Mogili Highway Bus Stop",
+      "lat": 13.186235,
+      "lon": 78.832193,
+      "district": "Vellore",
+      "dist_to_hq_km": 44.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13919275817",
+      "name": "Mogili Village  Bus Stop",
+      "lat": 13.185305,
+      "lon": 78.836183,
+      "district": "Vellore",
+      "dist_to_hq_km": 43.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13948845999",
+      "name": "Vengamvaripalle Bus Stop",
+      "lat": 13.046179,
+      "lon": 78.617073,
+      "district": "Vellore",
+      "dist_to_hq_km": 57.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13952588627",
+      "name": "KEC Bus Stand",
+      "lat": 11.273405,
+      "lon": 77.608255,
+      "district": "Erode",
+      "dist_to_hq_km": 14.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_13959068453",
+      "name": "Madhavaram Village Bus Stop",
+      "lat": 13.29799,
+      "lon": 78.842691,
+      "district": "Vellore",
+      "dist_to_hq_km": 52.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_node_14270585845",
+      "name": "Madharpakkam Bus Stand",
+      "lat": 13.445059,
+      "lon": 80.00348,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 35.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_27618346",
+      "name": "Broadway Bus Terminus",
+      "lat": 13.086923,
+      "lon": 80.28417,
+      "district": "Chennai",
+      "dist_to_hq_km": 1.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_28089286",
+      "name": "Mandaveli Bus Terminus",
+      "lat": 13.026626,
+      "lon": 80.265738,
+      "district": "Chennai",
+      "dist_to_hq_km": 6.3,
+      "operator": "Metropolitan Transport Corporation (Chennai)"
+    },
+    {
+      "id": "osm_way_28089412",
+      "name": "Thyagaraya Nagar Bus Terminus",
+      "lat": 13.034561,
+      "lon": 80.23008,
+      "district": "Chennai",
+      "dist_to_hq_km": 6.9,
+      "operator": "Metropolitan Transport Corporation"
+    },
+    {
+      "id": "osm_way_29245551",
+      "name": "Minjur Bus Stand",
+      "lat": 13.282039,
+      "lon": 80.253714,
+      "district": "Chennai",
+      "dist_to_hq_km": 22.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_29246499",
+      "name": "Madhavaram MTC Bus Depot",
+      "lat": 13.131518,
+      "lon": 80.235838,
+      "district": "Chennai",
+      "dist_to_hq_km": 6.6,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_way_29973807",
+      "name": "Sriperumbudur Bus Stand",
+      "lat": 12.966503,
+      "lon": 79.94505,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 20.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_30877083",
+      "name": "Erode Bus Stand",
+      "lat": 11.347065,
+      "lon": 77.71997,
+      "district": "Erode",
+      "dist_to_hq_km": 0.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_31956728",
+      "name": "Chennai Mofussil Bus Terminus",
+      "lat": 13.067044,
+      "lon": 80.205648,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_35372225",
+      "name": "Anna Square Bus Station",
+      "lat": 13.06641,
+      "lon": 80.284296,
+      "district": "Chennai",
+      "dist_to_hq_km": 2.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_42201858",
+      "name": "Pudukkottai New Bus Stand",
+      "lat": 10.377503,
+      "lon": 78.814494,
+      "district": "Pudukkottai",
+      "dist_to_hq_km": 0.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_46888416",
+      "name": "Thanjavur New Bus Stand",
+      "lat": 10.750124,
+      "lon": 79.112323,
+      "district": "Thanjavur",
+      "dist_to_hq_km": 5.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_52333393",
+      "name": "SETC Bus Stand",
+      "lat": 10.78629,
+      "lon": 79.136278,
+      "district": "Thanjavur",
+      "dist_to_hq_km": 0.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_66252745",
+      "name": "Gandhipuram Town Bus Stand",
+      "lat": 11.016461,
+      "lon": 76.969318,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 1.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_93470907",
+      "name": "Bus Stand",
+      "lat": 10.36094,
+      "lon": 77.979879,
+      "district": "Dindigul",
+      "dist_to_hq_km": 1.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_108746758",
+      "name": "Perundurai Bus Stand",
+      "lat": 11.273538,
+      "lon": 77.580015,
+      "district": "Erode",
+      "dist_to_hq_km": 16.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_125180638",
+      "name": "Vyasarpadi MTC Depot",
+      "lat": 13.120183,
+      "lon": 80.258569,
+      "district": "Chennai",
+      "dist_to_hq_km": 4.4,
+      "operator": "mtc"
+    },
+    {
+      "id": "osm_way_125234675",
+      "name": "Vadapalani Bus Terminus",
+      "lat": 13.04919,
+      "lon": 80.207094,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.8,
+      "operator": "mtc"
+    },
+    {
+      "id": "osm_way_125234686",
+      "name": "Chromepet Bus Stand",
+      "lat": 12.951576,
+      "lon": 80.140084,
+      "district": "Chennai",
+      "dist_to_hq_km": 20.3,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_way_125234691",
+      "name": "Central Station Bus Terminus",
+      "lat": 13.082012,
+      "lon": 80.275622,
+      "district": "Chennai",
+      "dist_to_hq_km": 0.5,
+      "operator": "mtc"
+    },
+    {
+      "id": "osm_way_125234695",
+      "name": "Anna Nagar West Depot",
+      "lat": 13.093925,
+      "lon": 80.198087,
+      "district": "Chennai",
+      "dist_to_hq_km": 8.0,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_way_125234699",
+      "name": "Pallavaram Bus Stand",
+      "lat": 12.969295,
+      "lon": 80.150249,
+      "district": "Chennai",
+      "dist_to_hq_km": 18.1,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_way_125234701",
+      "name": "Chromepet Bus Stand",
+      "lat": 12.951349,
+      "lon": 80.140574,
+      "district": "Chennai",
+      "dist_to_hq_km": 20.3,
+      "operator": "Metropolitan Transport Corporation (Chennai)"
+    },
+    {
+      "id": "osm_way_125234704",
+      "name": "Kelambakkam Bus Station",
+      "lat": 12.786247,
+      "lon": 80.222007,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 28.7,
+      "operator": "mtc"
+    },
+    {
+      "id": "osm_way_125234718",
+      "name": "Thiruvanmiyur MTC Terminus",
+      "lat": 12.986836,
+      "lon": 80.259333,
+      "district": "Chennai",
+      "dist_to_hq_km": 10.7,
+      "operator": "mtc"
+    },
+    {
+      "id": "osm_way_125234722",
+      "name": "Saidapet MTC Terminus",
+      "lat": 13.023427,
+      "lon": 80.22772,
+      "district": "Chennai",
+      "dist_to_hq_km": 8.1,
+      "operator": "mtc"
+    },
+    {
+      "id": "osm_way_150454523",
+      "name": "New Busstand",
+      "lat": 11.030269,
+      "lon": 76.951749,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 1.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_151068516",
+      "name": "Mannargudi Bus Station‎",
+      "lat": 10.66558,
+      "lon": 79.448648,
+      "district": "Tiruvarur",
+      "dist_to_hq_km": 23.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_151235349",
+      "name": "Ervadi Bus Station",
+      "lat": 9.206795,
+      "lon": 78.710756,
+      "district": "Ramanathapuram",
+      "dist_to_hq_km": 22.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_152191875",
+      "name": "Ooty",
+      "lat": 11.40365,
+      "lon": 76.695786,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 0.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_159156675",
+      "name": "Bus Stand",
+      "lat": 12.030757,
+      "lon": 77.591023,
+      "district": "Dharmapuri",
+      "dist_to_hq_km": 62.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_171244610",
+      "name": "Old Busstand(Town Bus station)",
+      "lat": 12.528667,
+      "lon": 78.217767,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 1.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_172623806",
+      "name": "Gudalur Bus Stand",
+      "lat": 11.505874,
+      "lon": 76.491974,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 24.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_173007084",
+      "name": "KGF Bus Station",
+      "lat": 12.958097,
+      "lon": 78.271916,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 49.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_178115595",
+      "name": "Pavoorchatram Bus Stand",
+      "lat": 8.916715,
+      "lon": 77.380708,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 8.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_179314047",
+      "name": "Tirunelveli New Bus Stand",
+      "lat": 8.702674,
+      "lon": 77.727721,
+      "district": "Tirunelveli",
+      "dist_to_hq_km": 3.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_180377596",
+      "name": "Alangulam Bus Stand",
+      "lat": 8.866966,
+      "lon": 77.495169,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 22.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_180385747",
+      "name": "Tenkasi New Bus Stand",
+      "lat": 8.971165,
+      "lon": 77.302079,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 2.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_189156327",
+      "name": "Cuddalore",
+      "lat": 11.746307,
+      "lon": 79.755695,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 1.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_194359762",
+      "name": "Kovilpatti Mofussil Bus stand",
+      "lat": 9.182532,
+      "lon": 77.852866,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 46.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_198106291",
+      "name": "New Bus Stand",
+      "lat": 9.431176,
+      "lon": 77.557799,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 46.5,
+      "operator": "Tamil Nadu State Transport Corporation"
+    },
+    {
+      "id": "osm_way_198108190",
+      "name": "Rajapalayam Old bus stand",
+      "lat": 9.454455,
+      "lon": 77.555702,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 45.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_198423298",
+      "name": "Tirunelveli Junction Old Bus Stand",
+      "lat": 8.730983,
+      "lon": 77.710774,
+      "district": "Tirunelveli",
+      "dist_to_hq_km": 5.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_202518302",
+      "name": "Villupuram New Bus Stand",
+      "lat": 11.930777,
+      "lon": 79.482275,
+      "district": "Villupuram",
+      "dist_to_hq_km": 1.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_205272990",
+      "name": "Trichy Central Bus Stand",
+      "lat": 10.798441,
+      "lon": 78.68028,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 2.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_205344804",
+      "name": "Vellakovil",
+      "lat": 10.951041,
+      "lon": 77.712913,
+      "district": "Karur",
+      "dist_to_hq_km": 39.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_209562041",
+      "name": "Egmore Railway Station",
+      "lat": 13.079456,
+      "lon": 80.262775,
+      "district": "Chennai",
+      "dist_to_hq_km": 0.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_214598735",
+      "name": "Guindy Estate MTC Terminus",
+      "lat": 13.0092,
+      "lon": 80.210746,
+      "district": "Chennai",
+      "dist_to_hq_km": 10.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_215555645",
+      "name": "Chairman Balasubramaniam Bus Station",
+      "lat": 11.073905,
+      "lon": 77.886508,
+      "district": "Karur",
+      "dist_to_hq_km": 24.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_217753807",
+      "name": "MMDA Colony",
+      "lat": 13.062514,
+      "lon": 80.215383,
+      "district": "Chennai",
+      "dist_to_hq_km": 6.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_217920756",
+      "name": "Thiru Vi-Ka Nagar",
+      "lat": 13.119881,
+      "lon": 80.232614,
+      "district": "Chennai",
+      "dist_to_hq_km": 5.8,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_way_217928912",
+      "name": "Villivakkam MTC Bus Terminus",
+      "lat": 13.105383,
+      "lon": 80.208366,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.2,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_way_227903070",
+      "name": "Vadasery Bus Stand",
+      "lat": 8.191047,
+      "lon": 77.430106,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 16.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_228484544",
+      "name": "Palay Bus Stand",
+      "lat": 8.71822,
+      "lon": 77.733215,
+      "district": "Tirunelveli",
+      "dist_to_hq_km": 2.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_244011426",
+      "name": "Intercity Bus Stand",
+      "lat": 11.01728,
+      "lon": 76.970219,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 1.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_248610312",
+      "name": "Private Omni Bus Stand",
+      "lat": 8.191155,
+      "lon": 77.428707,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 16.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_249935347",
+      "name": "Thiruvallur Bus Depot",
+      "lat": 13.140313,
+      "lon": 79.908288,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 0.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_250758426",
+      "name": "Ambur",
+      "lat": 12.78328,
+      "lon": 78.719494,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 36.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_251882888",
+      "name": "MTC Bus Terminus",
+      "lat": 12.844758,
+      "lon": 80.061639,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 19.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_251900941",
+      "name": "Municipal Bus Station",
+      "lat": 9.01874,
+      "lon": 76.917519,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 44.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_253175443",
+      "name": "Anna Town Bus Stand",
+      "lat": 8.181766,
+      "lon": 77.434279,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 15.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_256019449",
+      "name": "Colachel",
+      "lat": 8.178938,
+      "lon": 77.253603,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 32.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_259776946",
+      "name": "Rasipuram Bus Stand",
+      "lat": 11.457195,
+      "lon": 78.190592,
+      "district": "Salem",
+      "dist_to_hq_km": 23.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_266731561",
+      "name": "Batlagundu Bus stand",
+      "lat": 10.163716,
+      "lon": 77.75592,
+      "district": "Dindigul",
+      "dist_to_hq_km": 32.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_273311223",
+      "name": "Kottarakkara Bus Station",
+      "lat": 9.005803,
+      "lon": 76.781852,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 58.9,
+      "operator": "KSRTC"
+    },
+    {
+      "id": "osm_way_275791353",
+      "name": "Bus stand",
+      "lat": 11.101834,
+      "lon": 79.650509,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 0.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_285883326",
+      "name": "Cheruthoni",
+      "lat": 9.856766,
+      "lon": 76.963645,
+      "district": "Theni",
+      "dist_to_hq_km": 58.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_293066634",
+      "name": "TNSTC Coimbatore Central Bus Depot",
+      "lat": 11.01411,
+      "lon": 76.967066,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 1.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_299044586",
+      "name": "Vedasandur Busstand",
+      "lat": 10.530023,
+      "lon": 77.948082,
+      "district": "Dindigul",
+      "dist_to_hq_km": 18.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_300906182",
+      "name": "Theni New Bus Stand",
+      "lat": 10.009869,
+      "lon": 77.493715,
+      "district": "Theni",
+      "dist_to_hq_km": 1.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_306350526",
+      "name": "Sankari Old Bus Station",
+      "lat": 11.47485,
+      "lon": 77.869368,
+      "district": "Erode",
+      "dist_to_hq_km": 22.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_306711820",
+      "name": "Sankagiri Bus Stand",
+      "lat": 11.479707,
+      "lon": 77.880394,
+      "district": "Erode",
+      "dist_to_hq_km": 23.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_310384005",
+      "name": "Sankari Old Bus Station",
+      "lat": 11.474863,
+      "lon": 77.869588,
+      "district": "Erode",
+      "dist_to_hq_km": 22.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_312588992",
+      "name": "Gobichettipalayam",
+      "lat": 11.454519,
+      "lon": 77.436684,
+      "district": "Erode",
+      "dist_to_hq_km": 33.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_313816735",
+      "name": "Dr. MGR Central Bus Stand - Salem",
+      "lat": 11.66909,
+      "lon": 78.139402,
+      "district": "Salem",
+      "dist_to_hq_km": 0.9,
+      "operator": "Salem Corporation, TNSTC Salem"
+    },
+    {
+      "id": "osm_way_327712277",
+      "name": "Bodi City Main Bus Station",
+      "lat": 10.00801,
+      "lon": 77.349808,
+      "district": "Theni",
+      "dist_to_hq_km": 13.9,
+      "operator": "Bodinayakanur (TK)"
+    },
+    {
+      "id": "osm_way_336290004",
+      "name": "MGR Bus Terminal",
+      "lat": 9.943831,
+      "lon": 78.156206,
+      "district": "Madurai",
+      "dist_to_hq_km": 4.5,
+      "operator": "Madurai Maanagaraatchi"
+    },
+    {
+      "id": "osm_way_337734085",
+      "name": "Konni Bus Station",
+      "lat": 9.228773,
+      "lon": 76.848166,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 59.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_345646950",
+      "name": "Private Bus Station, Kottarakkara",
+      "lat": 9.006175,
+      "lon": 76.782963,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 58.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_352533707",
+      "name": "Erode Mini Bus Stand",
+      "lat": 11.346107,
+      "lon": 77.720881,
+      "district": "Erode",
+      "dist_to_hq_km": 0.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_354794432",
+      "name": "Taramani",
+      "lat": 12.985511,
+      "lon": 80.240557,
+      "district": "Chennai",
+      "dist_to_hq_km": 11.3,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_way_354810503",
+      "name": "Bus Shed",
+      "lat": 12.988099,
+      "lon": 80.22373,
+      "district": "Chennai",
+      "dist_to_hq_km": 11.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_359118044",
+      "name": "Bus stand - Kattumankoil",
+      "lat": 11.276969,
+      "lon": 79.550997,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 22.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_360984854",
+      "name": "Kotagiri Bus Stand",
+      "lat": 11.421219,
+      "lon": 76.86264,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 18.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_363455713",
+      "name": "TNSTC and Private Bus Stand  Rameswaram",
+      "lat": 9.285996,
+      "lon": 79.297977,
+      "district": "Ramanathapuram",
+      "dist_to_hq_km": 51.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_374688199",
+      "name": "SALEM TOWN BUS STAND",
+      "lat": 11.652807,
+      "lon": 78.159249,
+      "district": "Salem",
+      "dist_to_hq_km": 1.9,
+      "operator": "TNSTC Salem"
+    },
+    {
+      "id": "osm_way_380821006",
+      "name": "Nagapattinam",
+      "lat": 10.773288,
+      "lon": 79.842008,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 0.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_387062398",
+      "name": "Palani Bus Stand",
+      "lat": 10.449511,
+      "lon": 77.515284,
+      "district": "Theni",
+      "dist_to_hq_km": 49.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_391190208",
+      "name": "Thiruthuraipundi Bus Stand",
+      "lat": 10.539309,
+      "lon": 79.639623,
+      "district": "Tiruvarur",
+      "dist_to_hq_km": 25.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_402592132",
+      "name": "Namakkal Bus Stand",
+      "lat": 11.220069,
+      "lon": 78.168043,
+      "district": "Namakkal",
+      "dist_to_hq_km": 0.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_403991795",
+      "name": "Nanguneri Main Bus Station",
+      "lat": 8.48978,
+      "lon": 77.661751,
+      "district": "Tirunelveli",
+      "dist_to_hq_km": 27.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_405806779",
+      "name": "Panruti Bus Station",
+      "lat": 11.771263,
+      "lon": 79.552936,
+      "district": "Villupuram",
+      "dist_to_hq_km": 20.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_415419917",
+      "name": "General Hospital Bus Stand",
+      "lat": 10.994563,
+      "lon": 76.969327,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 2.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_439443158",
+      "name": "Tindivanam Old Bus Stand",
+      "lat": 12.226586,
+      "lon": 79.64872,
+      "district": "Villupuram",
+      "dist_to_hq_km": 36.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_439443159",
+      "name": "Tindivanam Bus Stand",
+      "lat": 12.226421,
+      "lon": 79.651087,
+      "district": "Villupuram",
+      "dist_to_hq_km": 36.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_440505907",
+      "name": "Tisaiyanvillai Main Bus Station",
+      "lat": 8.336503,
+      "lon": 77.865338,
+      "district": "Tirunelveli",
+      "dist_to_hq_km": 43.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_443147288",
+      "name": "Kaviarasu Kannadasan Nagar(KKD) Nagar Bus Terminus",
+      "lat": 13.136177,
+      "lon": 80.256762,
+      "district": "Chennai",
+      "dist_to_hq_km": 6.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_443147289",
+      "name": "Kodungaiyur Parvathi Nagar Bus Terminus",
+      "lat": 13.142555,
+      "lon": 80.24916,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.1,
+      "operator": "MTC, Chennai"
+    },
+    {
+      "id": "osm_way_450969870",
+      "name": "Virudhunagar Old Bus Stand",
+      "lat": 9.589267,
+      "lon": 77.952197,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 0.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_474362285",
+      "name": "Kumily",
+      "lat": 9.608694,
+      "lon": 77.169911,
+      "district": "Theni",
+      "dist_to_hq_km": 55.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_475444538",
+      "name": "Oddanchatram Bus Stand",
+      "lat": 10.486867,
+      "lon": 77.750114,
+      "district": "Dindigul",
+      "dist_to_hq_km": 27.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_476217120",
+      "name": "Kodaikanal Bus Stand",
+      "lat": 10.235402,
+      "lon": 77.493109,
+      "district": "Theni",
+      "dist_to_hq_km": 25.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_477665990",
+      "name": "Chandakunnu Bus Stand",
+      "lat": 11.287699,
+      "lon": 76.240175,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 51.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_477809191",
+      "name": "Jawaharlal Nehru Bus Stand",
+      "lat": 11.275831,
+      "lon": 76.225579,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 53.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_478006906",
+      "name": "Wandoor",
+      "lat": 11.196215,
+      "lon": 76.23675,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 55.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_478207489",
+      "name": "Vazhikkadavu Bus Stand",
+      "lat": 11.389196,
+      "lon": 76.347319,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 38.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_482317704",
+      "name": "Theradi Bus Stop",
+      "lat": 10.88039,
+      "lon": 79.107251,
+      "district": "Thanjavur",
+      "dist_to_hq_km": 10.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_482317725",
+      "name": "Thiruvaiyaru Bus Stand",
+      "lat": 10.878425,
+      "lon": 79.103207,
+      "district": "Thanjavur",
+      "dist_to_hq_km": 10.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_483962057",
+      "name": "Perungulathor new bus stand",
+      "lat": 12.906347,
+      "lon": 80.096578,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 27.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_493026419",
+      "name": "Kerala State Road Transport Corporation Bus Depot",
+      "lat": 9.6075,
+      "lon": 77.16468,
+      "district": "Theni",
+      "dist_to_hq_km": 56.4,
+      "operator": "Kerala State Road Transport Corporation"
+    },
+    {
+      "id": "osm_way_498313400",
+      "name": "Theni old Bus Stand",
+      "lat": 10.009384,
+      "lon": 77.477046,
+      "district": "Theni",
+      "dist_to_hq_km": 0.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_506390719",
+      "name": "Gandhipuram Central Bus Stand",
+      "lat": 11.014124,
+      "lon": 76.966916,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 1.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_506409029",
+      "name": "Omni bus stand",
+      "lat": 11.022949,
+      "lon": 76.971505,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 1.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_516216725",
+      "name": "Kotagiri Bus Stand",
+      "lat": 11.421167,
+      "lon": 76.862282,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 18.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_521779300",
+      "name": "Maduranthakam Bus Stand",
+      "lat": 12.512126,
+      "lon": 79.885135,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 22.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_534780043",
+      "name": "Harur Bus stand",
+      "lat": 12.053521,
+      "lon": 78.483461,
+      "district": "Dharmapuri",
+      "dist_to_hq_km": 36.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_540162861",
+      "name": "Pattabiram Bus Depo",
+      "lat": 13.122957,
+      "lon": 80.061147,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 16.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_540741624",
+      "name": "Anna bus stand",
+      "lat": 12.510947,
+      "lon": 79.126594,
+      "district": "Tiruvannamalai",
+      "dist_to_hq_km": 32.3,
+      "operator": "Goverment"
+    },
+    {
+      "id": "osm_way_545636428",
+      "name": "Chungam Bus Stand",
+      "lat": 11.663662,
+      "lon": 76.263369,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 54.8,
+      "operator": "private"
+    },
+    {
+      "id": "osm_way_546147257",
+      "name": "Sultan Bathery Town Bus Stand",
+      "lat": 11.662603,
+      "lon": 76.25661,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 55.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_548526275",
+      "name": "TNSTC Bus depot",
+      "lat": 11.921651,
+      "lon": 79.823675,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 20.1,
+      "operator": "Tamil Nadu Govt"
+    },
+    {
+      "id": "osm_way_549123434",
+      "name": "SETC bus depot",
+      "lat": 11.931844,
+      "lon": 79.820409,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 21.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_551652979",
+      "name": "Marthandam",
+      "lat": 8.301087,
+      "lon": 77.222549,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 42.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_551655745",
+      "name": "Kanniyakumari Bus Stand",
+      "lat": 8.082278,
+      "lon": 77.543168,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 0.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_554112657",
+      "name": "K-Pudur",
+      "lat": 9.947162,
+      "lon": 78.14529,
+      "district": "Madurai",
+      "dist_to_hq_km": 3.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_555497835",
+      "name": "Attur Bus Stand",
+      "lat": 11.600736,
+      "lon": 78.59876,
+      "district": "Kallakurichi",
+      "dist_to_hq_km": 42.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_555497836",
+      "name": "old bus stop",
+      "lat": 11.599794,
+      "lon": 78.597897,
+      "district": "Kallakurichi",
+      "dist_to_hq_km": 42.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_555497845",
+      "name": "Aranthagi Bus Station",
+      "lat": 10.172713,
+      "lon": 78.999365,
+      "district": "Pudukkottai",
+      "dist_to_hq_km": 30.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_609769299",
+      "name": "Bus Stand",
+      "lat": 10.339443,
+      "lon": 79.385295,
+      "district": "Tiruvarur",
+      "dist_to_hq_km": 54.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_626570125",
+      "name": "Pattukkottai",
+      "lat": 10.419434,
+      "lon": 79.317665,
+      "district": "Thanjavur",
+      "dist_to_hq_km": 45.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_629150105",
+      "name": "Chidambaram Bus Stand",
+      "lat": 11.396738,
+      "lon": 79.700698,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 33.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_636472745",
+      "name": "Omalur Bus Stand",
+      "lat": 11.743639,
+      "lon": 78.047673,
+      "district": "Salem",
+      "dist_to_hq_km": 13.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_641830058",
+      "name": "Sivakasi Bus Stand",
+      "lat": 9.446756,
+      "lon": 77.802132,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 22.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_650107160",
+      "name": "orathanadu Bus Stand",
+      "lat": 10.627406,
+      "lon": 79.251065,
+      "district": "Thanjavur",
+      "dist_to_hq_km": 21.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_654291587",
+      "name": "Pollachi New Bus Stand",
+      "lat": 10.66141,
+      "lon": 77.0064,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 39.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_654291588",
+      "name": "Pollachi Old Bus Stand",
+      "lat": 10.662554,
+      "lon": 77.006266,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 39.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_663436481",
+      "name": "TNSTC Bus Depot",
+      "lat": 11.007221,
+      "lon": 77.564295,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 26.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_664431382",
+      "name": "Kangeyam Bus stand",
+      "lat": 11.006335,
+      "lon": 77.560569,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 26.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_665346532",
+      "name": "SETC Bus Depot",
+      "lat": 10.788157,
+      "lon": 78.697081,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 0.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_669459418",
+      "name": "Seethathodu",
+      "lat": 9.325346,
+      "lon": 76.969597,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 55.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_674024264",
+      "name": "Karimban",
+      "lat": 9.893537,
+      "lon": 76.97181,
+      "district": "Theni",
+      "dist_to_hq_km": 56.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_674353166",
+      "name": "Kovilpatti Main Bus Stand",
+      "lat": 9.174888,
+      "lon": 77.865814,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 46.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_726568464",
+      "name": "Tirupattur Bus Stop",
+      "lat": 10.110649,
+      "lon": 78.600067,
+      "district": "Sivaganga",
+      "dist_to_hq_km": 32.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_756754007",
+      "name": "Omni Bus Stand",
+      "lat": 9.945362,
+      "lon": 78.15803,
+      "district": "Madurai",
+      "dist_to_hq_km": 4.7,
+      "operator": "Madurai Maanagaraatchi"
+    },
+    {
+      "id": "osm_way_759304883",
+      "name": "Dharapuram Bus Stand",
+      "lat": 10.733121,
+      "lon": 77.519067,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 46.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_759521351",
+      "name": "Villupuram old Bus Stand",
+      "lat": 11.940452,
+      "lon": 79.491595,
+      "district": "Villupuram",
+      "dist_to_hq_km": 0.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_767759500",
+      "name": "Thiyagadurgam Bus Stand",
+      "lat": 11.742072,
+      "lon": 79.073064,
+      "district": "Kallakurichi",
+      "dist_to_hq_km": 11.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_772360540",
+      "name": "Adimaly prvt.stand",
+      "lat": 10.014967,
+      "lon": 76.953018,
+      "district": "Theni",
+      "dist_to_hq_km": 57.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_782481267",
+      "name": "Arappalayam Bus Stand",
+      "lat": 9.934778,
+      "lon": 78.103747,
+      "district": "Madurai",
+      "dist_to_hq_km": 2.1,
+      "operator": "Madurai Corporation"
+    },
+    {
+      "id": "osm_way_788614368",
+      "name": "Nannilam Bus Stand",
+      "lat": 10.880636,
+      "lon": 79.610943,
+      "district": "Tiruvarur",
+      "dist_to_hq_km": 13.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_797305731",
+      "name": "Anakkara Bus Stand",
+      "lat": 9.664993,
+      "lon": 77.159643,
+      "district": "Theni",
+      "dist_to_hq_km": 51.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_798032027",
+      "name": "Adimali bus stand",
+      "lat": 10.015021,
+      "lon": 76.95328,
+      "district": "Theni",
+      "dist_to_hq_km": 57.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_798788201",
+      "name": "Thookupalam Bus Stand",
+      "lat": 9.812985,
+      "lon": 77.19853,
+      "district": "Theni",
+      "dist_to_hq_km": 37.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_799110984",
+      "name": "Chelachuvadu Bus Stand",
+      "lat": 9.918702,
+      "lon": 76.963653,
+      "district": "Theni",
+      "dist_to_hq_km": 57.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_799394791",
+      "name": "Anjugramam Bus Stand",
+      "lat": 8.148683,
+      "lon": 77.569973,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 7.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_801387110",
+      "name": "Nedumonkavu",
+      "lat": 8.922592,
+      "lon": 76.736695,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 63.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_810562311",
+      "name": "Thingal Nagar Busstand",
+      "lat": 8.200525,
+      "lon": 77.303525,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 28.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_823426815",
+      "name": "Pothukal Bus Station, Pothukal",
+      "lat": 11.404544,
+      "lon": 76.252118,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 48.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_823591865",
+      "name": "Nambiyur Bus Stand",
+      "lat": 11.356263,
+      "lon": 77.319413,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 27.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_823684331",
+      "name": "Tiruchengode New Bus Stand",
+      "lat": 11.383141,
+      "lon": 77.895439,
+      "district": "Erode",
+      "dist_to_hq_km": 20.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_828036733",
+      "name": "bust stand karulai",
+      "lat": 11.287918,
+      "lon": 76.29783,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 45.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_831554189",
+      "name": "Bus Terminal for Tamil Nadu",
+      "lat": 9.610954,
+      "lon": 77.171729,
+      "district": "Theni",
+      "dist_to_hq_km": 55.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_836795106",
+      "name": "TNSTC Bus Depo",
+      "lat": 11.741808,
+      "lon": 78.962997,
+      "district": "Kallakurichi",
+      "dist_to_hq_km": 0.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_837222795",
+      "name": "Aryankavu Interstate Bus Station",
+      "lat": 8.982112,
+      "lon": 77.15374,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 18.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_846871230",
+      "name": "Tirunelveli Omni Bus stand",
+      "lat": 8.705109,
+      "lon": 77.730594,
+      "district": "Tirunelveli",
+      "dist_to_hq_km": 3.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_860617004",
+      "name": "Arcot",
+      "lat": 12.907866,
+      "lon": 79.3251,
+      "district": "Ranipet",
+      "dist_to_hq_km": 2.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_866443926",
+      "name": "Mettupalayam Bus Stand",
+      "lat": 11.302478,
+      "lon": 76.937652,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 29.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_881896640",
+      "name": "Thiruvattar Bus Station",
+      "lat": 8.332552,
+      "lon": 77.26844,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 40.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_887052228",
+      "name": "Velankanni Bus Station",
+      "lat": 10.682144,
+      "lon": 79.848205,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 9.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_902424514",
+      "name": "Pennadam Bus Stand",
+      "lat": 11.402774,
+      "lon": 79.242091,
+      "district": "Ariyalur",
+      "dist_to_hq_km": 34.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_902427238",
+      "name": "Virdhachalam Bus Stand",
+      "lat": 11.522478,
+      "lon": 79.324264,
+      "district": "Kallakurichi",
+      "dist_to_hq_km": 46.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_902447096",
+      "name": "Singanallur Bus Stand",
+      "lat": 11.002421,
+      "lon": 77.029091,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 8.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_902521086",
+      "name": "Chennimalai",
+      "lat": 11.160792,
+      "lon": 77.603903,
+      "district": "Erode",
+      "dist_to_hq_km": 23.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_910312115",
+      "name": "Muthukadai",
+      "lat": 12.931821,
+      "lon": 79.335288,
+      "district": "Ranipet",
+      "dist_to_hq_km": 0.5,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "osm_way_910557893",
+      "name": "Aarani old bus stand",
+      "lat": 12.672541,
+      "lon": 79.285461,
+      "district": "Ranipet",
+      "dist_to_hq_km": 28.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_921906549",
+      "name": "Bus Station,Thankamany",
+      "lat": 9.840201,
+      "lon": 77.037181,
+      "district": "Theni",
+      "dist_to_hq_km": 51.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_932603177",
+      "name": "Pumpa Kerala State Road Transport Corporation Bus Station",
+      "lat": 9.406514,
+      "lon": 77.068496,
+      "district": "Tenkasi",
+      "dist_to_hq_km": 56.7,
+      "operator": "Kerala State Road Transport Corporation"
+    },
+    {
+      "id": "osm_way_945035045",
+      "name": "Vandiperiyar",
+      "lat": 9.571521,
+      "lon": 77.088931,
+      "district": "Theni",
+      "dist_to_hq_km": 64.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_948157224",
+      "name": "Vandavasi Bus Interchange",
+      "lat": 12.497519,
+      "lon": 79.608704,
+      "district": "Kanchipuram",
+      "dist_to_hq_km": 38.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_973582380",
+      "name": "Karaikudi New Bus Stand",
+      "lat": 10.07372,
+      "lon": 78.781431,
+      "district": "Pudukkottai",
+      "dist_to_hq_km": 34.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_981001981",
+      "name": "Kulithalai Bus Stand",
+      "lat": 10.939162,
+      "lon": 78.421969,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 35.0,
+      "operator": "Government and Private"
+    },
+    {
+      "id": "osm_way_985014334",
+      "name": "Palladam Paerarignar Anna Bus Stand",
+      "lat": 10.994488,
+      "lon": 77.283097,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 14.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_988077416",
+      "name": "Tirunelveli Town city Bus Stand( Exhibition Ground)",
+      "lat": 8.729425,
+      "lon": 77.697464,
+      "district": "Tirunelveli",
+      "dist_to_hq_km": 6.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_990626326",
+      "name": "Checkanurani Bus Stand",
+      "lat": 9.941111,
+      "lon": 77.973294,
+      "district": "Madurai",
+      "dist_to_hq_km": 16.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_999679416",
+      "name": "Paramakudi Bus Station",
+      "lat": 9.540045,
+      "lon": 78.593671,
+      "district": "Ramanathapuram",
+      "dist_to_hq_km": 33.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1000602572",
+      "name": "Ariyalur Bus Stand",
+      "lat": 11.135611,
+      "lon": 79.076996,
+      "district": "Ariyalur",
+      "dist_to_hq_km": 0.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1012761573",
+      "name": "Periyar Bus Terminal",
+      "lat": 9.915812,
+      "lon": 78.111113,
+      "district": "Madurai",
+      "dist_to_hq_km": 1.4,
+      "operator": "Madurai Maanagaraatchi"
+    },
+    {
+      "id": "osm_way_1013496101",
+      "name": "Koyil vazhi bus stand, Tiruppur",
+      "lat": 11.058222,
+      "lon": 77.38837,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 7.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1013496891",
+      "name": "New Bus Stand, Tiruppur",
+      "lat": 11.132049,
+      "lon": 77.341207,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 2.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1015381738",
+      "name": "Bus Stand, Neyveli-2",
+      "lat": 11.540597,
+      "lon": 79.464055,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 40.6,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1017065866",
+      "name": "Devakottai Bus Station",
+      "lat": 9.947539,
+      "lon": 78.820912,
+      "district": "Sivaganga",
+      "dist_to_hq_km": 39.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1031411733",
+      "name": "Walajapet",
+      "lat": 12.925679,
+      "lon": 79.364341,
+      "district": "Ranipet",
+      "dist_to_hq_km": 3.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1031502167",
+      "name": "Shoolagiri Bus Stand",
+      "lat": 12.664073,
+      "lon": 78.008813,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 27.5,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1032599147",
+      "name": "NGO Colony Bus Terminus",
+      "lat": 12.994369,
+      "lon": 80.206753,
+      "district": "Chennai",
+      "dist_to_hq_km": 12.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1032868331",
+      "name": "Paranur Bus Station",
+      "lat": 12.730288,
+      "lon": 79.984787,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 4.4,
+      "operator": "Tata Consultancy Services"
+    },
+    {
+      "id": "osm_way_1035168086",
+      "name": "Avadi MTC Terminus",
+      "lat": 13.120051,
+      "lon": 80.102118,
+      "district": "Chennai",
+      "dist_to_hq_km": 18.7,
+      "operator": "Metropolitan Transport Corporation, Chennai"
+    },
+    {
+      "id": "osm_way_1035189866",
+      "name": "Karur Mini Bus Station",
+      "lat": 10.960643,
+      "lon": 78.075239,
+      "district": "Karur",
+      "dist_to_hq_km": 0.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1035189867",
+      "name": "Karur Old Bus Station",
+      "lat": 10.959962,
+      "lon": 78.075199,
+      "district": "Karur",
+      "dist_to_hq_km": 0.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1052950343",
+      "name": "Keelkattalai Bus Stand",
+      "lat": 12.956027,
+      "lon": 80.186129,
+      "district": "Chennai",
+      "dist_to_hq_km": 16.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1061838964",
+      "name": "Udumalaipettai",
+      "lat": 10.586429,
+      "lon": 77.250439,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 57.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1064297930",
+      "name": "Srivaikuntam Bus Stand",
+      "lat": 8.629762,
+      "lon": 77.910688,
+      "district": "Tirunelveli",
+      "dist_to_hq_km": 19.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1065815388",
+      "name": "Kilambakkam Moffusil Terminus",
+      "lat": 12.872292,
+      "lon": 80.082137,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 23.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1079915315",
+      "name": "Koyambedu Omni Bus Station",
+      "lat": 13.07078,
+      "lon": 80.198793,
+      "district": "Chennai",
+      "dist_to_hq_km": 7.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1096179353",
+      "name": "Chatram bus stand",
+      "lat": 10.831487,
+      "lon": 78.693651,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 4.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1119111137",
+      "name": "Veppampattu Bus Depot",
+      "lat": 13.128905,
+      "lon": 80.008449,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 10.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1134197655",
+      "name": "Vallalar Nagar Bus Depot",
+      "lat": 13.104335,
+      "lon": 80.276257,
+      "district": "Chennai",
+      "dist_to_hq_km": 2.5,
+      "operator": "mtc"
+    },
+    {
+      "id": "osm_way_1135927852",
+      "name": "M.G.R Nagar Bus stop",
+      "lat": 11.522864,
+      "lon": 77.45025,
+      "district": "Erode",
+      "dist_to_hq_km": 35.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1153458556",
+      "name": "Anna Bus Stand",
+      "lat": 9.924761,
+      "lon": 78.13858,
+      "district": "Madurai",
+      "dist_to_hq_km": 2.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1154700220",
+      "name": "Pillaiyarpatti",
+      "lat": 10.122642,
+      "lon": 78.671338,
+      "district": "Pudukkottai",
+      "dist_to_hq_km": 32.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1162763565",
+      "name": "Panjappur Integrated Bus Terminus",
+      "lat": 10.754373,
+      "lon": 78.655932,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 6.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1163333379",
+      "name": "Somanur Bus Stand",
+      "lat": 11.084472,
+      "lon": 77.187665,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 17.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1164619638",
+      "name": "Thiruvalam",
+      "lat": 12.985005,
+      "lon": 79.265455,
+      "district": "Ranipet",
+      "dist_to_hq_km": 9.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1164862573",
+      "name": "Dr. Puratachi Thalavi Amma Bus Stand",
+      "lat": 11.028807,
+      "lon": 77.129591,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 19.0,
+      "operator": "Tamil Nadu State Transport Corporation"
+    },
+    {
+      "id": "osm_way_1171116103",
+      "name": "Kattappana Municipal Bus Stand",
+      "lat": 9.753601,
+      "lon": 77.118195,
+      "district": "Theni",
+      "dist_to_hq_km": 48.6,
+      "operator": "Kattappana Municipality"
+    },
+    {
+      "id": "osm_way_1171306315",
+      "name": "Old Private Bus Stand",
+      "lat": 9.754119,
+      "lon": 77.116214,
+      "district": "Theni",
+      "dist_to_hq_km": 48.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1173910097",
+      "name": "Tambaram",
+      "lat": 12.928162,
+      "lon": 80.11905,
+      "district": "Chennai",
+      "dist_to_hq_km": 23.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1182457805",
+      "name": "Vellore New Bus Stand",
+      "lat": 12.934667,
+      "lon": 79.137093,
+      "district": "Vellore",
+      "dist_to_hq_km": 2.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1188056511",
+      "name": "Korattur MTC Terminus",
+      "lat": 13.111587,
+      "lon": 80.184212,
+      "district": "Chennai",
+      "dist_to_hq_km": 9.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1192782119",
+      "name": "Puducherry New Bus Stand",
+      "lat": 11.933137,
+      "lon": 79.816151,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 21.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1202024841",
+      "name": "Vallalar Nagar Bus Terminal",
+      "lat": 13.105908,
+      "lon": 80.280433,
+      "district": "Chennai",
+      "dist_to_hq_km": 2.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1241717044",
+      "name": "Annur Bus Stand",
+      "lat": 11.233923,
+      "lon": 77.102753,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 29.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1255249887",
+      "name": "Kerala State Road Transport Corporation Bus Stand, Munnar",
+      "lat": 10.072712,
+      "lon": 77.061999,
+      "district": "Theni",
+      "dist_to_hq_km": 45.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1334817440",
+      "name": "Annai Indira Gandhi Bus Stand, Karumandurai",
+      "lat": 11.825615,
+      "lon": 78.627969,
+      "district": "Kallakurichi",
+      "dist_to_hq_km": 37.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1350970414",
+      "name": "Chulliyode Bus Stand",
+      "lat": 11.601515,
+      "lon": 76.256998,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 52.3,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1352948898",
+      "name": "Vaduvanchal Bus Stand",
+      "lat": 11.557073,
+      "lon": 76.223673,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 53.9,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1358390606",
+      "name": "Maraimalai Nagar Bus Stand",
+      "lat": 12.791908,
+      "lon": 80.032185,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 12.7,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_way_1363614386",
+      "name": "Tirupur Old Bus Stand",
+      "lat": 11.098185,
+      "lon": 77.348261,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 1.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1377418544",
+      "name": "Mallasamudram Bus Depot",
+      "lat": 11.49405,
+      "lon": 78.028881,
+      "district": "Salem",
+      "dist_to_hq_km": 22.8,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1380370129",
+      "name": "Vandavasi Bus Stand",
+      "lat": 12.5069,
+      "lon": 79.603912,
+      "district": "Kanchipuram",
+      "dist_to_hq_km": 38.0,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1482381124",
+      "name": "Tiruvannamalai New Bus Stand",
+      "lat": 12.237431,
+      "lon": 79.079332,
+      "district": "Tiruvannamalai",
+      "dist_to_hq_km": 1.4,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1533546779",
+      "name": "Ambattur OT Bus Shelter",
+      "lat": 13.119637,
+      "lon": 80.15017,
+      "district": "Chennai",
+      "dist_to_hq_km": 13.7,
+      "operator": "Metropolitan Transport Corporation, Chennai"
+    },
+    {
+      "id": "osm_way_1536001832",
+      "name": "Ambattur Estate Bus Terminus",
+      "lat": 13.099488,
+      "lon": 80.169631,
+      "district": "Chennai",
+      "dist_to_hq_km": 11.1,
+      "operator": "MTC"
+    },
+    {
+      "id": "osm_way_1539561900",
+      "name": "Tirupathur District Bus Stand",
+      "lat": 12.496241,
+      "lon": 78.569618,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 0.2,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1541315874",
+      "name": "Perambakkam Bus Depo",
+      "lat": 13.037155,
+      "lon": 79.813587,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 15.7,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1553114385",
+      "name": "Zoho cab drop point",
+      "lat": 12.831512,
+      "lon": 80.047931,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 17.4,
+      "operator": "Zoho"
+    },
+    {
+      "id": "osm_way_1573942904",
+      "name": "Annai Indira Gandhi Bus Stand",
+      "lat": 12.23769,
+      "lon": 79.659909,
+      "district": "Villupuram",
+      "dist_to_hq_km": 38.1,
+      "operator": ""
+    },
+    {
+      "id": "osm_way_1573966871",
+      "name": "New Bus Stand",
+      "lat": 11.434175,
+      "lon": 78.166441,
+      "district": "Namakkal",
+      "dist_to_hq_km": 23.9,
+      "operator": ""
+    },
+    {
+      "id": "tn_hq_chengalpattu",
+      "name": "Chengalpattu New Bus Stand",
+      "lat": 12.6921,
+      "lon": 79.9756,
+      "district": "Chengalpattu",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_chennai",
+      "name": "Chennai Koyambedu (CMBT) / Kilambakkam",
+      "lat": 13.0827,
+      "lon": 80.2707,
+      "district": "Chennai",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_coimbatore",
+      "name": "Coimbatore Gandhipuram / Ukkadam",
+      "lat": 11.0168,
+      "lon": 76.9558,
+      "district": "Coimbatore",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_cuddalore",
+      "name": "Cuddalore Bus Stand",
+      "lat": 11.748,
+      "lon": 79.7714,
+      "district": "Cuddalore",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_dharmapuri",
+      "name": "Dharmapuri Town Bus Stand",
+      "lat": 12.1211,
+      "lon": 78.1582,
+      "district": "Dharmapuri",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_dindigul",
+      "name": "Dindigul Bus Stand",
+      "lat": 10.3624,
+      "lon": 77.9695,
+      "district": "Dindigul",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_erode",
+      "name": "Erode Central Bus Stand",
+      "lat": 11.341,
+      "lon": 77.7172,
+      "district": "Erode",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_kallakurichi",
+      "name": "Kallakurichi Bus Stand",
+      "lat": 11.7384,
+      "lon": 78.9639,
+      "district": "Kallakurichi",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_kanyakumari",
+      "name": "Nagercoil Vadasery / Kanyakumari Stand",
+      "lat": 8.0883,
+      "lon": 77.5385,
+      "district": "Kanyakumari",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_karur",
+      "name": "Karur Bus Stand",
+      "lat": 10.9601,
+      "lon": 78.0766,
+      "district": "Karur",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_krishnagiri",
+      "name": "Krishnagiri / Hosur Bus Stand",
+      "lat": 12.5186,
+      "lon": 78.2137,
+      "district": "Krishnagiri",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_madurai",
+      "name": "Madurai Mattuthavani / Arapalayam",
+      "lat": 9.9252,
+      "lon": 78.1198,
+      "district": "Madurai",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_mayiladuthurai",
+      "name": "Mayiladuthurai Bus Stand",
+      "lat": 11.1025,
+      "lon": 79.655,
+      "district": "Mayiladuthurai",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_nagapattinam",
+      "name": "Nagapattinam New Bus Stand",
+      "lat": 10.7672,
+      "lon": 79.8449,
+      "district": "Nagapattinam",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_nilgiris",
+      "name": "Udhagamandalam (Ooty) Bus Stand",
+      "lat": 11.4102,
+      "lon": 76.695,
+      "district": "Nilgiris",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_perambalur",
+      "name": "Perambalur New Bus Stand",
+      "lat": 11.2342,
+      "lon": 78.8807,
+      "district": "Perambalur",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_pudukkottai",
+      "name": "Pudukkottai Bus Stand",
+      "lat": 10.3797,
+      "lon": 78.8208,
+      "district": "Pudukkottai",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_ramanathapuram",
+      "name": "Ramanathapuram Bus Stand",
+      "lat": 9.3639,
+      "lon": 78.8395,
+      "district": "Ramanathapuram",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_ranipet",
+      "name": "Ranipet / Walajapet Bus Stand",
+      "lat": 12.9275,
+      "lon": 79.333,
+      "district": "Ranipet",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_salem",
+      "name": "Salem New Bus Stand",
+      "lat": 11.6643,
+      "lon": 78.146,
+      "district": "Salem",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_sivaganga",
+      "name": "Sivaganga / Karaikudi Bus Stand",
+      "lat": 9.8433,
+      "lon": 78.4809,
+      "district": "Sivaganga",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_theni",
+      "name": "Theni Bus Stand",
+      "lat": 10.0104,
+      "lon": 77.4768,
+      "district": "Theni",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_thoothukudi",
+      "name": "Thoothukudi New Bus Stand",
+      "lat": 8.7642,
+      "lon": 78.1348,
+      "district": "Thoothukudi",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_tiruchirappalli",
+      "name": "Tiruchirappalli Central / Chathiram",
+      "lat": 10.7905,
+      "lon": 78.7047,
+      "district": "Tiruchirappalli",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_tirupattur",
+      "name": "Tirupattur Bus Stand",
+      "lat": 12.495,
+      "lon": 78.5678,
+      "district": "Tirupattur",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_tiruppur",
+      "name": "Tiruppur Old & New Bus Stand",
+      "lat": 11.1085,
+      "lon": 77.3411,
+      "district": "Tiruppur",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_tiruvallur",
+      "name": "Tiruvallur Bus Stand",
+      "lat": 13.1438,
+      "lon": 79.9089,
+      "district": "Tiruvallur",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_tiruvannamalai",
+      "name": "Tiruvannamalai Central Bus Stand",
+      "lat": 12.2253,
+      "lon": 79.0747,
+      "district": "Tiruvannamalai",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_tiruvarur",
+      "name": "Tiruvarur New Bus Stand",
+      "lat": 10.7661,
+      "lon": 79.6344,
+      "district": "Tiruvarur",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_vellore",
+      "name": "Vellore New Bus Terminus",
+      "lat": 12.9165,
+      "lon": 79.1325,
+      "district": "Vellore",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    },
+    {
+      "id": "tn_hq_virudhunagar",
+      "name": "Virudhunagar Bus Stand",
+      "lat": 9.5872,
+      "lon": 77.9514,
+      "district": "Virudhunagar",
+      "dist_to_hq_km": 0.0,
+      "operator": "TNSTC"
+    }
+  ]
+}
